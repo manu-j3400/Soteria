@@ -4,6 +4,15 @@ All notable changes to Soteria are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Detection
+- `backend/eval_pypi/release_diff.py`: compares a PyPI release with the one before
+  it and flags code that newly runs on install or import (network, process, dynamic
+  code, encoded payloads, new dataflow findings), for catching hijacked releases
+  of established projects. Parses only; nothing is installed or executed. No false
+  alarms on the latest release of 42 popular packages (Dec 2026).
+
 ## [1.0.0] - 2026-06-22
 
 First stable release. Soteria is a production multi-engine code security platform.
