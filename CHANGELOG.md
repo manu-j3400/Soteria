@@ -12,6 +12,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   code, encoded payloads, new dataflow findings), for catching hijacked releases
   of established projects. Parses only; nothing is installed or executed. No false
   alarms on the latest release of 42 popular packages (Dec 2026).
+- `backend/eval_pypi/n8n_node_audit.py`: audits n8n community node packages on npm
+  for credential theft: nodes that read credentials and send to hosts the package
+  never declares, request-capture services, process spawning, code that reaches
+  into n8n's encryption key or credential store, install hooks, and JS dataflow
+  findings. Tarballs are read in memory, never installed. A run over 1,498
+  packages flagged 38 for human review; most have ordinary explanations (CLI
+  bridges, a vendor's second domain), which is why flags are leads, not verdicts.
 
 ## [1.0.0] - 2026-06-22
 
