@@ -51,7 +51,7 @@
     "date-fns": "3.6.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.40.0",
-    "input-otp": "^1.4.2",
+    "input-otp": "^1.5.0",
     "lucide-react": "^0.503.0",
     "motion-dom": "12.38.0",
     "motion-utils": "12.19.0",
