@@ -85,7 +85,7 @@ class FuzzyLogicLayer:
     def evaluate_rule(
         self,
         required_scores: List[float],
-        optional_scores: List[float] = [],
+        optional_scores: Optional[List[float]] = None,
         weight: float = 1.0,
     ) -> float:
         """
@@ -93,6 +93,7 @@ class FuzzyLogicLayer:
           confidence = weight × conjunction(required) × disjunction(optional ∪ {1})
         """
         req_conf = self.conjunction(required_scores)
+        optional_scores = optional_scores or []
         if optional_scores:
             opt_conf = self.disjunction(optional_scores)
             return weight * self._tnorm(req_conf, opt_conf)
