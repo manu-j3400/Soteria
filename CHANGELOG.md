@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Detection
+- `backend/eval_pypi/llm_scan.py` and `llm_compare.py`: score each release with an LLM
+  behind any OpenAI-compatible endpoint (built for Cisco's Foundation-Sec-8B-Instruct)
+  on the same dataset as the rules, and list where the LLM and the dataflow rules
+  disagree. `precision.py` reports `llm`, `llm_and_df` and `llm_or_df` alongside the
+  existing rules, plus tokens and cost per release. Not yet run on the real week.
 - `backend/eval_pypi/release_diff.py`: compares a PyPI release with the one before
   it and flags code that newly runs on install or import (network, process, dynamic
   code, encoded payloads, new dataflow findings), for catching hijacked releases

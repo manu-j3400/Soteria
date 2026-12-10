@@ -16,6 +16,11 @@ Dataflow rules, when <data>/scores/dataflow/packages.csv exists
   df_install   a dataflow finding in install-time code
   model_and_df any unit scores >= threshold AND df_any
 
+LLM verdicts, when <data>/scores/llm/packages.csv exists (llm_scan.py):
+  llm          the LLM called the release malicious
+  llm_and_df   llm AND df_any (the LLM confirms a dataflow finding)
+  llm_or_df    llm OR df_strong (either one flags it)
+
 Precision for a rule = (known-malicious flagged + p_hat * other flagged) / flagged,
 where p_hat is the malicious share among hand-labeled releases sampled from
 "other flagged" for that rule. The interval is a Wilson 95% CI on p_hat.
@@ -47,7 +52,8 @@ from features import read_jsonl  # noqa: E402
 RULES = {"any": "n_flagged", "install": "n_flagged_install", "gated": "n_flagged_gated",
          "gated_pkg": "gated_pkg", "risk_only": "risk_only",
          "df_any": "df_any", "df_strong": "df_strong", "df_install": "df_install",
-         "model_and_df": "model_and_df"}
+         "model_and_df": "model_and_df",
+         "llm": "llm_flag", "llm_and_df": "llm_and_df", "llm_or_df": "llm_or_df"}
 DF_WEAK = {"decoded_exec", "exfil_hostinfo"}
 
 
@@ -60,7 +66,7 @@ def add_derived(df: pd.DataFrame, root: Path | None = None) -> pd.DataFrame:
     df["risk_only"] = risk.astype(int)
     path = root / "scores" / "dataflow" / "packages.csv" if root else None
     if path is None or not path.exists():
-        return df
+        return add_llm(df, root)
     d = pd.read_csv(path, dtype={"version": str}).drop_duplicates(["name", "version"])
     # older scans may lack newer rule columns
     rules = [r for r in DF_RULES if r in d]
@@ -75,6 +81,31 @@ def add_derived(df: pd.DataFrame, root: Path | None = None) -> pd.DataFrame:
     df["df_strong"] = (df[[r for r in rules if r not in DF_WEAK]].sum(axis=1) > 0).astype(int)
     df["model_and_df"] = ((df["n_flagged"] > 0) & (df["df_any"] > 0)).astype(int)
     df.attrs["df_rules"] = rules
+    return add_llm(df, root)
+
+
+def add_llm(df: pd.DataFrame, root: Path | None) -> pd.DataFrame:
+    """Merge root/scores/llm/packages.csv (llm_scan.py) and add the llm rules.
+    Rows the LLM never answered (missing or errored) count as not flagged and
+    are reported, so a partial run can't pass for a clean one."""
+    path = root / "scores" / "llm" / "packages.csv" if root else None
+    if path is None or not path.exists():
+        return df
+    d = pd.read_csv(path, dtype={"version": str}, keep_default_na=False)
+    d = d[d["error"] == ""].drop_duplicates(["name", "version"], keep="last")
+    d = d[["name", "version", "llm_flag", "llm_conf"]]
+    attrs = dict(df.attrs)  # merge drops attrs (df_rules)
+    df = df.drop(columns=[c for c in ("llm_flag", "llm_conf") if c in df])
+    df = df.merge(d, on=["name", "version"], how="left", indicator="_llm")
+    missing = int((df.pop("_llm") == "left_only").sum())
+    if missing:
+        print(f"warning: {missing} releases have no LLM verdict ({path}); counted as not flagged")
+    df["llm_flag"] = pd.to_numeric(df["llm_flag"], errors="coerce").fillna(0).astype(int)
+    df["llm_conf"] = pd.to_numeric(df["llm_conf"], errors="coerce").fillna(0.0)
+    if "df_any" in df:
+        df["llm_and_df"] = ((df["llm_flag"] > 0) & (df["df_any"] > 0)).astype(int)
+        df["llm_or_df"] = ((df["llm_flag"] > 0) | (df["df_strong"] > 0)).astype(int)
+    df.attrs.update(attrs)
     return df
 
 
