@@ -9,7 +9,7 @@ numpy<3.0.0
 gunicorn
 gitpython
 bcrypt
-PyJWT
+PyJWT[crypto]
 requests
 flasgger
 tree-sitter>=0.25.2

@@ -21,7 +21,7 @@ class VulnerabilityNet(nn.Module):
     A simple feedforward neural network for binary classification.
     Architecture: Input -> Hidden1 -> Hidden2 -> Hidden3 -> Output
     """
-    def __init__(self, input_size, hidden_sizes=[128, 64, 32], dropout=0.3):
+    def __init__(self, input_size, hidden_sizes=(128, 64, 32), dropout=0.3):
         super(VulnerabilityNet, self).__init__()
         
         layers = []
