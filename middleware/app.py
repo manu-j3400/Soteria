@@ -303,6 +303,26 @@ def _cwe_to_fix_hint(cwe_id):
 
 app = Flask(__name__)
 
+
+def configure_proxy_fix(flask_app, proxy_count):
+    """Trust the last `proxy_count` X-Forwarded-For hops (the proxies we run behind).
+
+    Without this, request.remote_addr is the load balancer's address on hosts like
+    Render, so every anonymous visitor shares one rate-limit bucket. Werkzeug counts
+    hops from the right, so entries a client adds on its own cannot spoof the IP.
+    """
+    if proxy_count > 0:
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        flask_app.wsgi_app = ProxyFix(flask_app.wsgi_app, x_for=proxy_count)
+    return flask_app
+
+
+# Render (and most PaaS hosts) put exactly one proxy in front of the app.
+configure_proxy_fix(
+    app,
+    int(os.environ.get('TRUSTED_PROXY_COUNT', '1' if os.environ.get('RENDER') else '0')),
+)
+
 try:
     from flasgger import Swagger
     # Disable Swagger UI in production unless explicitly opted-in via env var
