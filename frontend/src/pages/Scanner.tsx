@@ -1574,7 +1574,7 @@ export default function Scanner() {
                   </div>
                   <div style={{ flex: 1, overflow: 'auto', background: C.dim, padding: 16, border: `1px solid ${C.border}` }}>
                     <pre style={{ fontSize: 14, color: C.text, lineHeight: 1.7, whiteSpace: 'pre-wrap', margin: 0, fontFamily: "'JetBrains Mono', monospace" }}>
-                      {llmOutput || (deepScanStatus === 'scanning' ? 'RUNNING KYBER ANALYSIS...' : '')}
+                      {llmOutput || (deepScanStatus === 'scanning' ? 'RUNNING DEEP SCAN...' : '')}
                       {deepScanStatus === 'scanning' && (
                         <span style={{ display: 'inline-block', width: 8, height: 14, background: C.acid, marginLeft: 2, verticalAlign: 'middle', animation: 'blink 0.8s step-end infinite' }} />
                       )}

@@ -44,7 +44,7 @@ export default function FeaturesPage() {
                     </h1>
                     <p style={{ ...SANS, fontSize: '15px', color: C.subdued, lineHeight: 1.8, margin: 0 }}>
                         Soteria combines multiple layers of static and behavioral analysis
-                        with an AI explainer — so you know not just what's wrong, but why it matters
+                        with a plain-English report — so you know not just what's wrong, but why it matters
                         and exactly how to fix it.
                     </p>
                 </div>
@@ -94,25 +94,25 @@ export default function FeaturesPage() {
                 </div>
             </section>
 
-            {/* AI EXPLANATIONS */}
+            {/* EXPLANATIONS */}
             <section style={{ borderBottom: `1px solid ${C.border}`, display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
                 <div style={{ padding: '40px 48px', borderRight: `1px solid ${C.border}` }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
                         <Brain size={14} style={{ color: C.accent }} />
-                        <span style={{ ...MONO, fontSize: '10px', color: C.accent, fontWeight: 700, letterSpacing: '0.15em' }}>AI EXPLANATIONS</span>
+                        <span style={{ ...MONO, fontSize: '10px', color: C.accent, fontWeight: 700, letterSpacing: '0.15em' }}>EXPLANATIONS</span>
                     </div>
                     <h3 style={{ ...SANS, fontSize: '22px', fontWeight: 800, color: C.text, marginBottom: '14px', lineHeight: 1.15 }}>
                         Not just a flag. An explanation.
                     </h3>
                     <p style={{ ...SANS, fontSize: '14px', color: C.subdued, lineHeight: 1.8, margin: '0 0 20px' }}>
-                        Every finding streams a plain-English breakdown: what the vulnerability is,
-                        how an attacker would exploit it, and the patched version of your code.
-                        First word back in under 400ms.
+                        Every finding comes with a plain-English breakdown: what the issue is,
+                        why it matters, and how to fix it. Malware findings show the exact flow,
+                        from where the data comes from to where it ends up.
                     </p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                         {[
-                            'Streams in real time — no waiting for a full response',
-                            'Patched code snippet included with every finding',
+                            'Deep-scan report streams in as it is built',
+                            'Fix guidance with every finding',
                             'References the exact lines from your file',
                         ].map((item, i) => (
                             <div key={i} style={{ display: 'flex', gap: '10px', ...SANS, fontSize: '13px', color: C.subdued }}>

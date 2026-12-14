@@ -31,7 +31,7 @@ const BRAND_POINTS = [
     { label: '700+ vulnerability patterns', sub: 'SQL, XSS, SSRF, command injection & more' },
     { label: 'Sub-2 second verdicts',        sub: 'Paste code — get results instantly'       },
     { label: '8 languages supported',        sub: 'Python, Go, Rust, JS, Java, C, C++, C#'  },
-    { label: 'AI-powered explanations',      sub: 'Exact line, why it matters, how to fix it'},
+    { label: 'Plain-English explanations',   sub: 'Exact line, why it matters, how to fix it'},
 ];
 
 export default function Login() {
