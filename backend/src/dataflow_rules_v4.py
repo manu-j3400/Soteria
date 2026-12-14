@@ -149,8 +149,10 @@ class _FunctionTaint:
 
     def __init__(self, body: list[ast.stmt], returns: dict[str, frozenset[str]],
                  cmd_names: frozenset[str] = EMPTY,
-                 init_env: dict[str, frozenset[str]] | None = None):
+                 init_env: dict[str, frozenset[str]] | None = None,
+                 urlopen_get: bool = False):
         self.body = body
+        self.urlopen_get = urlopen_get  # see analyze_package(urlopen_get_hostid=)
         self.returns = returns          # package-wide: function name -> return labels
         self.cmd_names = cmd_names      # names imported from subprocess / os in this module
         self.env: dict[str, frozenset[str]] = dict(init_env or {})  # v4: pre-labeled params
@@ -368,7 +370,12 @@ class _FunctionTaint:
                     found.append(Finding("shell_download", func, line))
             if name in _EXEC_FILE and NETFILE in args and (base in _CMD_BASES or self._bare_cmd(node)):
                 found.append(Finding("download_exec", func, line))
-            if name in _NET_SEND and (base in _NET_BASES or name == "urlopen"):
+            is_get_beacon = (self.urlopen_get and name == "urlopen" and len(node.args) == 1
+                             and not node.keywords and HOSTID in self.labels(node.args[0]))
+            if is_get_beacon:
+                # urlopen(url) with no body is a GET: hostname in the URL is a beacon
+                found.append(Finding("exfil_hostid", func, line))
+            elif name in _NET_SEND and (base in _NET_BASES or name == "urlopen"):
                 for lab, rule in ((ENV_BULK, "exfil_env_bulk"), (CRED_FILE, "exfil_cred_file"),
                                   (HOSTINFO, "exfil_hostinfo")):
                     if lab in args:
@@ -460,6 +467,7 @@ def _bind(ft: _FunctionTaint, call: ast.Call, fdef: _Def, via_self: bool,
 
 def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
                     local_generic: bool = True, max_contexts: int = 400,
+                    urlopen_get_hostid: bool = False,
                     param_labels: frozenset[str] = EXFIL_PARAM_LABELS) -> list[tuple[str, Finding]]:
     """modules: (rel_path, parsed tree). Returns (rel_path, Finding) pairs.
 
@@ -468,6 +476,10 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
     as parameter-propagation targets; those findings have loose=True.
     max_contexts: cap on callee re-analyses per package.
     param_labels: which labels may cross from arguments into parameters.
+    urlopen_get_hostid: treat urlopen(url) with no request body as a GET, so a
+        hostname/username in the URL is exfil_hostid rather than exfil_hostinfo.
+        Added Dec 2026 after the evaluation; off by default so the frozen v4
+        numbers in eval_pypi/RESULTS.md reproduce. The scanner turns it on.
     """
     cmd = {rel: _cmd_imports(tree) for rel, tree in modules}
     scopes = [(rel, name, body, node) for rel, tree in modules for name, body, node in _scopes(tree)]
@@ -481,7 +493,7 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
         for rel, name, body, _ in scopes:
             if name == "<module>" or n_defs[name] > 1 or name in _GENERIC_NAMES:
                 continue
-            ft = _FunctionTaint(body, returns, cmd[rel])
+            ft = _FunctionTaint(body, returns, cmd[rel], urlopen_get=urlopen_get_hostid)
             ft.solve()
             lab = ft.return_labels()
             if lab:
@@ -535,7 +547,7 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
     seen: set[tuple[str, str, int]] = set()
     pending = []
     for rel, name, body, _ in scopes:
-        ft = _FunctionTaint(body, returns, cmd[rel])
+        ft = _FunctionTaint(body, returns, cmd[rel], urlopen_get=urlopen_get_hostid)
         ft.solve()
         for f in ft.findings(name):
             out.append((rel, f))
@@ -552,7 +564,7 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
         if key in memo or len(memo) >= max_contexts:
             return
         memo.add(key)
-        ft = _FunctionTaint(fdef.body, returns, cmd[crel], init_env=dict(b))
+        ft = _FunctionTaint(fdef.body, returns, cmd[crel], init_env=dict(b), urlopen_get=urlopen_get_hostid)
         ft.solve()
         for f in ft.findings(fdef.name):
             if (crel, f.rule, f.line) not in seen:

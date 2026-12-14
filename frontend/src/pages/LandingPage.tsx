@@ -120,7 +120,7 @@ export default function LandingPage() {
                 }}>
                     <div>
                         <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, color: C.acid, letterSpacing: '0.2em', marginBottom: 20 }}>
-                            KYBER ENGINE v3.0 · REAL-TIME ANALYSIS
+                            SOTERIA 2.0 · REAL-TIME ANALYSIS
                         </div>
                         <h1 style={{
                             ...MONO,

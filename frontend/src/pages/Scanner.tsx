@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import CodeEditor from '@/components/CodeEditor';
-import { useGame } from '@/context/GameContext';
 import { useAuth } from '@/context/AuthContext';
 import { API_BASE_URL } from '@/lib/api';
 
@@ -743,7 +742,6 @@ func VerifyPassword(password, hash string) bool {
 // ── Component ────────────────────────────────────────────────────────────────
 export default function Scanner() {
   const { token } = useAuth();
-  const { addXp } = useGame();
 
   const [code, setCode]                       = useState('');
   const [filename, setFilename]               = useState('');
@@ -834,7 +832,6 @@ export default function Scanner() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const verdict = data.malicious ? 'malicious' : 'clean';
-      addXp(10); if (verdict === 'clean') addXp(50);
       // Normalize confidence: backend may return 0-1 fraction or 0-100 percentage
       const rawConf = data.confidence ?? 0;
       const normalizedConf = rawConf <= 1 ? Math.round(rawConf * 100 * 10) / 10 : rawConf;
@@ -1577,7 +1574,7 @@ export default function Scanner() {
                   </div>
                   <div style={{ flex: 1, overflow: 'auto', background: C.dim, padding: 16, border: `1px solid ${C.border}` }}>
                     <pre style={{ fontSize: 14, color: C.text, lineHeight: 1.7, whiteSpace: 'pre-wrap', margin: 0, fontFamily: "'JetBrains Mono', monospace" }}>
-                      {llmOutput || (deepScanStatus === 'scanning' ? 'RUNNING KYBER ANALYSIS...' : '')}
+                      {llmOutput || (deepScanStatus === 'scanning' ? 'RUNNING DEEP SCAN...' : '')}
                       {deepScanStatus === 'scanning' && (
                         <span style={{ display: 'inline-block', width: 8, height: 14, background: C.acid, marginLeft: 2, verticalAlign: 'middle', animation: 'blink 0.8s step-end infinite' }} />
                       )}

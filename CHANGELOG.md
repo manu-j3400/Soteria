@@ -20,6 +20,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   packages flagged 38 for human review; most have ordinary explanations (CLI
   bridges, a vendor's second domain), which is why flags are leads, not verdicts.
 
+## [2.0.0] - 2026-12-14
+
+Focus release: Soteria is a dataflow-first Python malware detector.
+
+### Changed
+- The malware verdict comes from package-level dataflow rules (source to sink),
+  measured on real PyPI uploads. Pattern hits are issues to review and never
+  make code malicious. ML and GCN scores are advisory metadata.
+- Website sign-ins (Supabase, including Google) are accepted by the API.
+- Rate limits key on the real client IP behind Render's proxy.
+- Frontend is split into per-page chunks (~3x less to download on first visit).
+
+### Removed
+- Research engines (DeceptiNet, SymbAPT, RLShield, MemShield, ContainerGuard,
+  AgentShield, Ruflo) and the sales automation scripts. Kept on the
+  `experimental` branch.
+- The SNN temporal profiler, which executed submitted code.
+- ~675 auto-synced Semgrep fragments that were matched as plain substrings.
+- Model Lab, knowledge-graph and gamification UI.
+
 ## [1.0.0] - 2026-06-22
 
 First stable release. Soteria is a production multi-engine code security platform.

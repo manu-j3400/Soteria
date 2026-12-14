@@ -1,29 +1,28 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { Component, ReactNode } from 'react';
+import { Component, ReactNode, Suspense, lazy } from 'react';
 import Layout from './components/Layout';
-import DesktopHome from './pages/DesktopHome';
-import Scanner from './pages/Scanner';
-import About from './pages/About';
-import NeuralEngine from './pages/NeuralEngine';
-import KnowledgeGraph from './pages/KnowledgeGraph';
-import BatchScanner from './pages/BatchScanner';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import LandingPage from './pages/LandingPage';
-import FeaturesPage from './pages/FeaturesPage';
-import HowItWorks from './pages/HowItWorks';
-import ForgotPassword from './pages/ForgotPassword';
-import GithubCallback from './pages/GithubCallback';
 import { AuthProvider } from './context/AuthContext';
-import { GameProvider } from './context/GameContext';
 import { ThemeProvider } from './context/ThemeContext';
 import ProtectedRoute from './components/ProtectedRoute';
-import AdminLogin from './pages/AdminLogin';
-import AdminDashboard from './pages/AdminDashboard';
 import AdminProtectedRoute from './components/AdminProtectedRoute';
 import PublicRoute from './components/PublicRoute';
 
 import { Analytics } from '@vercel/analytics/react';
+
+// Each page is its own chunk, so the landing page doesn't download the scanner.
+const DesktopHome = lazy(() => import('./pages/DesktopHome'));
+const Scanner = lazy(() => import('./pages/Scanner'));
+const About = lazy(() => import('./pages/About'));
+const BatchScanner = lazy(() => import('./pages/BatchScanner'));
+const Login = lazy(() => import('./pages/Login'));
+const Signup = lazy(() => import('./pages/Signup'));
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const FeaturesPage = lazy(() => import('./pages/FeaturesPage'));
+const HowItWorks = lazy(() => import('./pages/HowItWorks'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const GithubCallback = lazy(() => import('./pages/GithubCallback'));
+const AdminLogin = lazy(() => import('./pages/AdminLogin'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 
 class RouteErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null };
@@ -57,9 +56,9 @@ function App() {
     <>
       <ThemeProvider>
       <AuthProvider>
-          <GameProvider>
             <Router>
               <RouteErrorBoundary>
+              <Suspense fallback={<div className="min-h-screen bg-black" />}>
               <Routes>
                 {/* PUBLIC ROUTES */}
                 <Route path="/" element={<Navigate to="/home" replace />} />
@@ -86,21 +85,7 @@ function App() {
                   </ProtectedRoute>
                 } />
 
-                <Route path="/engine" element={
-                  <ProtectedRoute>
-                    <AuthenticatedLayout>
-                      <NeuralEngine />
-                    </AuthenticatedLayout>
-                  </ProtectedRoute>
-                } />
 
-                <Route path="/graph" element={
-                  <ProtectedRoute>
-                    <AuthenticatedLayout>
-                      <KnowledgeGraph />
-                    </AuthenticatedLayout>
-                  </ProtectedRoute>
-                } />
 
                 <Route path="/about" element={<About />} />
 
@@ -126,9 +111,9 @@ function App() {
                 <Route path="*" element={<Navigate to="/home" replace />} />
 
               </Routes>
+              </Suspense>
               </RouteErrorBoundary>
             </Router>
-          </GameProvider>
       </AuthProvider>
       </ThemeProvider>
       <Analytics />

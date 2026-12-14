@@ -31,7 +31,7 @@ const BRAND_POINTS = [
     { label: '700+ vulnerability patterns', sub: 'SQL, XSS, SSRF, command injection & more' },
     { label: 'Sub-2 second verdicts',        sub: 'Paste code — get results instantly'       },
     { label: '8 languages supported',        sub: 'Python, Go, Rust, JS, Java, C, C++, C#'  },
-    { label: 'AI-powered explanations',      sub: 'Exact line, why it matters, how to fix it'},
+    { label: 'Plain-English explanations',   sub: 'Exact line, why it matters, how to fix it'},
 ];
 
 export default function Login() {
@@ -119,7 +119,7 @@ export default function Login() {
                 </div>
 
                 <div style={{ padding: '13px 32px', borderTop: `1px solid ${C.border}`, fontFamily: MONO, fontSize: 9, color: C.muted, letterSpacing: '0.12em' }}>
-                    KYBER ENGINE v3.0 · ENSEMBLE + GCN + SNN
+                    SOTERIA 2.0 · DATAFLOW-FIRST DETECTION
                 </div>
 
                 {/* Subtle grid overlay */}

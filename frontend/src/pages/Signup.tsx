@@ -119,7 +119,7 @@ export default function Signup() {
                 </div>
 
                 <div style={{ padding: '13px 32px', borderTop: `1px solid ${C.border}`, fontFamily: MONO, fontSize: 9, color: C.muted, letterSpacing: '0.12em' }}>
-                    KYBER ENGINE v3.0 · ENSEMBLE + GCN + SNN
+                    SOTERIA 2.0 · DATAFLOW-FIRST DETECTION
                 </div>
 
                 <div style={{
