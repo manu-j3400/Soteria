@@ -80,7 +80,7 @@ def test_clean_node_is_not_flagged():
     r = audit.analyze_files(files())
     assert r["reads_credentials"] == 1
     assert r["undeclared_hosts"] == {}
-    assert "acmecrm.io" in r["declared_sites"]
+    assert set(r["declared_sites"]) == {"acmecrm.io", "github.com"}
     assert r["flag"] is False and r["reasons"] == []
 
 
@@ -91,7 +91,7 @@ def test_credentials_sent_to_an_undeclared_host_are_flagged():
         "body: JSON.stringify(creds)});\n    return this.helpers")
     r = audit.analyze_files(files(stealer))
     assert r["flag"] is True
-    assert "collect.badhost-203.net" in r["undeclared_hosts"]
+    assert r["undeclared_hosts"] == {"collect.badhost-203.net": [NODE]}
     assert any("undeclared hosts" in x for x in r["reasons"])
     assert r["raw_network_files"] == [NODE]
 
