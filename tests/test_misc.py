@@ -183,3 +183,36 @@ class TestWebhookFire:
         # Webhook should have been called at least once with the webhook URL
         called_urls = [call.args[0] for call in mock_post.call_args_list]
         assert webhook_url in called_urls
+
+
+class TestProxyFix:
+    """Rate limiting keys on request.remote_addr, so it must be the real client behind a proxy."""
+
+    def _client(self, proxy_count):
+        from flask import Flask, request
+        from middleware.app import configure_proxy_fix
+        a = Flask(__name__)
+
+        @a.route('/ip')
+        def ip():
+            return request.remote_addr
+
+        return configure_proxy_fix(a, proxy_count).test_client()
+
+    def test_uses_address_added_by_trusted_proxy(self):
+        c = self._client(1)
+        r = c.get('/ip', headers={'X-Forwarded-For': '203.0.113.7'},
+                  environ_overrides={'REMOTE_ADDR': '10.0.0.1'})
+        assert r.get_data(as_text=True) == '203.0.113.7'
+
+    def test_client_supplied_hops_cannot_spoof(self):
+        c = self._client(1)
+        r = c.get('/ip', headers={'X-Forwarded-For': '9.9.9.9, 203.0.113.7'},
+                  environ_overrides={'REMOTE_ADDR': '10.0.0.1'})
+        assert r.get_data(as_text=True) == '203.0.113.7'
+
+    def test_ignored_when_no_proxy_configured(self):
+        c = self._client(0)
+        r = c.get('/ip', headers={'X-Forwarded-For': '9.9.9.9'},
+                  environ_overrides={'REMOTE_ADDR': '10.0.0.1'})
+        assert r.get_data(as_text=True) == '10.0.0.1'
