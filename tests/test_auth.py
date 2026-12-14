@@ -120,3 +120,61 @@ class TestLogout:
     def test_logout_without_token(self, client):
         resp = client.post('/api/auth/logout')
         assert resp.status_code == 401
+
+    def test_logout_revokes_token(self, client):
+        """Regression: logout must update the in-memory revocation set and reject the token."""
+        import jwt as pyjwt
+        from middleware import app as mw
+
+        r = client.post('/api/auth/signup', json={
+            'name': 'Revoke User', 'email': _email(), 'password': 'revokepass123',
+        })
+        token = r.get_json()['token']
+        payload = pyjwt.decode(token, mw.JWT_SECRET, algorithms=['HS256'])
+        headers = {'Authorization': f'Bearer {token}'}
+
+        assert client.post('/api/auth/logout', headers=headers).status_code == 200
+        assert (payload['jti'], payload['exp']) in mw._TOKEN_REVOCATION_SET
+        assert client.get('/api/auth/me', headers=headers).status_code == 401
+
+
+class TestSupabaseTokens:
+    """The website signs in through Supabase (incl. Google); the API must accept those tokens."""
+    SECRET = 'supabase-test-secret-supabase-test-secret'
+
+    def _token(self, email, verified=True, secret=None, aud='authenticated'):
+        import time
+        import jwt as pyjwt
+        return pyjwt.encode({
+            'sub': uuid.uuid4().hex, 'email': email, 'aud': aud, 'role': 'authenticated',
+            'iat': int(time.time()), 'exp': int(time.time()) + 3600,
+            'user_metadata': {'email_verified': verified, 'name': 'Google User'},
+        }, secret or self.SECRET, algorithm='HS256')
+
+    def _me(self, client, token):
+        return client.get('/api/auth/me', headers={'Authorization': f'Bearer {token}'})
+
+    def test_verified_token_accepted_and_user_created(self, client, monkeypatch):
+        from middleware import app as mw
+        monkeypatch.setattr(mw, 'SUPABASE_JWT_SECRET', self.SECRET)
+        email = _email()
+        resp = self._me(client, self._token(email))
+        assert resp.status_code == 200
+        assert resp.get_json()['user']['email'] == email
+
+    def test_unverified_email_rejected(self, client, monkeypatch):
+        from middleware import app as mw
+        monkeypatch.setattr(mw, 'SUPABASE_JWT_SECRET', self.SECRET)
+        assert self._me(client, self._token(_email(), verified=False)).status_code == 401
+
+    def test_wrong_secret_or_audience_rejected(self, client, monkeypatch):
+        from middleware import app as mw
+        monkeypatch.setattr(mw, 'SUPABASE_JWT_SECRET', self.SECRET)
+        assert self._me(client, self._token(_email(), secret='x' * 40)).status_code == 401
+        assert self._me(client, self._token(_email(), aud='anon')).status_code == 401
+
+    def test_disabled_when_not_configured(self, client, monkeypatch):
+        from middleware import app as mw
+        monkeypatch.setattr(mw, 'SUPABASE_JWT_SECRET', '')
+        monkeypatch.setattr(mw, 'SUPABASE_URL', '')
+        assert self._me(client, self._token(_email())).status_code == 401

@@ -1007,7 +1007,7 @@ def extract_all_functions(
             pass
 
     extractor = CFGExtractor()
-    graphs: list[Data] = []
+    graphs: list = []
 
     for node in tree.body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):

@@ -27,6 +27,7 @@ and can be tested independently or embedded in custom transports.
 from __future__ import annotations
 
 import logging
+import struct
 import threading
 import time
 from dataclasses import dataclass, field

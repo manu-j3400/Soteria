@@ -798,7 +798,80 @@ def decode_token(token):
     except pyjwt.ExpiredSignatureError:
         return None
     except pyjwt.InvalidTokenError:
+        # Not one of our own tokens; the website signs users in through Supabase
+        # (email/password and Google), so accept a verified Supabase token too.
+        return _decode_supabase_token(token)
+
+
+SUPABASE_JWT_SECRET = os.environ.get('SUPABASE_JWT_SECRET', '')
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '').rstrip('/')
+_supabase_jwks_client = None
+
+
+def _decode_supabase_token(token):
+    """Verify a Supabase access token and map it to a local user row.
+
+    Enabled only when SUPABASE_JWT_SECRET (legacy HS256 projects) or SUPABASE_URL
+    (asymmetric signing keys, verified via the project's JWKS) is set. Returns a
+    payload shaped like generate_token() output, or None. Tokens whose email is
+    not verified are rejected so nobody can claim an address they don't own.
+    """
+    global _supabase_jwks_client
+    if not (SUPABASE_JWT_SECRET or SUPABASE_URL):
         return None
+    try:
+        header = pyjwt.get_unverified_header(token)
+        if header.get('alg', 'HS256') == 'HS256':
+            if not SUPABASE_JWT_SECRET:
+                return None
+            claims = pyjwt.decode(token, SUPABASE_JWT_SECRET, algorithms=['HS256'],
+                                  audience='authenticated')
+        else:
+            if not SUPABASE_URL:
+                return None
+            if _supabase_jwks_client is None:
+                _supabase_jwks_client = pyjwt.PyJWKClient(
+                    f'{SUPABASE_URL}/auth/v1/.well-known/jwks.json')
+            key = _supabase_jwks_client.get_signing_key_from_jwt(token).key
+            claims = pyjwt.decode(token, key, algorithms=['RS256', 'ES256'],
+                                  audience='authenticated')
+    except Exception:
+        return None
+
+    email = (claims.get('email') or '').strip().lower()
+    meta = claims.get('user_metadata') or {}
+    if not email or not claims.get('sub') or meta.get('email_verified') is not True:
+        return None
+
+    conn = None
+    try:
+        conn = get_db_connection()
+        row = conn.execute('SELECT id FROM users WHERE email = ?', (email,)).fetchone()
+        if row:
+            user_id = row[0]
+        else:
+            name = (meta.get('name') or meta.get('full_name') or email.split('@')[0])[:100]
+            # Random unusable password: this account signs in through Supabase only.
+            pw_hash = bcrypt.hashpw(secrets.token_hex(32).encode(), bcrypt.gensalt()).decode()
+            cur = conn.execute(
+                'INSERT INTO users (name, email, password_hash, is_admin, created_at) VALUES (?, ?, ?, ?, ?)',
+                (name, email, pw_hash, 0, datetime.now().isoformat()))
+            conn.commit()
+            user_id = cur.lastrowid
+    except Exception:
+        app.logger.exception('Supabase user mapping failed')
+        return None
+    finally:
+        if conn:
+            conn.close()
+
+    return {
+        'user_id': user_id,
+        'email': email,
+        'is_admin': False,  # admin access only via the dedicated admin login
+        'jti': claims.get('session_id') or f"sb:{claims['sub']}:{claims.get('iat', 0)}",
+        'exp': claims.get('exp', 0),
+    }
 
 # ══════════════════════════════════════
 # AUTH API ENDPOINTS
@@ -977,7 +1050,9 @@ def auth_logout(current_user):
                 with _TOKEN_REVOCATION_LOCK:
                     _TOKEN_REVOCATION_SET.add((jti, exp))
                     now = int(time.time())
-                    _TOKEN_REVOCATION_SET -= {e for e in _TOKEN_REVOCATION_SET if e[1] < now}
+                    _TOKEN_REVOCATION_SET.difference_update(
+                        {e for e in _TOKEN_REVOCATION_SET if e[1] < now}
+                    )
         except Exception:
             pass
     return jsonify({'status': 'logged out'}), 200

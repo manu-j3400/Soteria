@@ -200,15 +200,6 @@ MALICIOUS_PATTERNS = [
     'SELECT * FROM', 'UNION SELECT', "' OR '1'='1",
 ]
 
-def scan_file_content(content):
-    """Scans a single file content for malicious patterns."""
-    found_patterns = []
-    content_lower = content.lower()
-    for pattern in MALICIOUS_PATTERNS:
-        if pattern.lower() in content_lower:
-            found_patterns.append(pattern)
-    return found_patterns
-
 import re
 
 # ROAST MESSAGES for Gamification

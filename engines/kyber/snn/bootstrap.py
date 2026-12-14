@@ -155,11 +155,11 @@ def bootstrap_from_csv(
 
         result_exc: List[Optional[Exception]] = [None]
 
-        def _run(c: str = code, l: float = label) -> None:
+        def _run(c: str = code, l: float = label, _res: List[Optional[Exception]] = result_exc) -> None:
             try:
                 profiler.record_baseline(c, label=l)
             except Exception as exc:
-                result_exc[0] = exc
+                _res[0] = exc
 
         t = threading.Thread(target=_run, daemon=True)
         t.start()
