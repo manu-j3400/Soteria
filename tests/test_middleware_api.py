@@ -1,6 +1,6 @@
 """
 Comprehensive test suite for Soteria middleware API endpoints.
-Covers: /analyze, /batch-scan, /github-scan, auth, automation, and utility routes.
+Covers: /analyze, /batch-scan, /github-scan, auth, and utility routes.
 
 Run: pytest tests/test_middleware_api.py -v
 """
@@ -54,13 +54,6 @@ def auth_headers(client):
     return {"Authorization": f"Bearer {data['token']}", "Content-Type": "application/json"}
 
 
-@pytest.fixture
-def automation_headers():
-    return {
-        "X-Automation-Secret": "test_secret_for_ci",
-        "Idempotency-Key": "test-idem-key-001",
-        "Content-Type": "application/json"
-    }
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -313,108 +306,6 @@ class TestAuth:
 # Automation endpoints
 # ═══════════════════════════════════════════════════════════════
 
-class TestAutomation:
-    def test_run_improver_success(self, client, automation_headers):
-        resp = client.post("/automation/run-improver", json={
-            "mode": "draft_only",
-            "task_type": "test_task"
-        }, headers=automation_headers)
-        assert resp.status_code == 200
-        data = resp.get_json()
-        assert data["status"] == "success"
-        assert "task_id" in data
-
-    def test_run_improver_bad_secret(self, client):
-        resp = client.post("/automation/run-improver", json={
-            "mode": "draft_only"
-        }, headers={
-            "X-Automation-Secret": "wrong_secret",
-            "Idempotency-Key": "test-key",
-            "Content-Type": "application/json"
-        })
-        assert resp.status_code == 401
-
-    def test_run_improver_missing_idempotency(self, client):
-        resp = client.post("/automation/run-improver", json={
-            "mode": "draft_only"
-        }, headers={
-            "X-Automation-Secret": "test_secret_for_ci",
-            "Content-Type": "application/json"
-        })
-        assert resp.status_code == 400
-
-    def test_run_improver_wrong_mode(self, client, automation_headers):
-        resp = client.post("/automation/run-improver", json={
-            "mode": "auto_merge"
-        }, headers=automation_headers)
-        assert resp.status_code == 400
-
-    def test_run_improver_idempotent(self, client):
-        headers = {
-            "X-Automation-Secret": "test_secret_for_ci",
-            "Idempotency-Key": "idempotent-test-key-unique",
-            "Content-Type": "application/json"
-        }
-        resp1 = client.post("/automation/run-improver", json={
-            "mode": "draft_only", "task_type": "idem_test"
-        }, headers=headers)
-        resp2 = client.post("/automation/run-improver", json={
-            "mode": "draft_only", "task_type": "idem_test"
-        }, headers=headers)
-        assert resp1.status_code == 200
-        assert resp2.status_code == 200
-        assert resp2.get_json().get("duplicate") is True
-
-    def test_improve_endpoint(self, client):
-        resp = client.get("/automation/improve", headers={
-            "X-Automation-Secret": "test_secret_for_ci"
-        })
-        assert resp.status_code == 200
-
-    def test_automation_status(self, client):
-        resp = client.get("/automation/status", headers={
-            "X-Automation-Secret": "test_secret_for_ci"
-        })
-        assert resp.status_code == 200
-        data = resp.get_json()
-        assert "queue" in data
-        assert "circuit_breaker" in data
-
-    def test_render_webhook_auth_header(self, client):
-        resp = client.post("/automation/webhook/render-deploy", json={
-            "event": "deploy_failed",
-            "deploy": {"id": "d1", "status": "build_failed", "commit": {}},
-            "service": {"name": "test"},
-            "logs": "Error: module not found"
-        }, headers={
-            "X-Automation-Secret": "test_secret_for_ci",
-            "Content-Type": "application/json"
-        })
-        assert resp.status_code == 200
-
-    def test_render_webhook_query_param(self, client):
-        resp = client.post(
-            "/automation/webhook/render-deploy?secret=test_secret_for_ci",
-            json={
-                "event": "deploy_failed",
-                "deploy": {"id": "d2", "status": "build_failed", "commit": {}},
-                "service": {"name": "test"},
-                "logs": "Build error xyz"
-            },
-            content_type="application/json"
-        )
-        assert resp.status_code == 200
-
-    def test_render_webhook_no_auth(self, client):
-        resp = client.post("/automation/webhook/render-deploy", json={
-            "event": "deploy_failed"
-        })
-        assert resp.status_code == 401
-
-
-# ═══════════════════════════════════════════════════════════════
-# Utility endpoints
-# ═══════════════════════════════════════════════════════════════
 
 class TestUtility:
     def test_model_stats(self, client):

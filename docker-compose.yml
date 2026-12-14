@@ -11,7 +11,6 @@ services:
       # Persist model files and scan history DB across restarts
       - ./backend/ML_master:/app/backend/ML_master
       - ./backend/GCN_master:/app/backend/GCN_master
-      - ./engines/kyber/snn:/app/engines/kyber/snn
       - soteria_db:/app/middleware
     restart: unless-stopped
 

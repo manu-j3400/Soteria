@@ -37,8 +37,6 @@ SOURCEPATH = str(ROOT / 'backend' / 'src')
 if SOURCEPATH not in sys.path:
     sys.path.append(SOURCEPATH)
 
-# Automation suite (auto_improver, automation_agent, email_builder, ml_feedback,
-# gtm_engine, lead_generator) lives in scripts/ as the single source of truth.
 SCRIPTSPATH = str(ROOT / 'scripts')
 if SCRIPTSPATH not in sys.path:
     sys.path.append(SCRIPTSPATH)
@@ -116,33 +114,6 @@ except ImportError as e:
     SEMGREP_ENABLED = False
     _semgrep_scan = None  # type: ignore[assignment]
     print(f"⚠️ Semgrep scanner module not loadable: {e}")
-
-# Engine 3: SNN Micro-Temporal Profiler (Kyber) — lazy-loaded on first Python scan
-# Deferred to avoid heavy torch/snntorch import during worker boot (Render timeout)
-SNN_ENABLED = False
-_snn_profiler = None
-_snn_init_attempted = False
-
-def _init_snn_once():
-    """Lazy-load SNN profiler on first call. Safe to call repeatedly."""
-    global SNN_ENABLED, _snn_profiler, _snn_init_attempted
-    if _snn_init_attempted:
-        return
-    _snn_init_attempted = True
-    try:
-        _kyber_path = str(ROOT / 'engines' / 'kyber')
-        if _kyber_path not in sys.path:
-            sys.path.insert(0, _kyber_path)
-        from snn.profiler import BaselineProfiler as _SNNProfiler
-        _SNN_CKPT = ROOT / 'engines' / 'kyber' / 'snn' / 'snn_baseline.pt'
-        if _SNN_CKPT.exists():
-            _snn_profiler = _SNNProfiler.load(str(_SNN_CKPT))
-            SNN_ENABLED = True
-            print(f"✅ SNN temporal profiler loaded from {_SNN_CKPT}")
-        else:
-            print("⚠️ SNN profiler: no checkpoint found — run engines/kyber/snn/bootstrap.py to train")
-    except Exception as _snn_e:
-        print(f"⚠️ SNN temporal profiler not available: {_snn_e}")
 
 # GCN model (Phase 3b) — loaded once at startup via lazy singleton
 _gcn_model = None
@@ -464,9 +435,6 @@ RATE_LIMIT_LOCK = threading.Lock()
 
 
 # --- AUTOMATION WEBHOOK STATE ---
-AUTOMATION_RUNS: dict = {}
-AUTOMATION_LOCK = threading.Lock()
-AUTOMATION_TTL_SECONDS = 60 * 60 * 24  # 24h idempotency window
 
 def rate_limit(max_requests=20, window_seconds=60):
     """
@@ -519,39 +487,7 @@ def _truncate_text(value, limit=8000):
         return value, False
     return value[:limit] + "\n...[truncated]...", True
 
-def _cleanup_automation_runs(now_ts):
-    """Drop expired idempotency entries."""
-    expired = [k for k, v in AUTOMATION_RUNS.items() if now_ts - v.get('created_at', 0) > AUTOMATION_TTL_SECONDS]
-    for key in expired:
-        AUTOMATION_RUNS.pop(key, None)
 
-def _extract_instruction(payload):
-    """
-    Convert structured request payload to a compact instruction string
-    that auto_improver.py can consume via argv.
-    """
-    if not isinstance(payload, dict):
-        return None
-
-    explicit = payload.get('instruction')
-    if isinstance(explicit, str) and explicit.strip():
-        return explicit.strip()[:2000]
-
-    task_type = payload.get('task_type', 'incremental_improvement')
-    llm_strategy = payload.get('llm_strategy', {})
-    scope = payload.get('scope', {})
-    quality_gates = payload.get('quality_gates', {})
-    metadata = payload.get('metadata', {})
-
-    # Keep instruction deterministic and concise.
-    return (
-        f"Task: {task_type}. "
-        f"LLM strategy: {llm_strategy}. "
-        f"Scope: {scope}. "
-        f"Quality gates: {quality_gates}. "
-        f"Metadata: {metadata}. "
-        "Generate isolated improvements only, prioritize AI/ML reliability, and keep outputs safe for draft PR review."
-    )[:2000]
 
 def _require_json_body():
     """Ensure request body is a JSON object. Returns (data, is_valid)."""
@@ -1206,12 +1142,12 @@ def save_scan_result(user_id=None, language=None, risk_level=None, confidence=No
 
 
 def auto_verify_verdict(final_malicious, vulnerabilities, entropy_flags,
-                        snn_anomalous, critical_keyword, code_line_count):
+                        critical_keyword, code_line_count):
     """
     Autonomous, background verdict verification (weak supervision).
 
     The app verifies its OWN verdict instead of asking the user. The deterministic
-    rule engines (pattern scanner, source→sink correlation, entropy, SNN) act as an
+    rule engines (pattern scanner, source→sink correlation, entropy) act as an
     INDEPENDENT oracle — never the ML grading itself — so the label the retraining
     pipeline consumes stays non-circular.
 
@@ -1230,8 +1166,7 @@ def auto_verify_verdict(final_malicious, vulnerabilities, entropy_flags,
         oracle_malicious = True
     # Confident CLEAN: substantial code with zero corroborating signals from any
     # rule engine. Short snippets are excluded — a one-liner can still be an exploit.
-    elif (not vulnerabilities and not entropy_flags and not snn_anomalous
-          and code_line_count >= 4):
+    elif (not vulnerabilities and not entropy_flags and code_line_count >= 4):
         oracle_malicious = False
     else:
         return None, None  # ambiguous — don't pollute the training set
@@ -1656,16 +1591,6 @@ def analyze(current_user):
         except Exception as _e:
             print(f"Entropy profiler error: {_e}")
 
-    # 1.6. SNN TEMPORAL ANOMALY PROFILING (Kyber Engine 3) — Python only
-    if detected_language == 'python':
-        _init_snn_once()  # lazy-load torch/snntorch on first Python scan
-    snn_result = None
-    if SNN_ENABLED and _snn_profiler is not None and detected_language == 'python' and _py_tree is not None:
-        try:
-            snn_result = _snn_profiler.profile(codeInput)
-        except Exception as _e:
-            print(f"SNN profiler error: {_e}")
-
     # 4. INITIALIZE DEFAULTS
     maliciousProb = 0.1
     confidence = 50.0
@@ -1690,10 +1615,6 @@ def analyze(current_user):
     # Entropy floor: high-entropy literals indicate packed/obfuscated payloads
     if entropy_flags:
         maliciousProb = max(maliciousProb, 0.75)
-
-    # SNN floor: anomalous execution rhythm (decryption loops, network probing)
-    if snn_result is not None and snn_result.is_anomalous:
-        maliciousProb = max(maliciousProb, 0.65)
 
     # 5. AI VERDICT
     try:
@@ -1779,17 +1700,6 @@ def analyze(current_user):
         }
     }
 
-    # SNN temporal metadata
-    if snn_result is not None:
-        result['metadata']['snn_temporal'] = {
-            'anomaly_prob':   round(snn_result.anomaly_prob, 4),
-            'is_anomalous':   snn_result.is_anomalous,
-            'isi_cv':         round(snn_result.isi_cv, 3),
-            'firing_rate_hz': round(snn_result.firing_rate_hz, 1),
-            'n_events':       snn_result.n_events,
-            'inference_ms':   round(snn_result.inference_ms, 1),
-        }
-
     # LINE-LEVEL VULNERABILITY DETECTION (language-filtered)
     vulnerabilities = []
     code_lines = codeInput.split('\n')
@@ -1842,24 +1752,6 @@ def analyze(current_user):
                         ''
                     ),
                 })
-
-    # SNN temporal anomaly (Kyber Engine 3) — CWE-506: Embedded Malicious Code
-    if snn_result is not None and snn_result.is_anomalous:
-        vulnerabilities.append({
-            'line':     0,
-            'pattern':  'SNN_TEMPORAL_ANOMALY',
-            'severity': 'HIGH',
-            'description': (
-                f'Anomalous execution rhythm detected '
-                f'(ISI-CV={snn_result.isi_cv:.2f}, '
-                f'rate={snn_result.firing_rate_hz:.0f} Hz). '
-                'Pattern consistent with decryption loops, unpacking, or network probing.'
-            ),
-            'cwe':      'CWE-506',
-            'category': 'Temporal Execution Anomaly',
-            'fix_hint': 'Review timed/deferred execution, eval, exec, and subprocess calls.',
-            'snippet':  '',
-        })
 
     # Entropy anomaly flags (Phase 2) — CWE-506: Embedded Malicious Code
     for eflag in entropy_flags:
@@ -1963,7 +1855,6 @@ def analyze(current_user):
         final_malicious=_final_malicious,
         vulnerabilities=vulnerabilities,
         entropy_flags=entropy_flags,
-        snn_anomalous=bool(snn_result is not None and snn_result.is_anomalous),
         critical_keyword=bool(critical_or_high_keyword),
         code_line_count=code_line_count,
     )
@@ -3099,7 +2990,6 @@ def model_stats(current_user=None):
         'sklearn':  model is not None or MODELPATH.exists(),
         'gcn':      _GCN_ENABLED,
         'entropy':  ENTROPY_ENABLED,
-        'snn':      SNN_ENABLED,
     }
 
     return jsonify(stats)
@@ -3350,137 +3240,6 @@ def batch_scan(current_user):
         return jsonify(result[0]), result[1]
     return jsonify(result), 200
 
-@app.route('/automation/run-improver', methods=['POST'])
-@rate_limit(max_requests=6, window_seconds=60)
-def run_improver():
-    """
-    Secure webhook endpoint for Make to enqueue improvement tasks.
-    Cursor reads and executes the queue — no LLM calls here.
-    Guardrails: shared-secret auth, idempotency, structured response.
-    """
-    configured_secret = os.environ.get('MAKE_WEBHOOK_SECRET')
-    provided_secret = request.headers.get('X-Automation-Secret', '')
-    if not configured_secret:
-        return jsonify({
-            'status': 'error',
-            'error_code': 'automation_secret_not_configured',
-            'message': 'MAKE_WEBHOOK_SECRET is not configured on the server.'
-        }), 503
-
-    if not provided_secret or not hmac.compare_digest(provided_secret, configured_secret):
-        return jsonify({
-            'status': 'error',
-            'error_code': 'unauthorized',
-            'message': 'Invalid automation secret.'
-        }), 401
-
-    idempotency_key = (request.headers.get('Idempotency-Key') or '').strip()
-    if not idempotency_key:
-        return jsonify({
-            'status': 'error',
-            'error_code': 'missing_idempotency_key',
-            'message': 'Idempotency-Key header is required.'
-        }), 400
-
-    payload = request.get_json(silent=True)
-    if not isinstance(payload, dict):
-        return jsonify({
-            'status': 'error',
-            'error_code': 'invalid_json',
-            'message': 'Request body must be valid JSON object.'
-        }), 400
-
-    mode = payload.get('mode')
-    if mode != 'draft_only':
-        return jsonify({
-            'status': 'error',
-            'error_code': 'invalid_mode',
-            'message': "Only mode='draft_only' is allowed."
-        }), 400
-
-    now_ts = time.time()
-    with AUTOMATION_LOCK:
-        _cleanup_automation_runs(now_ts)
-        existing = AUTOMATION_RUNS.get(idempotency_key)
-        if existing:
-            cached = dict(existing.get('response', {}))
-            cached['duplicate'] = True
-            cached['idempotency_key'] = idempotency_key
-            return jsonify(cached), 200
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from auto_improver import add_task, queue_summary
-
-        task = add_task(
-            task_type=payload.get('task_type', 'incremental_improvement'),
-            scope=payload.get('scope'),
-            quality_gates=payload.get('quality_gates'),
-            metadata=payload.get('metadata'),
-            instruction=_extract_instruction(payload)
-        )
-        summary = queue_summary()
-
-        response_payload = {
-            'status': 'success',
-            'task_id': task['id'],
-            'idempotency_key': idempotency_key,
-            'mode': mode,
-            'message': 'Task enqueued. Cursor will execute on next check-in.',
-            'queue_summary': summary
-        }
-        http_status = 200
-    except ValueError as e:
-        app.logger.warning("Queue operation rejected: %s", str(e))
-        response_payload = {
-            'status': 'error',
-            'error_code': 'queue_full',
-            'message': 'Task queue is full or request was rejected. Please try again later.',
-            'idempotency_key': idempotency_key
-        }
-        http_status = 429
-    except Exception as e:
-        app.logger.error("Enqueue failed: %s", str(e), exc_info=True)
-        response_payload = {
-            'status': 'error',
-            'error_code': 'enqueue_failed',
-            'message': 'Internal server error',
-            'idempotency_key': idempotency_key
-        }
-        http_status = 500
-
-    with AUTOMATION_LOCK:
-        AUTOMATION_RUNS[idempotency_key] = {
-            'status': 'completed',
-            'created_at': now_ts,
-            'response': response_payload
-        }
-
-    return jsonify(response_payload), http_status
-
-
-def _automation_error(endpoint, error_code, message, status_code=500):
-    """Build a JSON error response with email_html for automation endpoints."""
-    # Log full details server-side; never expose raw exception strings in HTTP responses
-    app.logger.error("Automation error [%s] %s: %s", endpoint, error_code, message)
-    response_message = 'Internal server error' if status_code >= 500 else 'Automation request failed.'
-    sys.path.insert(0, str(ROOT))
-    try:
-        from email_builder import error_email
-        # Use response_message (never raw exception string) so html field is clean
-        html = error_email(endpoint, error_code, response_message, status_code)
-    except Exception:
-        html = (f"<p>Error on {_html.escape(str(endpoint))}: "
-                f"{_html.escape(str(error_code))}</p>")
-    return jsonify({
-        'status': 'error',
-        'error_code': error_code,
-        'notification_summary': f'{_html.escape(str(endpoint))} error: {_html.escape(str(error_code))}',
-        'message': response_message,
-        'email_html': html
-    }), status_code
-
-
 def _is_safe_external_url(url: str) -> bool:
     """Return False if url resolves to an RFC1918/loopback/link-local address."""
     import ipaddress
@@ -3505,353 +3264,6 @@ def _is_safe_external_url(url: str) -> bool:
         return False
 
 
-def _require_automation_secret():
-    """Shared auth check for automation endpoints. Returns error tuple or None."""
-    configured_secret = os.environ.get('MAKE_WEBHOOK_SECRET')
-    provided_secret = (request.headers.get('X-Automation-Secret')
-                       or request.args.get('secret', ''))
-    if not configured_secret:
-        return jsonify({
-            'status': 'error',
-            'error_code': 'automation_secret_not_configured',
-            'message': 'MAKE_WEBHOOK_SECRET is not configured on the server.'
-        }), 503
-    if not provided_secret or not hmac.compare_digest(provided_secret, configured_secret):
-        return jsonify({
-            'status': 'error',
-            'error_code': 'unauthorized',
-            'message': 'Invalid automation secret.'
-        }), 401
-    return None
-
-
-@app.route('/automation/webhook/render-deploy', methods=['POST'])
-@rate_limit(max_requests=10, window_seconds=60)
-def render_deploy_webhook():
-    """
-    Reactive Healing Loop entry point.
-    Render POSTs here on deploy failure. Circuit breaker prevents loops.
-    """
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    payload = request.get_json(silent=True)
-    if not isinstance(payload, dict):
-        return jsonify({'status': 'error', 'error_code': 'invalid_json',
-                        'notification_summary': 'Render webhook rejected — invalid JSON payload',
-                        'message': 'Request body must be valid JSON.'}), 400
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from automation_agent import handle_render_failure
-        result = handle_render_failure(payload)
-        status_code = 200 if result.get('status') != 'circuit_breaker_open' else 429
-        return jsonify(result), status_code
-    except Exception as e:
-        return _automation_error('/automation/webhook/render-deploy', 'healing_failed', str(e))
-
-
-@app.route('/automation/improve', methods=['GET', 'POST'])
-@rate_limit(max_requests=6, window_seconds=60)
-def proactive_improve():
-    """
-    Proactive Improvement Loop entry point.
-    Triggered by Make cron or manual GET. Reads ROADMAP.md and enqueues
-    the next highest-priority task for Cursor.
-    """
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from automation_agent import handle_proactive_improvement
-        result = handle_proactive_improvement()
-        return jsonify(result), 200
-    except Exception as e:
-        return _automation_error('/automation/improve', 'improve_failed', str(e))
-
-
-@app.route('/automation/status', methods=['GET'])
-@rate_limit(max_requests=20, window_seconds=60)
-def automation_status():
-    """Diagnostics: queue summary + circuit breaker state."""
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from auto_improver import queue_summary
-        from automation_agent import circuit_breaker
-        qs = queue_summary()
-        cb = circuit_breaker.status()
-        blocked_count = sum(1 for v in cb.values() if v.get("blocked"))
-        return jsonify({
-            'notification_summary': (
-                f"Queue: {qs.get('pending', 0)} pending, {qs.get('in_progress', 0)} in progress, "
-                f"{qs.get('completed', 0)} completed | "
-                f"Circuit breaker: {blocked_count} blocked error(s)"
-            ),
-            'queue': qs,
-            'circuit_breaker': cb
-        }), 200
-    except Exception as e:
-        return _automation_error('/automation/status', 'status_failed', str(e))
-
-
-@app.route('/automation/digest', methods=['GET'])
-@rate_limit(max_requests=10, window_seconds=60)
-def daily_digest():
-    """
-    Daily Security Digest — morning briefing with health score, queue state,
-    scan stats (24h), roadmap progress, and circuit breaker status.
-    """
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from automation_agent import generate_daily_digest
-        result = generate_daily_digest()
-        return jsonify(result), 200
-    except Exception as e:
-        return _automation_error('/automation/digest', 'digest_failed', str(e))
-
-
-@app.route('/automation/webhook/github-push', methods=['POST'])
-@rate_limit(max_requests=30, window_seconds=60)
-def github_push_webhook():
-    """
-    Scan-on-Push — receives a GitHub push webhook, extracts changed files,
-    fetches their content, runs security scans, and returns results.
-    """
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    payload = request.get_json(silent=True)
-    if not isinstance(payload, dict):
-        return jsonify({'status': 'error', 'error_code': 'invalid_json',
-                        'notification_summary': 'GitHub push webhook rejected — invalid JSON',
-                        'message': 'Request body must be valid JSON.'}), 400
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from automation_agent import extract_push_files
-        file_info = extract_push_files(payload)
-
-        if not file_info.get("files"):
-            return jsonify(file_info), 200
-
-        import urllib.request
-        from urllib.parse import urlparse as _urlparse
-        scan_results = []
-        threats_found = 0
-        batch_files = []
-
-        for entry in file_info["files"][:20]:
-            raw_url = entry.get("raw_url", "")
-            _parsed = _urlparse(raw_url)
-            if _parsed.scheme != "https" or _parsed.netloc != "raw.githubusercontent.com":
-                scan_results.append({"file": entry.get("path", "?"), "status": "skipped",
-                                     "reason": "Disallowed raw_url host"})
-                continue
-            try:
-                req_obj = urllib.request.Request(raw_url, headers={"User-Agent": "Soteria/1.0"})
-                with urllib.request.urlopen(req_obj, timeout=10) as resp:
-                    code = resp.read().decode("utf-8", errors="replace")
-                if len(code) > 50000:
-                    scan_results.append({"file": entry["path"], "status": "skipped",
-                                         "reason": "File too large (>50KB)"})
-                    continue
-                batch_files.append({"filename": entry["path"], "code": code})
-            except Exception as fetch_err:
-                app.logger.warning("File fetch error for %s: %s", entry.get("path"), str(fetch_err))
-                scan_results.append({"file": entry.get("path", "?"), "status": "error",
-                                     "reason": "Failed to fetch file content"})
-
-        if batch_files:
-            batch_result = process_files_batch(batch_files)
-            batch_data = batch_result[0] if isinstance(batch_result, tuple) else batch_result
-            for r in batch_data.get("results", []):
-                is_threat = r.get("status") == "malicious"
-                if is_threat:
-                    threats_found += 1
-                scan_results.append({
-                    "file": r.get("filename", ""),
-                    "status": "scanned",
-                    "risk_level": r.get("risk_level", "UNKNOWN"),
-                    "confidence": r.get("confidence", 0),
-                    "malicious": is_threat,
-                    "reason": r.get("message", ""),
-                    "language": r.get("language", "unknown"),
-                    "vulnerabilities": r.get("vulnerabilities", []),
-                })
-
-        total_scanned = sum(1 for r in scan_results if r.get("status") == "scanned")
-        high_risk = sum(1 for r in scan_results
-                        if r.get("risk_level") in ("HIGH", "CRITICAL"))
-
-        threat_label = f"{threats_found} THREAT(S)" if threats_found else "clean"
-        file_info["scan_results"] = scan_results
-        file_info["scan_summary"] = {
-            "total_scanned": total_scanned,
-            "threats_found": threats_found,
-            "high_risk": high_risk,
-            "skipped": sum(1 for r in scan_results if r.get("status") == "skipped"),
-            "errors": sum(1 for r in scan_results if r.get("status") == "error"),
-        }
-        file_info["notification_summary"] = (
-            f"Push to {file_info['repo']}/{file_info['branch']} by {file_info['pusher']} — "
-            f"{total_scanned} file(s) scanned, {threat_label}"
-            + (f", {high_risk} HIGH/CRITICAL" if high_risk else "")
-        )
-        file_info["status"] = "scan_complete"
-
-        status_code = 200 if threats_found == 0 else 200
-        return jsonify(file_info), status_code
-
-    except Exception as e:
-        return _automation_error('/automation/webhook/github-push', 'push_scan_failed', str(e))
-
-
-# ── SELF-IMPROVING ML ENDPOINTS ──────────────────────────────────────────────
-
-@app.route('/feedback', methods=['POST'])
-@token_required(optional=False)
-@rate_limit(max_requests=10, window_seconds=60)
-def submit_feedback(current_user):
-    """
-    Users submit feedback on scan results (false positive, false negative, correct).
-    Requires auth to prevent training data poisoning.
-    """
-    data = request.get_json(silent=True)
-    if not isinstance(data, dict):
-        return jsonify({'status': 'error', 'message': 'JSON body required.'}), 400
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from ml_feedback import record_feedback
-        result = record_feedback(
-            scan_id=data.get("scan_id"),
-            code_hash=data.get("code_hash"),
-            original_verdict=data.get("original_verdict", ""),
-            user_verdict=data.get("user_verdict", ""),
-            feedback_type=data.get("feedback_type", ""),
-            comment=data.get("comment", "")
-        )
-        return jsonify(result), 201
-    except ValueError as e:
-        app.logger.warning("Feedback validation error: %s", str(e))
-        return jsonify({'status': 'error', 'message': 'Invalid feedback data. Check required fields.'}), 400
-    except Exception as e:
-        app.logger.error("Feedback error: %s", str(e), exc_info=True)
-        return jsonify({'status': 'error', 'message': 'Internal server error'}), 500
-
-
-@app.route('/automation/ml-health', methods=['GET'])
-@rate_limit(max_requests=10, window_seconds=60)
-def ml_health():
-    """
-    ML model health check. If accuracy drops below threshold, auto-triggers retrain.
-    Called by Make cron (e.g. daily).
-    """
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from ml_feedback import ml_health_check
-        result = ml_health_check()
-        return jsonify(result), 200
-    except Exception as e:
-        return _automation_error('/automation/ml-health', 'ml_health_failed', str(e))
-
-
-@app.route('/automation/ml-retrain', methods=['POST'])
-@rate_limit(max_requests=2, window_seconds=3600)
-def ml_retrain():
-    """Force a model retrain. Rate-limited to 2/hour."""
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from ml_feedback import trigger_retrain
-        reason = (request.get_json(silent=True) or {}).get("reason", "manual_trigger")
-        result = trigger_retrain(reason=reason)
-        status_code = 200 if result["status"] == "retrain_success" else 500
-        return jsonify(result), status_code
-    except Exception as e:
-        return _automation_error('/automation/ml-retrain', 'retrain_failed', str(e))
-
-
-# ── LEAD GENERATION ENDPOINTS ────────────────────────────────────────────────
-
-@app.route('/automation/lead-scan', methods=['POST'])
-@rate_limit(max_requests=5, window_seconds=3600)
-def lead_scan():
-    """
-    Scan GitHub for repos with vulnerabilities and generate leads.
-    Rate-limited to 5/hour to respect GitHub API limits.
-    """
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from lead_generator import scan_for_leads
-        payload = request.get_json(silent=True) or {}
-        query_index = payload.get("query_index")
-        result = scan_for_leads(query_index=query_index)
-        return jsonify(result), 200
-    except Exception as e:
-        return _automation_error('/automation/lead-scan', 'lead_scan_failed', str(e))
-
-
-@app.route('/automation/leads', methods=['GET'])
-@rate_limit(max_requests=20, window_seconds=60)
-def leads_pipeline():
-    """Get lead pipeline summary and top leads ready for outreach."""
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from lead_generator import get_lead_pipeline_status
-        result = get_lead_pipeline_status()
-        return jsonify(result), 200
-    except Exception as e:
-        return _automation_error('/automation/leads', 'leads_failed', str(e))
-
-
-# ── GTM INTELLIGENCE ENDPOINT ────────────────────────────────────────────────
-
-@app.route('/automation/gtm-intel', methods=['GET'])
-@rate_limit(max_requests=5, window_seconds=3600)
-def gtm_intelligence():
-    """
-    Go-To-Market intelligence report. Discovers communities, monitors competitors,
-    scans trends, and generates prioritized actions.
-    """
-    auth_error = _require_automation_secret()
-    if auth_error:
-        return auth_error
-
-    try:
-        sys.path.insert(0, str(ROOT))
-        from gtm_engine import run_gtm_intel
-        result = run_gtm_intel()
-        return jsonify(result), 200
-    except Exception as e:
-        return _automation_error('/automation/gtm-intel', 'gtm_failed', str(e))
 
 
 import tempfile
@@ -4245,42 +3657,6 @@ def engines_status(current_user=None):
             "label": "Entropy Scanner",
             "description": "Shannon entropy per string/bytes literal — flags shellcode/base64",
             **_check_engine("backend.src.entropy_profiler"),
-        },
-        "snn": {
-            "label": "Spiking Neural Net (Kyber Engine 3)",
-            "description": "Micro-temporal anomaly profiler over execution traces",
-            "checkpoint_exists": os.path.exists(ROOT / "engines" / "kyber" / "snn" / "snn_baseline.pt"),
-            **_check_engine("engines.kyber.snn.profiler"),
-        },
-        "deceptinet": {
-            "label": "DeceptiNet (Engine #10)",
-            "description": "Hypergame-theoretic DRL honeypot orchestrator",
-            **_check_engine("engines.deceptinet"),
-        },
-        "symbapt": {
-            "label": "SymbAPT (Engine #11)",
-            "description": "Differentiable MITRE ATT&CK rules + Kafka APT detection",
-            **_check_engine("engines.symbapt"),
-        },
-        "rlshield": {
-            "label": "RLShield (Engine #12)",
-            "description": "MAPPO multi-agent SOC orchestrator + Wazuh",
-            **_check_engine("engines.rlshield"),
-        },
-        "memshield": {
-            "label": "MemShield (Engine #13)",
-            "description": "Taint tracking + ROP chain + heap spray detection",
-            **_check_engine("engines.memshield"),
-        },
-        "containerguard": {
-            "label": "ContainerGuard (Engine #14)",
-            "description": "eBPF syscall GNN — container escape detection",
-            **_check_engine("engines.containerguard"),
-        },
-        "agentshield": {
-            "label": "AgentShield (Engine #9)",
-            "description": "DOM Merkle-hash TOCTOU mitigation for browser agents",
-            **_check_engine("engines.agentshield"),
         },
     }
 
