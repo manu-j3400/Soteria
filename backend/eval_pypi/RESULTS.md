@@ -326,3 +326,35 @@ re-scanned over all 6,322 (it only decodes padding-first strings).
 
 Reproduce: `backend/eval_pypi/corpus_scan.py` (zips or package dirs, v4 vs v5
 side by side, `--cands` / `--only-matching` for the false-positive pass).
+
+## v5.1: precision (Dec 14, 2026)
+
+The PyPI-week releases v4 flags strong are all labeled benign (124 hand-labeled,
+29 unlabeled). Reading them showed the strong rules firing on shapes that never
+decide what runs or what leaves the machine. New opt-ins in
+`dataflow_rules_v4.py`, used by the detector:
+
+- **`cmd_position`**: `remote_cmd_exec` / `download_exec` only when network data
+  decides *what runs*: the command string, the program, the script an
+  interpreter runs (also when the interpreter is a variable), or code after
+  `-c` / `-Command`. Not when it is a later argument (`pip install pkg==<ver>`,
+  `tar -xf <downloaded archive>`, `curl -o <file> <url>`). Program variables
+  (`curl = shutil.which("curl")`) and `cmd + [...]` are resolved.
+- **`env_item`**: `env["X"]` / `env.get("X")` is one setting, not the whole environment.
+- **`hostid_auth`**: `auth=` / `headers=` / `timeout=` are not what a request sends
+  (a username sent as a login is not a beacon).
+- `shell_download`: querying the cloud metadata service is not a download, but
+  only when it is the sole host (Datadog has setup.py hooks that read a GCP
+  token from metadata.google.internal and POST it to webhook.site).
+
+All of these only remove findings, so they cannot add false positives.
+
+| | week strong releases (170 releases of the 87 projects v4 flags) | Datadog strong (2,406) |
+|---|---|---|
+| v5 | 144 releases, 79 projects | 1,546 |
+| **v5.1** | **68 releases, 35 projects** | **1,546** (0 lost) |
+
+Left on purpose: packages that download a binary or installer and run it
+(updaters, VLC / CLI bootstrap), `exec(response.text)` tools (webrunc), and
+`pyyi` (the live malware). Still noisy: `exfil_env_bulk` when code iterates
+`os.environ.items()` to build configuration (8 projects).

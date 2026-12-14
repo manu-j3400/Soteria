@@ -100,6 +100,14 @@ _OFFICIAL_INSTALLER = re.compile(
     r"https?://(claude\.ai|astral\.sh|get\.docker\.com|sh\.rustup\.rs|deno\.land|bun\.sh|ollama\.com|"
     r"install\.python-poetry\.org|pyenv\.run|get\.helm\.sh|starship\.rs|nixos\.org|"
     r"cli\.github\.com|fnm\.vercel\.app|raw\.githubusercontent\.com/nvm-sh/)", re.I)
+_METADATA_HOSTS = re.compile(r"169\.254\.169\.254|metadata\.google\.internal|fd00:ec2::254")
+
+
+def _only_metadata(cmd: str) -> bool:
+    """Querying the cloud metadata service is routine; sending what it returns elsewhere
+    (curl -d $token https://...) is credential theft, so only the metadata host may appear."""
+    hosts = re.findall(r"https?://\[?([^/'\"\s:\]]+)", cmd)
+    return bool(hosts) and all(_METADATA_HOSTS.search(h) for h in hosts)
 _HOSTID = {"gethostname", "getfqdn", "getuser", "getlogin"}
 _BUILTIN_NAMES = {"eval", "exec", "compile", "__import__", "getattr", "globals", "__builtins__",
                   "setattr", "vars", "locals"}
@@ -182,6 +190,8 @@ class _FunctionTaint:
                 return self.labels(node.value)
             return EMPTY
         if isinstance(node, ast.Subscript):
+            if "env_item" in self.opts:
+                return self.labels(node.value) - {ENV_BULK}
             return self.labels(node.value)
         if isinstance(node, ast.Call):
             return self._call_labels(node)
@@ -243,6 +253,9 @@ class _FunctionTaint:
         # open("~/.ssh/id_rsa").read() / Path(...).read_text()
         if "_CRED_PATH" in out and name in {"read", "read_text", "read_bytes", "readlines", "open"}:
             out.add(CRED_FILE)
+        if "env_item" in self.opts and name in {"get", "pop", "setdefault", "getenv"} \
+                and ENV_BULK in recv and ENV_BULK not in args:
+            out.discard(ENV_BULK)  # env.get("API_URL") is one setting, not the environment
         return frozenset(out)
 
     # ── statement walk ───────────────────────────────────────────────────────
@@ -324,6 +337,113 @@ class _FunctionTaint:
         return any(isinstance(c, ast.Constant) and isinstance(c.value, str) and "." in c.value
                    for c in ast.walk(arg))
 
+    _NON_PAYLOAD_KW = {"auth", "headers", "cookies", "timeout", "verify", "cert", "proxies",
+                       "allow_redirects", "follow_redirects", "stream"}
+    _INTERPRETERS = {"sh", "bash", "zsh", "dash", "ksh", "cmd", "cmd.exe", "powershell", "powershell.exe",
+                     "pwsh", "python", "python3", "python2", "py", "node", "perl", "ruby", "php", "wscript",
+                     "cscript", "mshta", "rundll32", "msiexec", "osascript"}
+    _CODE_FLAGS = {"-c", "-e", "/c", "/C", "/k", "-Command", "-command", "-EncodedCommand", "-enc", "-ec",
+                   "-File", "-file", "--eval", "-r"}
+
+    def payload_labels(self, call: ast.Call) -> frozenset[str]:
+        """opts={'hostid_auth'}: labels of what a request sends, ignoring auth / headers /
+        timeout keywords (sending your username as a login is not a beacon)."""
+        out: set[str] = set()
+        for a in call.args:
+            out |= self.labels(a)
+        for kw in call.keywords:
+            if kw.arg not in self._NON_PAYLOAD_KW:
+                out |= self.labels(kw.value)
+        return frozenset(out)
+
+    def _list_literal(self, node: ast.AST):
+        if isinstance(node, (ast.List, ast.Tuple)):
+            return node.elts
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):  # cmd + ["-o", out]
+            left = self._list_literal(node.left)
+            right = self._list_literal(node.right) if left is not None else None
+            return None if left is None else left + (right if right is not None else [node.right])
+        if isinstance(node, ast.Name):
+            last = None
+            for st in self._stmts():
+                if isinstance(st, ast.Assign) and len(st.targets) == 1 and \
+                        isinstance(st.targets[0], ast.Name) and st.targets[0].id == node.id:
+                    last = st.value
+            if isinstance(last, (ast.List, ast.Tuple)):
+                return last.elts
+        return None
+
+    def _program_name(self, node: ast.AST) -> str | None:
+        if isinstance(node, ast.Call) and _call_name(node) == "str" and node.args:
+            node = node.args[0]
+        if isinstance(node, ast.Name):  # curl = shutil.which("curl"); cli = "docker"
+            for st in self._stmts():
+                if isinstance(st, ast.Assign) and len(st.targets) == 1 and \
+                        isinstance(st.targets[0], ast.Name) and st.targets[0].id == node.id:
+                    found = self._program_name(st.value) if not isinstance(st.value, ast.Name) else None
+                    if found:
+                        return found
+            return None
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value.strip().rsplit("/", 1)[-1].rsplit("\\", 1)[-1].lower()
+        if _dotted(node) == "sys.executable":
+            return "python"
+        if isinstance(node, ast.Call) and _call_name(node) == "which" and node.args and \
+                isinstance(node.args[0], ast.Constant):
+            return str(node.args[0].value).lower()
+        return None
+
+    def command_labels(self, call: ast.Call) -> frozenset[str]:
+        """opts={'cmd_position'}: labels of the part of a command that decides what runs:
+        the program, the script an interpreter runs, or code passed with -c / -Command.
+        Data in later arguments (a version, a downloaded archive to unpack) does not count."""
+        a0 = call.args[0] if call.args else next((k.value for k in call.keywords if k.arg == "args"), None)
+        if a0 is None:
+            return EMPTY
+        elts = self._list_literal(a0)
+        if elts is None:  # a command string, or a list built some other way
+            return self.labels(a0)
+        if not elts:
+            return EMPTY
+        if self.labels(elts[0]):  # the program itself came from the network (a downloaded path)
+            return self.labels(elts[0])
+        prog = self._program_name(elts[0])
+        if prog is None:
+            if isinstance(elts[0], ast.Starred):
+                return self.labels(a0)
+            # the program did not come from the network. It may still be an interpreter held in a
+            # variable ([python_exe, downloaded_script]), so the script slot and -c code count.
+            if len(elts) > 1 and not (isinstance(elts[1], ast.Constant) and str(elts[1].value).startswith("-")) \
+                    and self.labels(elts[1]):
+                return self.labels(elts[1])
+            for i, e in enumerate(elts[1:], 1):
+                if isinstance(e, ast.Constant) and e.value in self._CODE_FLAGS:
+                    out: set[str] = set()
+                    for x in elts[i + 1:]:
+                        out |= self.labels(x)
+                    return frozenset(out)
+            return EMPTY
+        if prog.removesuffix(".exe") not in {p.removesuffix(".exe") for p in self._INTERPRETERS} \
+                and not prog.startswith("python"):
+            return EMPTY
+        out: set[str] = set()
+        i = 1
+        while i < len(elts):
+            e = elts[i]
+            v = e.value if isinstance(e, ast.Constant) and isinstance(e.value, str) else None
+            if v in self._CODE_FLAGS:
+                for x in elts[i + 1:]:
+                    out |= self.labels(x)
+                return frozenset(out)
+            if v == "-m":
+                i += 2
+                continue
+            if v is not None and v.startswith("-"):
+                i += 1
+                continue
+            return self.labels(e)  # the script the interpreter runs
+        return frozenset(out)
+
     def const_strings(self) -> dict[str, list[str]]:
         """name -> string constants assigned to it in this scope (for opts={'shell_consts'})."""
         if self._consts is None:
@@ -394,7 +514,8 @@ class _FunctionTaint:
                     # calling exec/eval through an alias is obfuscation in itself
                     found.append(Finding("decoded_exec", func, line))
             elif name in _CMD_EXEC and (base in _CMD_BASES or self._bare_cmd(node)):
-                if NET in args:
+                cmd_args = self.command_labels(node) if "cmd_position" in self.opts else args
+                if NET in cmd_args:
                     found.append(Finding("remote_cmd_exec", func, line))
                 consts = " ".join(c.value for a in node.args for c in ast.walk(a)
                                   if isinstance(c, ast.Constant) and isinstance(c.value, str))
@@ -405,10 +526,13 @@ class _FunctionTaint:
                                              for v in self.const_strings().get(n.id, []))
                 pattern = _SHELL_DOWNLOAD_STRICT if "shell_consts" in self.opts else _SHELL_DOWNLOAD
                 if consts and pattern.search(consts) and \
-                        not ("shell_consts" in self.opts and _OFFICIAL_INSTALLER.search(consts)) and \
+                        not ("shell_consts" in self.opts and (_OFFICIAL_INSTALLER.search(consts)
+                                                              or _only_metadata(consts))) and \
                         not re.match(r"\s*(git|pip|python|cmake|make|conda|npm)\b", consts):
                     found.append(Finding("shell_download", func, line))
-            if name in _EXEC_FILE and NETFILE in args and (base in _CMD_BASES or self._bare_cmd(node)):
+            if name in _EXEC_FILE and (base in _CMD_BASES or self._bare_cmd(node)) and NETFILE in (
+                    self.command_labels(node) if "cmd_position" in self.opts and name not in
+                    {"startfile", "execv", "execve", "execl", "spawnv"} else args):
                 found.append(Finding("download_exec", func, line))
             is_get_beacon = ("urlopen_get" in self.opts and name == "urlopen" and len(node.args) == 1
                              and not node.keywords and HOSTID in self.labels(node.args[0]))
@@ -416,12 +540,14 @@ class _FunctionTaint:
                 # urlopen(url) with no body is a GET: hostname in the URL is a beacon
                 found.append(Finding("exfil_hostid", func, line))
             elif name in _NET_SEND and (base in _NET_BASES or name == "urlopen"):
+                sent = self.payload_labels(node) if "hostid_auth" in self.opts else args
                 for lab, rule in ((ENV_BULK, "exfil_env_bulk"), (CRED_FILE, "exfil_cred_file"),
                                   (HOSTINFO, "exfil_hostinfo")):
-                    if lab in args:
+                    if lab in sent:
                         found.append(Finding(rule, func, line))
             # hostname/username smuggled out in a GET URL / params, or as a DNS label
-            if name == "get" and base in _NET_BASES and HOSTID in args:
+            if name == "get" and base in _NET_BASES and HOSTID in (
+                    self.payload_labels(node) if "hostid_auth" in self.opts else args):
                 found.append(Finding("exfil_hostid", func, line))
             elif name in _DNS and HOSTID in args and node.args and self._glued_to_domain(node.args[0]):
                 # gethostbyname(gethostname()) is the usual "what's my LAN IP" idiom
@@ -523,6 +649,10 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
     opts: further opt-in extensions (Dec 2026, also off by default):
         "obfuscation"   eval/exec/compile of a builtin name ("eval", "\x63ompile") -> builtin_obfuscation
         "shell_consts"  shell_download also checks strings assigned to variables passed to the command
+        "cmd_position"  remote_cmd_exec / download_exec only when network data decides what runs
+                        (program, interpreter script, -c code), not when it is a later argument
+        "env_item"      env["X"] / env.get("X") is one value, not the whole environment
+        "hostid_auth"   auth= / headers= / timeout= are not what a request sends out
     """
     cmd = {rel: _cmd_imports(tree) for rel, tree in modules}
     scopes = [(rel, name, body, node) for rel, tree in modules for name, body, node in _scopes(tree)]
