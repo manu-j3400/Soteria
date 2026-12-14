@@ -92,7 +92,17 @@ _SHELL_DOWNLOAD = re.compile(
     r"base64\s+(-d|--decode)[^|]*\|\s*(ba|z)?sh\b|metadata\.google\.internal|169\.254\.169\.254|"
     r"\b(curl|wget)\b[^\n]*\$\(?\s*(hostname|whoami|id|uname|pwd)|"
     r"\b(curl|wget)\b[^\n]*\$\{?(github_token|aws_|npm_token|pypi_token))", re.I)
+# opts={"shell_consts"}: certutil only in its download/decode modes, and curl|sh from
+# well-known official installers is not a downloader (PyPI week false positives).
+_SHELL_DOWNLOAD_STRICT = re.compile(
+    _SHELL_DOWNLOAD.pattern.replace(r"certutil|", r"certutil[^\n]*-(urlcache|decode|verifyctl)|"), re.I)
+_OFFICIAL_INSTALLER = re.compile(
+    r"https?://(claude\.ai|astral\.sh|get\.docker\.com|sh\.rustup\.rs|deno\.land|bun\.sh|ollama\.com|"
+    r"install\.python-poetry\.org|pyenv\.run|get\.helm\.sh|starship\.rs|nixos\.org|"
+    r"cli\.github\.com|fnm\.vercel\.app|raw\.githubusercontent\.com/nvm-sh/)", re.I)
 _HOSTID = {"gethostname", "getfqdn", "getuser", "getlogin"}
+_BUILTIN_NAMES = {"eval", "exec", "compile", "__import__", "getattr", "globals", "__builtins__",
+                  "setattr", "vars", "locals"}
 _DNS = {"gethostbyname", "gethostbyname_ex", "getaddrinfo", "resolve", "query"}
 _EXEC_FILE = {"startfile", "execv", "execve", "execl", "spawnv"} | _CMD_EXEC
 _HOSTINFO = {"gethostname", "getfqdn", "getuser", "getlogin", "node", "uname", "platform",
@@ -150,9 +160,11 @@ class _FunctionTaint:
     def __init__(self, body: list[ast.stmt], returns: dict[str, frozenset[str]],
                  cmd_names: frozenset[str] = EMPTY,
                  init_env: dict[str, frozenset[str]] | None = None,
-                 urlopen_get: bool = False):
+                 urlopen_get: bool = False, opts: frozenset[str] = frozenset()):
         self.body = body
-        self.urlopen_get = urlopen_get  # see analyze_package(urlopen_get_hostid=)
+        # opt-in extensions, see analyze_package(opts=)
+        self.opts = frozenset(opts) | ({"urlopen_get"} if urlopen_get else frozenset())
+        self._consts: dict[str, list[str]] | None = None
         self.returns = returns          # package-wide: function name -> return labels
         self.cmd_names = cmd_names      # names imported from subprocess / os in this module
         self.env: dict[str, frozenset[str]] = dict(init_env or {})  # v4: pre-labeled params
@@ -312,6 +324,21 @@ class _FunctionTaint:
         return any(isinstance(c, ast.Constant) and isinstance(c.value, str) and "." in c.value
                    for c in ast.walk(arg))
 
+    def const_strings(self) -> dict[str, list[str]]:
+        """name -> string constants assigned to it in this scope (for opts={'shell_consts'})."""
+        if self._consts is None:
+            self._consts = {}
+            for node in self._stmts():
+                if isinstance(node, ast.Assign) and len(node.targets) == 1 \
+                        and isinstance(node.targets[0], ast.Name):
+                    vals = [c.value for c in ast.walk(node.value)
+                            if isinstance(c, ast.Constant) and isinstance(c.value, str)]
+                    vals += [v for n in ast.walk(node.value) if isinstance(n, ast.Name)
+                             and n.id != node.targets[0].id for v in self._consts.get(n.id, [])]
+                    if vals:
+                        self._consts.setdefault(node.targets[0].id, []).extend(vals)
+        return self._consts
+
     def _bare_cmd(self, call: ast.Call) -> bool:
         return isinstance(call.func, ast.Name) and (call.func.id in _CMD_BARE or call.func.id in self.cmd_names)
 
@@ -354,6 +381,12 @@ class _FunctionTaint:
             base = dotted.split(".")[0].lower() if "." in dotted else ""
             args = self._args_labels(node)
             line = getattr(node, "lineno", 0)
+            if "obfuscation" in self.opts and name in (execs | {"eval", "exec", "compile"}) - {"__import__"} \
+                    and len(node.args) == 1 \
+                    and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str) \
+                    and node.args[0].value.strip() in _BUILTIN_NAMES:
+                # eval("eval"), eval("\x63ompile"): rebuilding builtins from strings is pure evasion
+                found.append(Finding("builtin_obfuscation", func, line))
             if isinstance(node.func, ast.Name) and name in execs:
                 if NET in args:
                     found.append(Finding("remote_code_exec", func, line))
@@ -365,12 +398,19 @@ class _FunctionTaint:
                     found.append(Finding("remote_cmd_exec", func, line))
                 consts = " ".join(c.value for a in node.args for c in ast.walk(a)
                                   if isinstance(c, ast.Constant) and isinstance(c.value, str))
-                if consts and _SHELL_DOWNLOAD.search(consts) and \
+                if "shell_consts" in self.opts:
+                    # the command string is often built in a variable first
+                    consts += " " + " ".join(v for a in node.args for n in ast.walk(a)
+                                             if isinstance(n, ast.Name)
+                                             for v in self.const_strings().get(n.id, []))
+                pattern = _SHELL_DOWNLOAD_STRICT if "shell_consts" in self.opts else _SHELL_DOWNLOAD
+                if consts and pattern.search(consts) and \
+                        not ("shell_consts" in self.opts and _OFFICIAL_INSTALLER.search(consts)) and \
                         not re.match(r"\s*(git|pip|python|cmake|make|conda|npm)\b", consts):
                     found.append(Finding("shell_download", func, line))
             if name in _EXEC_FILE and NETFILE in args and (base in _CMD_BASES or self._bare_cmd(node)):
                 found.append(Finding("download_exec", func, line))
-            is_get_beacon = (self.urlopen_get and name == "urlopen" and len(node.args) == 1
+            is_get_beacon = ("urlopen_get" in self.opts and name == "urlopen" and len(node.args) == 1
                              and not node.keywords and HOSTID in self.labels(node.args[0]))
             if is_get_beacon:
                 # urlopen(url) with no body is a GET: hostname in the URL is a beacon
@@ -467,7 +507,7 @@ def _bind(ft: _FunctionTaint, call: ast.Call, fdef: _Def, via_self: bool,
 
 def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
                     local_generic: bool = True, max_contexts: int = 400,
-                    urlopen_get_hostid: bool = False,
+                    urlopen_get_hostid: bool = False, opts: frozenset[str] = frozenset(),
                     param_labels: frozenset[str] = EXFIL_PARAM_LABELS) -> list[tuple[str, Finding]]:
     """modules: (rel_path, parsed tree). Returns (rel_path, Finding) pairs.
 
@@ -480,6 +520,9 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
         hostname/username in the URL is exfil_hostid rather than exfil_hostinfo.
         Added Dec 2026 after the evaluation; off by default so the frozen v4
         numbers in eval_pypi/RESULTS.md reproduce. The scanner turns it on.
+    opts: further opt-in extensions (Dec 2026, also off by default):
+        "obfuscation"   eval/exec/compile of a builtin name ("eval", "\x63ompile") -> builtin_obfuscation
+        "shell_consts"  shell_download also checks strings assigned to variables passed to the command
     """
     cmd = {rel: _cmd_imports(tree) for rel, tree in modules}
     scopes = [(rel, name, body, node) for rel, tree in modules for name, body, node in _scopes(tree)]
@@ -493,7 +536,7 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
         for rel, name, body, _ in scopes:
             if name == "<module>" or n_defs[name] > 1 or name in _GENERIC_NAMES:
                 continue
-            ft = _FunctionTaint(body, returns, cmd[rel], urlopen_get=urlopen_get_hostid)
+            ft = _FunctionTaint(body, returns, cmd[rel], urlopen_get=urlopen_get_hostid, opts=opts)
             ft.solve()
             lab = ft.return_labels()
             if lab:
@@ -547,7 +590,7 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
     seen: set[tuple[str, str, int]] = set()
     pending = []
     for rel, name, body, _ in scopes:
-        ft = _FunctionTaint(body, returns, cmd[rel], urlopen_get=urlopen_get_hostid)
+        ft = _FunctionTaint(body, returns, cmd[rel], urlopen_get=urlopen_get_hostid, opts=opts)
         ft.solve()
         for f in ft.findings(name):
             out.append((rel, f))
@@ -564,7 +607,7 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
         if key in memo or len(memo) >= max_contexts:
             return
         memo.add(key)
-        ft = _FunctionTaint(fdef.body, returns, cmd[crel], init_env=dict(b), urlopen_get=urlopen_get_hostid)
+        ft = _FunctionTaint(fdef.body, returns, cmd[crel], init_env=dict(b), urlopen_get=urlopen_get_hostid, opts=opts)
         ft.solve()
         for f in ft.findings(fdef.name):
             if (crel, f.rule, f.line) not in seen:
