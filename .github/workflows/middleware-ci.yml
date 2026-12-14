@@ -33,7 +33,7 @@ jobs:
           MAKE_WEBHOOK_SECRET: ci-test-secret
         run: |
           python -m pytest tests/ backend/tests/ -v --tb=short \
-            -k "not (TestAutomation or test_analyze_syntax_error_code)"
+            -k "not test_analyze_syntax_error_code"
 
       - name: Upload test results
         if: always()
