@@ -34,6 +34,14 @@ which was not yet in OSV or Datadog and was reported to PyPI; and `asurion`
 99.0.0, a dependency-confusion package. Known misses (`memories-core`,
 `hx-depconf-canary`) are documented in the results file.
 
+**Evasion handling (v5, Dec 2026).** On the Datadog malware corpus (2,416
+packages with Python code), strong detection went from 46.4% to **64.0%**,
+with no new false alarms on the 6,322 PyPI-week releases the new rules could
+touch. Hidden base64/zlib payloads, escaped `eval` chains, request-catcher
+beacons, install-time fingerprinting and commands assembled in variables are
+now caught. These rules were built by reading the misses, so treat the numbers
+as optimistic until the next live run; details in RESULTS.md.
+
 That gap is why the ML model no longer decides anything: it learned that
 "has imports" means malicious, and scoring per function guarantees a flag on
 almost every real package. Its score is still reported as `ml_probability`.
@@ -66,12 +74,15 @@ almost every real package. Its score is still reported as `ml_probability`.
 | Pattern issues only | not malicious | up to HIGH |
 | Nothing found | not malicious | LOW |
 
-Dataflow findings: remote code / command execution, environment and
-credential exfiltration, host beacons (hostname in a URL or DNS lookup),
-download-and-execute, shell downloaders (`curl | sh`, `powershell -enc`,
-`certutil`), reverse shells. Taint is followed across functions, including
-values passed as arguments (`backend/src/dataflow_rules_v4.py`). Nothing is
-executed; it is all static analysis of the AST.
+Findings: remote code / command execution, environment and credential
+exfiltration, host beacons (hostname in a URL or DNS lookup), install-time
+fingerprinting, request-catcher beacons, download-and-execute, shell
+downloaders (`curl | sh`, `powershell -enc`, `certutil`), reverse shells,
+hidden payloads (base64 / hex / zlib / reversed, decoded and analyzed),
+escaped `eval` chains, and hidden shell commands. Taint is followed across
+functions, including values passed as arguments (`backend/src/detector.py`,
+built on `dataflow_rules_v4.py`). Nothing is executed; it is all static
+analysis of the AST.
 
 ---
 
@@ -131,10 +142,11 @@ python -m pytest tests backend/tests          # API, auth, dataflow rules, detec
 cd frontend && npx tsc --noEmit && npm run build
 ```
 
-`tests/detection_samples.py` holds 10 malicious and 10 benign samples modelled
-on the PyPI findings; `tests/test_detection_benchmark.py` requires every
-malicious one to be flagged with its line and no benign one to be called
-malicious, whatever the ML score says.
+`tests/detection_samples.py` holds malicious, evasion and benign samples
+modelled on the PyPI and Datadog findings, including benign shapes that fooled
+earlier rule versions; `tests/test_detection_benchmark.py` requires every
+malicious one to be flagged and no benign one to be called malicious, whatever
+the ML score says.
 
 Older research engines (honeypots, APT hunting, SNN profiler, Rust agents) and
 the sales automation scripts live on the `experimental` branch.

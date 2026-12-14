@@ -267,3 +267,62 @@ weights use the actual fetched share, which runs slightly above
 Nothing from PyPI or the malware set is installed, imported or executed. Only
 `.py` text is kept; Datadog samples stay in their encrypted zips and stored code
 snippets are zlib+base64 encoded so antivirus doesn't delete result files.
+
+## v5: evasion handling (Dec 14, 2026)
+
+`backend/src/detector.py` = v4 rules plus what a read of the v4 misses in the
+Datadog corpus called for. All static: payloads are decoded and parsed, never run.
+This is what the scanner (`/analyze`, `/batch-scan`) uses.
+
+- **Hidden payloads.** String/bytes constants that are code, or decode to it
+  (base64, urlsafe, hex, zlib/gzip/bz2/lzma, reversed strings, nested up to 3
+  levels), are analyzed as extra modules. `obfuscated_payload` when such a
+  payload is exec'd and does more than computation.
+- **`builtin_obfuscation`**: `eval("\x65\166\x61\x6c")`-style rebuilding of builtins.
+- **`collector_beacon`**: a request-catcher / OAST host (webhook.site, interactsh,
+  oast.*, pipedream, Burp Collaborator, canarytokens, dnslog ...), possibly
+  base64-encoded, that reaches a network call (directly, through a variable, or
+  a loop over a list of URLs).
+- **`install_beacon`**: `exfil_hostinfo` in install-time code (a `setup.py` that
+  calls `setup()`, build hooks, a top-level `__init__.py`).
+- **`decoded_cmd_exec`**: a shell command decoded from an encoded constant and run.
+- **`shell_download`** also checks command strings built in variables; certutil
+  only in download/decode modes; well-known official installers (claude.ai,
+  astral.sh, get.docker.com, sh.rustup.rs ...) are not downloaders.
+- v4 opt-ins (`opts=`, `urlopen_get_hostid=`) keep the frozen v3/v4 numbers above reproducible.
+
+### Datadog corpus (2,467 packages; 2,416 with parseable .py after skipping tests)
+
+| | strong |
+|---|---|
+| v4 (as shipped in 2.0) | 1,122 (46.4%) |
+| v5 | **1,546 (64.0%)** |
+
+424 newly caught, 0 lost. Sole new rule responsible: collector_beacon 148,
+obfuscated_payload 85, builtin_obfuscation 60, shell_download 54,
+install_beacon 35, decoded_cmd_exec 16, several 15, others 11. Unique payload
+shapes (name-agnostic hash of the most suspicious file): 127 of the 483 shapes v4
+missed are now caught. 135 missed packages carry no code-level signal at all
+(metadata-only typosquats, stealers declared in `install_requires`, binaries).
+
+**Optimistic:** the rules were designed by reading these misses, so this is not a
+held-out number. The next live collector run is the test.
+
+### PyPI week (false positives)
+
+6,322 of the 15,203 releases contain a string the new rules key on (decoders,
+collector hosts, `powershell`/`certutil`/`/dev/tcp`, `gethostname`/`getuser`,
+`eval("`); the rest cannot gain a v5 finding. Those 6,322 were scanned (matching
+files only, tests skipped) with v4 and v5 side by side.
+
+First pass: 26 new strong releases from 9 projects, all benign. Shapes: ordinary
+`bytes.decode()` output passed to subprocess, a CLI subcommand file named
+`setup.py`, `curl | bash` of an official installer, `certutil -addstore` for a CA,
+`__import__("builtins").open`, and security tools listing webhook.site in test
+data or prompts. The rules were tightened for each (above). **After: 0 new strong
+releases.** Also tuned on this data, so optimistic; scanning matching files only
+can miss cross-file context, and the late reversed-base64 change was not
+re-scanned over all 6,322 (it only decodes padding-first strings).
+
+Reproduce: `backend/eval_pypi/corpus_scan.py` (zips or package dirs, v4 vs v5
+side by side, `--cands` / `--only-matching` for the false-positive pass).
