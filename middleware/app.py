@@ -95,6 +95,10 @@ except ImportError as e:
     CWE_LOOKUP = {}
     LANGUAGE_FILTER = {}
 
+# Malware verdict: package-level dataflow rules (measured on real PyPI, see
+# backend/eval_pypi/RESULTS.md). Pure-AST, no execution.
+from malware_verdict import python_evidence as _python_evidence, decide as _decide_verdict
+
 # Entropy profiler (Phase 2) — torch-free; fails silently if unavailable
 try:
     from entropy_profiler import get_anomalous_annotations as _get_entropy_flags
@@ -1591,7 +1595,11 @@ def analyze(current_user):
         except Exception as _e:
             print(f"Entropy profiler error: {_e}")
 
-    # 4. INITIALIZE DEFAULTS
+    # 4. MALWARE EVIDENCE — dataflow rules on the un-normalized tree
+    dataflow_evidence = _python_evidence(_py_tree) if detected_language == 'python' else []
+
+    # ML / GCN scores below are advisory only: they are reported in metadata and
+    # never decide the verdict (0.02% precision on a real PyPI week).
     maliciousProb = 0.1
     confidence = 50.0
 
@@ -1608,22 +1616,11 @@ def analyze(current_user):
                 if sev in ["CRITICAL", "HIGH"]:
                     critical_or_high_keyword = kw
 
-    # If we found a critical keyword, bump base probability before ML
-    if critical_or_high_keyword:
-        maliciousProb = 0.85
-
-    # Entropy floor: high-entropy literals indicate packed/obfuscated payloads
-    if entropy_flags:
-        maliciousProb = max(maliciousProb, 0.75)
-
     # 5. AI VERDICT
     try:
         if model is not None and hasattr(model, 'predict_proba'):
             probability = model.predict_proba(featuresDf)[0]
-            # ONLY override if ML actually thinks it's strictly worse, or if no critical keywords exist
-            if probability[1] > maliciousProb:
-                maliciousProb = probability[1]
-                confidence = round(max(probability) * 100, 1)
+            maliciousProb = float(probability[1])
     except Exception as e:
         # Model may not support new language features - use keyword detection only
         print(f"Model prediction failed: {e}")
@@ -1641,11 +1638,6 @@ def analyze(current_user):
                 from trainerModel_GCN import predict_gcn  # type: ignore[import]
                 _, gcn_prob = predict_gcn(_gcn_model, gcn_data)
                 gcn_probability = round(gcn_prob, 4)
-                if _gcn_f1 >= 0.60:
-                    # Confidence = distance from 0.5 (0=uncertain, 1=very confident)
-                    gcn_confidence = 2.0 * abs(gcn_prob - 0.5)
-                    gcn_weight = 0.2 + 0.4 * gcn_confidence  # 0.2 (uncertain) → 0.6 (confident)
-                    maliciousProb = (1 - gcn_weight) * maliciousProb + gcn_weight * gcn_prob
                 # Update drift buffer
                 with _GCN_DRIFT_LOCK:
                     _GCN_PROB_BUFFER.append(gcn_probability)
@@ -1657,31 +1649,12 @@ def analyze(current_user):
     # 6. RISK HIERARCHY LOGIC
     code_line_count = len([l for l in codeInput.splitlines() if l.strip()])
 
-    # Priority 1: CRITICAL or HIGH Keyword Match (always wins)
-    if critical_or_high_keyword:
-        verdict = True
-        riskLabel = highest_keyword_severity
-        detail = BUZZ_WORDS.get(critical_or_high_keyword, "Suspicious pattern detected")
-        message = f"Immediate threat: {detail}"
-        
-    # Priority 2: Very High AI Confidence on complex code (ML-only verdict)
-    # Require 0.97+ threshold AND at least 5 meaningful lines to prevent false positives on trivial code
-    elif maliciousProb > 0.97 and code_line_count >= 5 and not critical_or_high_keyword:
-        verdict = True
-        riskLabel = "HIGH"
-        message = f"AI detected complex threat pattern: {round(maliciousProb * 100)}% confidence"
-        
-    # Priority 3: Medium Risk / Suspicious
-    elif maliciousProb > 0.60 or highest_keyword_severity == "MEDIUM":
-        verdict = False
-        riskLabel = "MEDIUM"
-        message = "Suspicious patterns noted, but insufficient evidence for threat classification"
-        
-    # Priority 4: Safe (LOW or no keywords, low ML risk)
-    else:
-        verdict = False
-        riskLabel = "LOW"
-        message = "Code structure follows standard safety profiles"
+    _decision = _decide_verdict(detected_language, dataflow_evidence, triggerKeywords,
+                                SEVERITY_LOOKUP, BUZZ_WORDS)
+    verdict = _decision['verdict']
+    riskLabel = _decision['risk_level']
+    message = _decision['reason']
+    confidence = _decision['confidence']
 
     result = {
         'malicious': verdict,
@@ -1691,7 +1664,9 @@ def analyze(current_user):
         'language': detected_language,
         'metadata': {
             'nodes_scanned':    len(featuresDf.columns),
-            'engine':           'ACID v3.0 (Multi-Language)',
+            'engine':           'Soteria 2.0 (dataflow-first)',
+            'verdict_basis':    _decision['basis'],
+            'ml_probability':   round(maliciousProb, 4),
             'supported_languages': ['python', 'java', 'javascript', 'typescript', 'c', 'cpp', 'c_sharp', 'go', 'ruby', 'php', 'rust', 'kotlin', 'swift'],
             'process_time':     'Real-time',
             'gcn_probability':  gcn_probability,
@@ -1701,8 +1676,8 @@ def analyze(current_user):
     }
 
     # LINE-LEVEL VULNERABILITY DETECTION (language-filtered)
-    vulnerabilities = []
     code_lines = codeInput.split('\n')
+    vulnerabilities = [e.as_vulnerability(code_lines) for e in dataflow_evidence]
     for line_num, line_text in enumerate(code_lines, 1):
         for pattern in _active_kw:
             if pattern in line_text:
@@ -1826,16 +1801,14 @@ def analyze(current_user):
 
         result['summary'] = generate_tldr_summary(vulnerabilities)
 
-        # Elevate verdict/risk if scanner found HIGH or CRITICAL issues the ML missed
+        # Issues raise the risk level, never the malicious verdict. CRITICAL is
+        # reserved for code with malicious-behavior evidence.
         _max_sev = max((_sev_rank.get(v.get('severity', 'LOW'), 1) for v in vulnerabilities), default=1)
+        if not result.get('malicious'):
+            _max_sev = min(_max_sev, 3)
         _cur_rank = _sev_rank.get(result.get('risk_level', 'LOW'), 1)
         if _max_sev > _cur_rank:
-            _new_label = {4: 'CRITICAL', 3: 'HIGH', 2: 'MEDIUM', 1: 'LOW'}[_max_sev]
-            result['risk_level'] = _new_label
-            if _max_sev >= 3:  # HIGH or CRITICAL → flag as threat
-                result['malicious'] = True
-                if not result.get('reason') or result.get('risk_level') in ('LOW', 'MEDIUM'):
-                    result['reason'] = f"{_new_label.capitalize()} severity vulnerability detected by pattern scanner"
+            result['risk_level'] = {4: 'CRITICAL', 3: 'HIGH', 2: 'MEDIUM', 1: 'LOW'}[_max_sev]
     else:
         result['summary'] = "No vulnerabilities detected. Code follows standard safety profiles."
 
@@ -3342,46 +3315,21 @@ def process_files_batch(files, user_id=None):
             }
             triggerKeywords = [k for k in _active_kw_b if k in clean_code_b]
             
-            # ML prediction
-            maliciousProb = 0.5 if triggerKeywords else 0.1
-            confidence = 50.0
+            # Same evidence-based verdict as /analyze; the ML score is not used.
+            _tree_b = None
+            if detected_language == 'python':
+                try:
+                    _tree_b = ast.parse(code)
+                except SyntaxError:
+                    _tree_b = None
+            _ev_b = _python_evidence(_tree_b) if _tree_b is not None else []
+            _dec_b = _decide_verdict(detected_language, _ev_b, triggerKeywords,
+                                     SEVERITY_LOOKUP, BUZZ_WORDS)
+            verdict = _dec_b['verdict']
+            riskLabel = _dec_b['risk_level']
+            message = _dec_b['reason']
+            confidence = _dec_b['confidence']
 
-            try:
-                if model is not None and hasattr(model, 'predict_proba'):
-                    probability = model.predict_proba(featuresDf)[0]
-                    maliciousProb = probability[1]
-                    confidence = round(max(probability) * 100, 1)
-            except Exception as e:
-                print(f"Batch model prediction failed: {e}")
-            
-            # Risk classification
-            highest_keyword_severity = "LOW"
-            critical_or_high_keyword = None
-            if triggerKeywords:
-                severity_ranks = {"LOW": 1, "MEDIUM": 2, "HIGH": 3, "CRITICAL": 4}
-                for kw in triggerKeywords:
-                    sev = SEVERITY_LOOKUP.get(kw, "MEDIUM")
-                    if severity_ranks.get(sev, 0) > severity_ranks.get(highest_keyword_severity, 0):
-                        highest_keyword_severity = sev
-                        critical_or_high_keyword = kw
-
-            if critical_or_high_keyword and highest_keyword_severity in ["CRITICAL", "HIGH"]:
-                verdict = True
-                riskLabel = highest_keyword_severity
-                message = f"Immediate threat: {BUZZ_WORDS.get(critical_or_high_keyword, 'Suspicious pattern')}"
-            elif maliciousProb > 0.85:
-                verdict = True
-                riskLabel = "HIGH"
-                message = f"Critical structural anomaly: {round(maliciousProb * 100)}% confidence"
-            elif maliciousProb > 0.40 or highest_keyword_severity == "MEDIUM":
-                verdict = False
-                riskLabel = "MEDIUM"
-                message = "Suspicious patterns noted"
-            else:
-                verdict = False
-                riskLabel = "LOW"
-                message = "Standard safety profile"
-            
             if verdict:
                 total_threats += 1
             total_risk_score += risk_weights.get(riskLabel, 0)

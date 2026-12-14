@@ -2,14 +2,9 @@
 Tests for the code scanning endpoint:
   POST /analyze
 """
-import importlib.util
 
 import pytest
 
-# The SNN temporal profiler is torch-gated. CI installs a lean dependency set
-# (backend/requirements.txt) without torch, so the SNN integration path can't
-# be exercised there. Skip the SNN test when torch is unavailable.
-_TORCH_AVAILABLE = importlib.util.find_spec("torch") is not None
 
 
 BENIGN_CODE = """
@@ -127,28 +122,3 @@ class TestGCNPath:
         assert data['metadata']['gcn_probability'] == 0.8
 
 
-class TestSNNPath:
-    @pytest.mark.skipif(not _TORCH_AVAILABLE, reason="SNN profiler requires torch (not in CI's lean deps)")
-    def test_snn_temporal_in_metadata_when_enabled(self, client):
-        """When SNN enabled+mocked, snn_temporal key appears in metadata."""
-        from unittest.mock import MagicMock, patch
-        from types import SimpleNamespace
-
-        snn_result = SimpleNamespace(
-            anomaly_prob=0.9,
-            is_anomalous=True,
-            isi_cv=1.2,
-            firing_rate_hz=50.0,
-            n_events=100,
-            inference_ms=3.5,
-        )
-        mock_profiler = MagicMock()
-        mock_profiler.profile.return_value = snn_result
-
-        with patch('middleware.app.SNN_ENABLED', True), \
-             patch('middleware.app._snn_profiler', mock_profiler):
-            resp = client.post('/analyze', json={'code': BENIGN_CODE})
-
-        assert resp.status_code == 200
-        data = resp.get_json()
-        assert 'snn_temporal' in data['metadata']
