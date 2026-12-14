@@ -10,7 +10,6 @@ import {
   Download, Check, GitCompare, X, Bell, BellOff,
   Activity,
 } from 'lucide-react';
-import { useGame } from '@/context/GameContext';
 import { useAuth } from '@/context/AuthContext';
 import { API_BASE_URL } from '@/lib/api';
 import AppSidebar from '@/components/AppSidebar';
@@ -228,7 +227,6 @@ function Card({ children }: { children: React.ReactNode }) {
 export default function DesktopHome() {
   const navigate = useNavigate();
   const { key: locationKey } = useLocation();
-  const { xp, level, streak } = useGame();
   const { token, user } = useAuth();
 
   const [data, setData] = useState<SecurityScoreData | null>(null);
@@ -363,7 +361,6 @@ export default function DesktopHome() {
           <StatusCell label="THREATS" value={loading ? '...' : threats} accent={threats > 0 ? C.red : C.muted} />
           <StatusCell label="CLEAN RATE" value={loading ? '...' : `${cleanRate}%`} accent={C.acid} />
           <StatusCell label="GRADE" value={loading ? '...' : grade} accent={gradeColor} />
-          <StatusCell label="XP" value={`${xp.toLocaleString()} · ${level}`} accent={C.gold} />
 
           <div className="flex items-center gap-2 px-5 ml-auto h-full" style={{ borderLeft: `1px solid ${C.dim}` }}>
             <span className="text-[13px] tracking-[0.12em]" style={{ color: C.muted }}>
@@ -402,7 +399,6 @@ export default function DesktopHome() {
                 <div className="flex flex-col gap-2">
                   <div className="text-[11px] tracking-[0.14em]" style={{ color: C.muted }}>7-DAY TREND</div>
                   <Sparkline data={trendData} color={gradeColor} />
-                  <div className="text-[12px]" style={{ color: C.sub }}>{streak}d streak · {level}</div>
                 </div>
               </div>
 

@@ -135,8 +135,8 @@ export default function About() {
                         <p style={{ ...SANS, fontSize: '14px', color: C.subdued, lineHeight: 1.8, margin: 0 }}>
                             Soteria started as a frustration — watching developers (myself included) blindly
                             ship AI-generated code without understanding whether it was actually secure. So I
-                            built a scanner: multi-model, fast, and free. It grew into a full ML pipeline with
-                            graph neural networks, entropy profiling, and a spiking neural network temporal layer.
+                            built a scanner: fast and free. Testing it on a week of real PyPI uploads taught me
+                            what actually catches malware: tracing where data flows, not guessing from code shape.
                         </p>
                         <p style={{ ...SANS, fontSize: '14px', color: C.subdued, lineHeight: 1.8, margin: 0 }}>
                             Outside of that I'm interested in systems programming, eBPF, and building tools

@@ -64,10 +64,10 @@ export default function HowItWorks() {
                     num: '02',
                     accent: C.amber,
                     title: 'We analyze it',
-                    body: 'Soteria runs multiple layers of analysis simultaneously — pattern matching, behavioral profiling, and structural inspection. Each layer catches a different class of threat.',
+                    body: 'Soteria runs multiple layers of analysis simultaneously — pattern matching for known-risky code, and dataflow tracing that follows data from where it comes from (the network, your environment, credential files) to where it goes (exec, a shell, an outbound request). Malware is flagged only when that flow is actually there.',
                     points: [
                         'Hundreds of vulnerability patterns checked',
-                        'Behavioral signals that pattern matching misses',
+                        'Source-to-sink dataflow that pattern matching misses',
                         'Cross-language aware — a flag in PHP isn\'t a flag in Python',
                     ],
                 },

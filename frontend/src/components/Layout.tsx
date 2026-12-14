@@ -11,7 +11,6 @@ const CRUMB_MAP: Record<string, string> = {
   '/dashboard': 'Overview',
   '/scanner':   'Scanner',
   '/batch':     'Batch Scanner',
-  '/engine':    'Model Lab',
 };
 
 function Breadcrumbs() {

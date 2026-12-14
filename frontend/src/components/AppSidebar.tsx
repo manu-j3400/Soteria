@@ -4,7 +4,7 @@
  */
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Activity, Brain, Home, Layers, LogOut, Plus } from 'lucide-react';
+import { Activity, Home, Layers, LogOut, Plus } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { COLORS } from '../theme/colors';
 
@@ -12,7 +12,6 @@ const NAV = [
   { to: '/dashboard', label: 'Overview',  Icon: Home },
   { to: '/scanner',   label: 'Scanner',   Icon: Activity },
   { to: '/batch',     label: 'Batch',     Icon: Layers },
-  { to: '/engine',    label: 'Model Lab', Icon: Brain },
 ];
 
 const S = {

@@ -3,7 +3,6 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig } from "vite";
-import { viteSingleFile } from "vite-plugin-singlefile";
 // import checker from "vite-plugin-checker";
 
 // https://vitejs.dev/config/
@@ -23,7 +22,6 @@ export default defineConfig({
     //     tsconfigPath: path.resolve(__dirname, "./tsconfig.json"),
     //   },
     // }),
-    process.env.NODE_ENV === 'production' ? viteSingleFile() : null,
   ],
   server: {
     proxy: {
