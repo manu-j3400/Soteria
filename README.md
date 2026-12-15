@@ -39,8 +39,10 @@ packages with Python code), strong detection went from 46.4% to **64.0%**,
 with no new false alarms on the 6,322 PyPI-week releases the new rules could
 touch. Hidden base64/zlib payloads, escaped `eval` chains, request-catcher
 beacons, install-time fingerprinting and commands assembled in variables are
-now caught. These rules were built by reading the misses, so treat the numbers
-as optimistic until the next live run; details in RESULTS.md.
+now caught. A precision pass then cut the benign PyPI-week projects flagged
+strong from 79 to 35 without losing any of that malware. These rules were built
+by reading the misses and tuned on that week, so treat the numbers as
+optimistic until the next live run; details in RESULTS.md.
 
 That gap is why the ML model no longer decides anything: it learned that
 "has imports" means malicious, and scoring per function guarantees a flag on

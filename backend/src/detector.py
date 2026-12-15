@@ -37,7 +37,7 @@ try:
 except ImportError:  # pragma: no cover
     from backend.src.dataflow_rules_v4 import Finding, analyze_package
 
-OPTS = frozenset({"urlopen_get", "obfuscation", "shell_consts"})
+OPTS = frozenset({"urlopen_get", "obfuscation", "shell_consts", "cmd_position", "env_item", "hostid_auth"})
 
 # Rules that only mark code suspicious. Everything else is strong.
 WEAK_RULES = frozenset({"decoded_exec", "exfil_hostinfo"})

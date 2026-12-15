@@ -9,7 +9,8 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 
-from tests.detection_samples import BENIGN, BENIGN_TRICKY, MALICIOUS, MALICIOUS_EVASION
+from tests.detection_samples import (BENIGN, BENIGN_PRECISION, BENIGN_TRICKY, MALICIOUS,
+                                     MALICIOUS_EVASION, MALICIOUS_PRECISION)
 
 
 def _scan(client, name, code, n):
@@ -66,3 +67,17 @@ def test_tricky_benign_not_malicious(client, name):
     """Benign shapes that triggered early versions of those rules on the PyPI week."""
     data = _scan(client, name, BENIGN_TRICKY[name], 400 + sorted(BENIGN_TRICKY).index(name))
     assert data['malicious'] is False, data['reason']
+
+
+@pytest.mark.parametrize('name', sorted(BENIGN_PRECISION))
+def test_precision_benign_not_malicious(client, name):
+    """PyPI-week false positives of the v4 command / exfil rules (RESULTS.md v5.1)."""
+    data = _scan(client, name, BENIGN_PRECISION[name], 500 + sorted(BENIGN_PRECISION).index(name))
+    assert data['malicious'] is False, data['reason']
+
+
+@pytest.mark.parametrize('name', sorted(MALICIOUS_PRECISION))
+def test_precision_malicious_still_flagged(client, name):
+    """Malware close to those benign shapes must stay flagged."""
+    data = _scan(client, name, MALICIOUS_PRECISION[name], 600 + sorted(MALICIOUS_PRECISION).index(name))
+    assert data['malicious'] is True, data['reason']

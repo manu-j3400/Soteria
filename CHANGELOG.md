@@ -29,6 +29,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   assembled in variables are detected. Static only.
 - Datadog malware corpus: strong detection 46.4% -> 64.0%, 0 lost; 0 new strong
   flags on the PyPI-week releases the new rules could touch (see RESULTS.md v5).
+- Precision: command rules only fire when network data decides what runs; single
+  environment values, login credentials and metadata-service queries are no
+  longer treated as exfiltration. Benign PyPI-week projects with a strong flag:
+  79 -> 35, with no malware lost (RESULTS.md v5.1).
 
 ## [2.0.0] - 2026-12-14
 
