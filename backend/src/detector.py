@@ -14,9 +14,10 @@ Additions over v4
   * Request-catcher hosts (webhook.site, interactsh/oast, pipedream, Burp
     Collaborator, canarytokens ...) in a module that makes network calls,
     including when the host is base64-encoded.
-  * Install-time host fingerprinting: exfil_hostinfo in setup.py / build hooks /
-    a top-level __init__.py (or a pasted snippet's module level) becomes
-    install_beacon. On the PyPI week that shape appears in 2 of 15,203 releases.
+  * Install/import-time host fingerprinting: exfil_hostinfo in setup.py / build
+    hooks / a top-level __init__.py, or in any module's top-level code (runs on
+    import), becomes install_beacon. On the PyPI week: 2 of 15,203 releases in
+    install files, 0 at module level.
   * v4 opt-ins: builtin_obfuscation, decoded_cmd_exec, shell commands built in
     variables, urlopen GET beacons.
 """
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import ast
 import base64
+import copy
 import binascii
 import bz2
 import gzip
@@ -37,7 +39,8 @@ try:
 except ImportError:  # pragma: no cover
     from backend.src.dataflow_rules_v4 import Finding, analyze_package
 
-OPTS = frozenset({"urlopen_get", "obfuscation", "shell_consts", "cmd_position", "env_item", "hostid_auth"})
+OPTS = frozenset({"urlopen_get", "obfuscation", "shell_consts", "cmd_position", "env_item", "hostid_auth",
+                  "socket_vars", "stealer_sources"})
 
 # Rules that only mark code suspicious. Everything else is strong.
 WEAK_RULES = frozenset({"decoded_exec", "exfil_hostinfo"})
@@ -84,6 +87,13 @@ def _calls_setup(tree: ast.Module | None) -> bool:
         for n in ast.walk(tree))
 
 
+def _is_setup_script(tree: ast.Module) -> bool:
+    imports = any(isinstance(n, (ast.Import, ast.ImportFrom)) and any(
+        (getattr(n, "module", None) or a.name).split(".")[0] in {"setuptools", "distutils"} for a in n.names)
+        for n in ast.walk(tree))
+    return imports and _calls_setup(tree)
+
+
 def is_install_time(rel: str, tree: ast.Module | None = None) -> bool:
     """setup.py and build hooks run at install; a top-level __init__.py runs at first import.
     A file named setup.py only counts when it actually calls setup() (CLI subcommands are
@@ -93,6 +103,8 @@ def is_install_time(rel: str, tree: ast.Module | None = None) -> bool:
         return False
     if parts[-1] == "setup.py":
         return _calls_setup(tree)
+    if tree is not None and _is_setup_script(tree):  # a setup script pasted under another name
+        return True
     if parts[-1] in INSTALL_TIME_NAMES:
         return True
     return parts[-1] == "__init__.py" and (len(parts) <= 3 or (len(parts) == 4 and parts[1] == "src"))
@@ -414,13 +426,97 @@ def _collector(rel: str, tree: ast.Module, source_hint: str) -> list[Finding]:
     return []
 
 
+# ── import aliases ──────────────────────────────────────────────────────────
+
+class _Unalias(ast.NodeTransformer):
+    """`from os import system as _s` / `import subprocess as sb`: rename uses back to the
+    real names so the rules recognize them. Works on a copy; the caller's tree is untouched."""
+
+    def __init__(self, names: dict[str, str]):
+        self.names = names
+
+    def visit_Name(self, node: ast.Name):
+        real = self.names.get(node.id)
+        if real is None:
+            return node
+        if "." in real:  # import urllib.request as rq  ->  urllib.request.<attr>
+            parts = real.split(".")
+            new: ast.expr = ast.Name(id=parts[0], ctx=ast.Load())
+            for p in parts[1:]:
+                new = ast.Attribute(value=new, attr=p, ctx=ast.Load())
+            return ast.copy_location(new, node)
+        return ast.copy_location(ast.Name(id=real, ctx=node.ctx), node)
+
+
+def _unalias(tree: ast.Module) -> ast.Module:
+    names: dict[str, str] = {}
+    assigned: set[str] = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import):
+            for a in n.names:
+                if a.asname and a.asname != a.name:
+                    names[a.asname] = a.name
+        elif isinstance(n, ast.ImportFrom):
+            for a in n.names:
+                if a.asname and a.asname != a.name and a.name != "*":
+                    names[a.asname] = a.name
+        elif isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
+                assigned |= {x.id for x in ast.walk(t) if isinstance(x, ast.Name)}
+    names = {k: v for k, v in names.items() if k not in assigned}  # rebound later: leave alone
+    if not names:
+        return tree
+    out = _Unalias(names).visit(copy.deepcopy(tree))
+    return ast.fix_missing_locations(out)
+
+
+# ── encrypted payloads ──────────────────────────────────────────────────────
+
+def _fernet_payloads(tree: ast.Module):
+    """Fernet(KEY).decrypt(TOKEN) with both constants in the code: decrypt and yield the text."""
+    try:
+        from cryptography.fernet import Fernet
+    except Exception:  # pragma: no cover
+        return
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "decrypt" \
+                and n.args and isinstance(n.args[0], ast.Constant) and isinstance(n.func.value, ast.Call) \
+                and n.func.value.args and isinstance(n.func.value.args[0], ast.Constant):
+            key, token = n.func.value.args[0].value, n.args[0].value
+            try:
+                k = key.encode() if isinstance(key, str) else key
+                t = token.encode() if isinstance(token, str) else token
+                yield n.lineno, Fernet(k).decrypt(t)
+            except Exception:
+                continue
+
+
+def _encrypted_exec(rel: str, tree: ast.Module) -> list[Finding]:
+    """exec/eval/compile (possibly via marshal/zlib) of something .decrypt()-ed: an encrypted payload."""
+    scope = _scope_of(tree)
+    out = []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in _EXECS and n.args:
+            if any(isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr == "decrypt"
+                   for x in ast.walk(n.args[0])):
+                out.append(Finding("obfuscated_payload", scope.get(id(n), "<module>"), n.lineno))
+    return out
+
+
 def analyze(modules: list[tuple[str, ast.Module]], snippet: bool = False) -> list[tuple[str, Finding]]:
     """modules: (rel_path, tree). snippet=True treats module-level code as import-time
     (a pasted file is assumed to be a module that runs on import)."""
+    modules = [(rel, _unalias(tree)) for rel, tree in modules]
     budget = [MAX_PAYLOADS]
     extra = []
     for rel, tree in modules:
         extra.extend((r, t) for r, t, _line, _hidden in _payloads(rel, tree, budget))
+        for line, blob in _fernet_payloads(tree):
+            for text, _hidden in _decodings(blob):
+                sub = _as_code(text, True)
+                if sub is not None:
+                    extra.append((f"{rel}::payload@{line}", _unalias(sub)))
+                    break
     all_mods = list(modules) + extra
 
     found = list(analyze_package(all_mods, opts=OPTS))
@@ -431,6 +527,7 @@ def analyze(modules: list[tuple[str, ast.Module]], snippet: bool = False) -> lis
             src_hint = ""
         found += [(rel, f) for f in _obfuscated_payload(rel, tree)]
         found += [(rel, f) for f in _decoded_cmd(rel, tree)]
+        found += [(rel, f) for f in _encrypted_exec(rel, tree)]
         found += [(rel, f) for f in _collector(rel, tree, src_hint)]
 
     trees = dict(modules)
@@ -442,8 +539,8 @@ def analyze(modules: list[tuple[str, ast.Module]], snippet: bool = False) -> lis
 
     out = []
     for rel, f in found:
-        install = installish(rel) or bool(f.origin and installish(f.origin)) or \
-            (snippet and f.func == "<module>")
+        # module-level code runs on import: 0 of 15,203 PyPI-week releases send host info there
+        install = installish(rel) or bool(f.origin and installish(f.origin)) or f.func == "<module>"
         if f.rule == "exfil_hostinfo" and install:
             f = Finding("install_beacon", f.func, f.line, f.via, f.loose, f.origin)
         if "::payload@" in rel:

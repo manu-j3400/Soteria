@@ -31,7 +31,11 @@ sys.path.insert(0, SRC)
 WEAK = {"decoded_exec", "exfil_hostinfo"}
 MAXF = 1_000_000
 TEST_PATH = re.compile(r"(^|/)(tests?|testing)/|(^|/)test_[^/]*\.py$|_test\.py$|conftest\.py$")
-CAND = re.compile(r"b64decode|fromhex|decompress\(|codecs\.decode|\[::-1\]|webhook\.site|oast|interact\.?sh|"
+CAND = re.compile(r"(^|\n)\s*import (os|subprocess|socket|urllib[a-z0-9_.]*|requests|httpx|base64|marshal|zlib|platform|"
+                  r"getpass|pty|shutil|http\.client)( |,)[^\n]* as |(^|\n)\s*from (os|subprocess|socket|urllib[a-z0-9_.]*|"
+                  r"requests|httpx|base64|marshal|zlib|platform|getpass|pty|shutil|http\.client)[a-z0-9_.]* import [^\n]* as |"
+                  r"socket\.socket|create_connection|browser_cookie3|CryptUnprotectData|\.decrypt\(|platform\.(node|uname)|"
+                  r"b64decode|fromhex|decompress\(|codecs\.decode|\[::-1\]|webhook\.site|oast|interact\.?sh|"
                   r"pipedream|requestbin|burpcollaborator|canarytokens|dnslog|ngrok|powershell|certutil|"
                   r"bitsadmin|mshta|/dev/tcp|gethostname|getuser|getlogin|(eval|exec)\(\s*[\"']")
 

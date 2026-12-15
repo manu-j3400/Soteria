@@ -173,6 +173,7 @@ class _FunctionTaint:
         # opt-in extensions, see analyze_package(opts=)
         self.opts = frozenset(opts) | ({"urlopen_get"} if urlopen_get else frozenset())
         self._consts: dict[str, list[str]] | None = None
+        self._sockets: set[str] | None = None
         self.returns = returns          # package-wide: function name -> return labels
         self.cmd_names = cmd_names      # names imported from subprocess / os in this module
         self.env: dict[str, frozenset[str]] = dict(init_env or {})  # v4: pre-labeled params
@@ -253,6 +254,13 @@ class _FunctionTaint:
         # open("~/.ssh/id_rsa").read() / Path(...).read_text()
         if "_CRED_PATH" in out and name in {"read", "read_text", "read_bytes", "readlines", "open"}:
             out.add(CRED_FILE)
+        if "stealer_sources" in self.opts:
+            # browser cookie / DPAPI stealers, and credential files archived or copied before upload
+            if dotted.startswith("browser_cookie3.") or name in {"CryptUnprotectData", "load_cookies"}:
+                out.add(CRED_FILE)
+            if "_CRED_PATH" in out and name in {"write", "copy", "copy2", "copyfile", "copytree",
+                                                 "make_archive", "ZipFile", "add"}:
+                out.add(CRED_FILE)
         if "env_item" in self.opts and name in {"get", "pop", "setdefault", "getenv"} \
                 and ENV_BULK in recv and ENV_BULK not in args:
             out.discard(ENV_BULK)  # env.get("API_URL") is one setting, not the environment
@@ -444,6 +452,26 @@ class _FunctionTaint:
             return self.labels(e)  # the script the interpreter runs
         return frozenset(out)
 
+    def socket_vars(self) -> set[str]:
+        """opts={'socket_vars'}: names (lowercased) bound to socket objects in this scope."""
+        if self._sockets is None:
+            self._sockets = set()
+            for st in self._stmts():
+                if isinstance(st, ast.Assign) and isinstance(st.value, ast.Call) and \
+                        _call_name(st.value) in {"socket", "create_connection", "wrap_socket", "socketpair"}:
+                    for t in st.targets:
+                        k = _key(t)
+                        if k:
+                            self._sockets.add(k.split(".")[0].lower() if "." not in k else k.lower())
+                if isinstance(st, (ast.With, ast.AsyncWith)):
+                    for it in st.items:
+                        if isinstance(it.context_expr, ast.Call) and \
+                                _call_name(it.context_expr) in {"socket", "create_connection"} and it.optional_vars:
+                            k = _key(it.optional_vars)
+                            if k:
+                                self._sockets.add(k.lower())
+        return self._sockets
+
     def const_strings(self) -> dict[str, list[str]]:
         """name -> string constants assigned to it in this scope (for opts={'shell_consts'})."""
         if self._consts is None:
@@ -539,7 +567,9 @@ class _FunctionTaint:
             if is_get_beacon:
                 # urlopen(url) with no body is a GET: hostname in the URL is a beacon
                 found.append(Finding("exfil_hostid", func, line))
-            elif name in _NET_SEND and (base in _NET_BASES or name == "urlopen"):
+            elif name in _NET_SEND and (base in _NET_BASES or name == "urlopen" or (
+                    "socket_vars" in self.opts and base and
+                    (base in self.socket_vars() or dotted.rsplit(".", 1)[0].lower() in self.socket_vars()))):
                 sent = self.payload_labels(node) if "hostid_auth" in self.opts else args
                 for lab, rule in ((ENV_BULK, "exfil_env_bulk"), (CRED_FILE, "exfil_cred_file"),
                                   (HOSTINFO, "exfil_hostinfo")):
@@ -653,6 +683,9 @@ def analyze_package(modules: list[tuple[str, ast.Module]], max_depth: int = 2,
                         (program, interpreter script, -c code), not when it is a later argument
         "env_item"      env["X"] / env.get("X") is one value, not the whole environment
         "hostid_auth"   auth= / headers= / timeout= are not what a request sends out
+        "socket_vars"   .send() on any variable bound to socket.socket() is a network send
+        "stealer_sources"  browser_cookie3 / CryptUnprotectData, and credential files copied or
+                        archived, are credential sources
     """
     cmd = {rel: _cmd_imports(tree) for rel, tree in modules}
     scopes = [(rel, name, body, node) for rel, tree in modules for name, body, node in _scopes(tree)]
