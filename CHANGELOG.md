@@ -20,6 +20,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   packages flagged 38 for human review; most have ordinary explanations (CLI
   bridges, a vendor's second domain), which is why flags are leads, not verdicts.
 
+## [2.1.0] - 2026-12-14
+
+### Detection
+- New `backend/src/detector.py`: hidden payloads (base64 / hex / zlib / reversed,
+  nested) are decoded and analyzed; escaped `eval` chains, request-catcher
+  beacons, install-time fingerprinting, hidden shell commands and commands
+  assembled in variables are detected. Static only.
+- Datadog malware corpus: strong detection 46.4% -> 64.0%, 0 lost; 0 new strong
+  flags on the PyPI-week releases the new rules could touch (see RESULTS.md v5).
+
 ## [2.0.0] - 2026-12-14
 
 Focus release: Soteria is a dataflow-first Python malware detector.

@@ -1,0 +1,455 @@
+"""
+Soteria detector: the v4 dataflow rules plus evasion handling.
+
+Built from a read of the Datadog malware that v4 missed (see
+backend/eval_pypi/RESULTS.md, "v5"). Everything is static: payloads are decoded
+and parsed, never executed.
+
+Additions over v4
+  * Hidden payloads. String/bytes constants that are Python code, or decode to it
+    (base64, urlsafe base64, hex, zlib/gzip/bz2/lzma, reversed strings, nested up
+    to 3 levels), are parsed and analyzed as extra modules, so a downloader
+    inside exec(b64decode("...")) is seen. Executing such a payload is itself
+    reported as obfuscated_payload when it does more than pure computation.
+  * Request-catcher hosts (webhook.site, interactsh/oast, pipedream, Burp
+    Collaborator, canarytokens ...) in a module that makes network calls,
+    including when the host is base64-encoded.
+  * Install-time host fingerprinting: exfil_hostinfo in setup.py / build hooks /
+    a top-level __init__.py (or a pasted snippet's module level) becomes
+    install_beacon. On the PyPI week that shape appears in 2 of 15,203 releases.
+  * v4 opt-ins: builtin_obfuscation, decoded_cmd_exec, shell commands built in
+    variables, urlopen GET beacons.
+"""
+from __future__ import annotations
+
+import ast
+import base64
+import binascii
+import bz2
+import gzip
+import lzma
+import re
+import zlib
+from pathlib import PurePosixPath
+
+try:
+    from dataflow_rules_v4 import Finding, analyze_package
+except ImportError:  # pragma: no cover
+    from backend.src.dataflow_rules_v4 import Finding, analyze_package
+
+OPTS = frozenset({"urlopen_get", "obfuscation", "shell_consts"})
+
+# Rules that only mark code suspicious. Everything else is strong.
+WEAK_RULES = frozenset({"decoded_exec", "exfil_hostinfo"})
+
+INSTALL_TIME_NAMES = {"setup.py", "conftest.py", "hatch_build.py", "build.py", "_build.py",
+                      "build_ext.py", "pdm_build.py", "__main__.py"}
+
+COLLECTOR_HOSTS = re.compile(
+    r"(webhook\.site|requestbin\.|pipedream\.net|\.oast\.(fun|pro|live|site|online|me)\b|oastify\.com|"
+    r"\binteract\.sh\b|interactsh|burpcollaborator\.net|canarytokens\.(com|org)|dnslog\.cn|\bceye\.io|"
+    r"\bbxss\.me|requestcatcher\.com|beeceptor\.com|hookbin\.com|oast-[a-z0-9-]+\.byted-dast\.com|"
+    r"\.dnslog\.)", re.I)
+
+_NET_HINT = re.compile(r"\b(requests|httpx|aiohttp|urllib3?|http\.client|urlopen|socket|"
+                       r"getaddrinfo|gethostbyname|curl|wget|nslookup|Invoke-WebRequest)\b")
+_B64ISH_ONE = re.compile(r"^[A-Za-z0-9+/_\-\s]+={0,2}$")
+
+
+class _B64ISH:  # base64 text, possibly reversed (padding first)
+    @staticmethod
+    def match(t: str) -> bool:
+        return bool(_B64ISH_ONE.match(t) or _B64ISH_ONE.match(t[::-1]))
+_HEXISH = re.compile(r"^(?:[0-9a-fA-F]{2})+$")
+_CODE_HINT = re.compile(r"\b(import|exec|eval|compile|urlopen|subprocess|os\.system|requests\.|"
+                        r"socket|__import__|getattr|b64decode)\b")
+_RISKY_NAMES = {"socket", "requests", "urllib", "http", "httpx", "subprocess", "ctypes", "winreg",
+                "shutil", "sqlite3", "base64", "zlib", "marshal", "os", "sys", "platform", "getpass",
+                "exec", "eval", "compile", "__import__", "getattr", "system", "popen", "Popen",
+                "urlopen", "open", "check_output", "run", "startfile"}
+_EXECS = {"exec", "eval", "compile"}
+_CMD_CALLS = {"system", "popen", "Popen", "run", "call", "check_call", "check_output", "getoutput",
+              "getstatusoutput", "startfile", "execv", "execve", "execl", "spawnv"}
+_CMD_MODULES = {"os", "subprocess", "commands", "pty"}
+
+MAX_DEPTH = 3
+MAX_PAYLOADS = 40
+MAX_DECODED = 2_000_000
+MIN_LEN = 24
+
+
+def _calls_setup(tree: ast.Module | None) -> bool:
+    return tree is None or any(
+        isinstance(n, ast.Call) and (getattr(n.func, "id", None) == "setup" or getattr(n.func, "attr", None) == "setup")
+        for n in ast.walk(tree))
+
+
+def is_install_time(rel: str, tree: ast.Module | None = None) -> bool:
+    """setup.py and build hooks run at install; a top-level __init__.py runs at first import.
+    A file named setup.py only counts when it actually calls setup() (CLI subcommands are
+    often called setup.py too)."""
+    parts = PurePosixPath(rel.split("::", 1)[0]).parts
+    if not parts:
+        return False
+    if parts[-1] == "setup.py":
+        return _calls_setup(tree)
+    if parts[-1] in INSTALL_TIME_NAMES:
+        return True
+    return parts[-1] == "__init__.py" and (len(parts) <= 3 or (len(parts) == 4 and parts[1] == "src"))
+
+
+# ── payload decoding ────────────────────────────────────────────────────────
+
+def _decompress(b: bytes):
+    for fn in (zlib.decompress, gzip.decompress, bz2.decompress, lzma.decompress,
+               lambda x: zlib.decompress(x, -15)):
+        try:
+            out = fn(b)
+            if out:
+                yield out
+        except Exception:
+            continue
+
+
+def _b64(s: str, min_len: int = MIN_LEN):
+    t = re.sub(r"\s+", "", s)
+    if len(t) < min_len or not _B64ISH.match(t):
+        return
+    for cand in (t, t[::-1]):
+        if not _B64ISH_ONE.match(cand):
+            continue
+        pad = cand + "=" * (-len(cand) % 4)
+        for dec in (base64.b64decode, base64.urlsafe_b64decode):
+            try:
+                out = dec(pad)
+            except (binascii.Error, ValueError):
+                continue
+            if out:
+                yield out
+
+
+def _decodings(value: str | bytes, depth: int = 0, min_len: int = MIN_LEN):
+    """Yield (text, hidden) pairs: plain or decoded text that a constant may carry."""
+    if depth > MAX_DEPTH:
+        return
+    if isinstance(value, bytes):
+        if len(value) > MAX_DECODED:
+            return
+        for d in _decompress(value):
+            yield from _decodings(d, depth + 1)
+        try:
+            value = value.decode("utf-8")
+        except UnicodeDecodeError:
+            return
+        if depth:
+            yield value, True
+        else:
+            yield value, False
+        if len(value) >= min_len and _B64ISH.match(value.strip()):
+            for b in _b64(value, min_len):
+                yield from _decodings(b, depth + 1)
+        return
+    if not isinstance(value, str) or len(value) > MAX_DECODED:
+        return
+    yield value, depth > 0
+    st = value.strip()
+    if len(st) >= min_len:
+        if _B64ISH.match(st):
+            for b in _b64(st, min_len):
+                yield from _decodings(b, depth + 1)
+        if len(st) >= 40 and _HEXISH.match(st):
+            try:
+                yield from _decodings(bytes.fromhex(st), depth + 1)
+            except ValueError:
+                pass
+        if depth == 0 and _CODE_HINT.search(st[::-1]) and not _CODE_HINT.search(st):
+            yield from _decodings(st[::-1], depth + 1)
+
+
+def _as_code(text: str, hidden: bool) -> ast.Module | None:
+    if len(text) < 12 or (not hidden and not _CODE_HINT.search(text)):
+        return None
+    try:
+        tree = ast.parse(text)
+    except (SyntaxError, ValueError, RecursionError, MemoryError):
+        return None
+    calls = sum(isinstance(n, ast.Call) for n in ast.walk(tree))
+    imports = any(isinstance(n, (ast.Import, ast.ImportFrom)) for n in ast.walk(tree))
+    if calls == 0 or (not imports and len(tree.body) < 2 and calls < 2):
+        return None
+    return tree
+
+
+def _risky(tree: ast.Module) -> bool:
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Import, ast.ImportFrom)):
+            mods = [a.name for a in n.names] + ([n.module] if isinstance(n, ast.ImportFrom) and n.module else [])
+            if any(m.split(".")[0] in _RISKY_NAMES for m in mods):
+                return True
+        if isinstance(n, ast.Call):
+            f = n.func
+            name = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else ""
+            if name in _RISKY_NAMES:
+                return True
+    return False
+
+
+_DECODER_NAMES = {"b64decode", "urlsafe_b64decode", "b32decode", "b16decode", "b85decode", "a85decode",
+                  "decodebytes", "unhexlify", "fromhex", "decompress"}
+
+
+def _is_decoder_call(x: ast.Call) -> bool:
+    f = x.func
+    name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
+    if name in _DECODER_NAMES:
+        return True
+    # codecs.decode(s, "rot13" / "base64" / "hex") but not bytes.decode()
+    return name == "decode" and isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) \
+        and f.value.id == "codecs"
+
+
+def _printable_cmd(text: str) -> bool:
+    t = text.strip()
+    return 2 <= len(t) <= 4000 and t.isprintable() and any(ch.isalpha() for ch in t)
+
+
+def _constants_any(tree: ast.AST):
+    """String/bytes constants of any length (encoded commands can be short)."""
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (str, bytes)) and len(n.value) >= 8:
+            yield n
+
+
+def _constants(tree: ast.AST):
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (str, bytes)) and len(n.value) >= MIN_LEN:
+            yield n
+
+
+def _scope_of(tree: ast.Module) -> dict[int, str]:
+    """id(node) -> name of the enclosing function ("<module>" at top level)."""
+    out: dict[int, str] = {}
+
+    def visit(node, scope):
+        for child in ast.iter_child_nodes(node):
+            s = child.name if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) else scope
+            out[id(child)] = s
+            visit(child, s)
+    visit(tree, "<module>")
+    return out
+
+
+def _payloads(rel: str, tree: ast.Module, budget: list[int], depth: int = 0):
+    """Yield (rel, tree, line, hidden) for code carried in constants, recursively."""
+    if depth >= MAX_DEPTH:
+        return
+    seen: set[int] = set()
+    for const in _constants(tree):
+        for text, hidden in _decodings(const.value):
+            if budget[0] <= 0:
+                return
+            h = hash(text)
+            if h in seen:
+                continue
+            seen.add(h)
+            sub = _as_code(text, hidden)
+            if sub is None:
+                continue
+            budget[0] -= 1
+            sub_rel = f"{rel}::payload@{const.lineno}"
+            yield sub_rel, sub, const.lineno, hidden
+            yield from _payloads(sub_rel, sub, budget, depth + 1)
+            break
+
+
+def _hidden_strings(tree: ast.Module):
+    """(line, text) for every decoded (non-plain) string a module carries."""
+    for const in _constants(tree):
+        for text, hidden in _decodings(const.value):
+            if hidden:
+                yield const.lineno, text
+
+
+# ── extra rules ─────────────────────────────────────────────────────────────
+
+def _obfuscated_payload(rel: str, tree: ast.Module) -> list[Finding]:
+    """exec/eval/compile of a constant that decodes to code doing more than arithmetic."""
+    scope = _scope_of(tree)
+    names: dict[str, list] = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+            names.setdefault(n.targets[0].id, []).extend(_constants(n.value))
+    out = []
+    for n in ast.walk(tree):
+        if not (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in _EXECS and n.args):
+            continue
+        consts = list(_constants(n.args[0]))
+        consts += [c for x in ast.walk(n.args[0]) if isinstance(x, ast.Name) for c in names.get(x.id, [])]
+        for c in consts:
+            if any(hidden and (sub := _as_code(t, True)) is not None and _risky(sub)
+                   for t, hidden in _decodings(c.value)):
+                out.append(Finding("obfuscated_payload", scope.get(id(n), "<module>"), n.lineno))
+                break
+    return out
+
+
+def _decoded_inputs(expr: ast.AST, helpers: set[str], names: dict[str, list]) -> list:
+    """Constants fed to a decoder (or a local helper) anywhere inside expr."""
+    out = []
+    for x in ast.walk(expr):
+        if isinstance(x, ast.Call):  # b64decode(C), b64d(C), bytes.fromhex(C)
+            fname = x.func.attr if isinstance(x.func, ast.Attribute) else getattr(x.func, "id", "")
+            if _is_decoder_call(x) or (isinstance(x.func, ast.Name) and fname in helpers):
+                out += [c for y in x.args for c in _constants_any(y)]
+                out += [c for y in x.args for z in ast.walk(y) if isinstance(z, ast.Name)
+                        for c in names.get(z.id, [])]
+    return out
+
+
+def _decoded_cmd(rel: str, tree: ast.Module) -> list[Finding]:
+    """A shell command hidden in an encoded constant (base64/hex/zlib) and then run."""
+    scope = _scope_of(tree)
+    # local helpers count only when they wrap a real decoder: def b64d(s): return b64decode(s)
+    helpers = {n.name for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+               and any(isinstance(c, ast.Call) and _is_decoder_call(c) for c in ast.walk(n))}
+    names: dict[str, list] = {}
+    decoded_vars: dict[str, list] = {}   # cmd = b64decode("...").decode()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+            names.setdefault(n.targets[0].id, []).extend(_constants_any(n.value))
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name):
+            decoded_vars.setdefault(n.targets[0].id, []).extend(_decoded_inputs(n.value, helpers, names))
+    out = []
+    for n in ast.walk(tree):
+        if not isinstance(n, ast.Call):
+            continue
+        f = n.func
+        cmd = (isinstance(f, ast.Attribute) and f.attr in _CMD_CALLS and isinstance(f.value, ast.Name)
+               and f.value.id in _CMD_MODULES) or (isinstance(f, ast.Name) and f.id in _CMD_CALLS - {"run", "call"})
+        if not cmd:
+            continue
+        consts = []
+        for a in list(n.args) + [k.value for k in n.keywords]:
+            consts += _decoded_inputs(a, helpers, names)
+            consts += [c for x in ast.walk(a) if isinstance(x, ast.Name) for c in decoded_vars.get(x.id, [])]
+        for c in consts:
+            if any(hidden and _printable_cmd(t) for t, hidden in _decodings(c.value, min_len=8)):
+                out.append(Finding("decoded_cmd_exec", scope.get(id(n), "<module>"), n.lineno))
+                break
+    return out
+
+
+_NET_CALLS = {"get", "post", "put", "patch", "request", "urlopen", "Request", "urlretrieve",
+              "create_connection", "connect", "gethostbyname", "getaddrinfo", "resolve", "query",
+              "AsyncClient", "Client", "head", "delete"}
+
+
+def _net_arg_names(tree: ast.Module) -> tuple[set[int], set[str]]:
+    """ids of nodes inside network-call arguments, and names those arguments read
+    (closed over assignments and for-loops, so `for u in urls: urlopen(u)` counts)."""
+    deps: dict[str, set[str]] = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign):
+            src = {x.id for x in ast.walk(n.value) if isinstance(x, ast.Name)}
+            for t in n.targets:
+                for x in ast.walk(t):
+                    if isinstance(x, ast.Name):
+                        deps.setdefault(x.id, set()).update(src)
+        elif isinstance(n, (ast.For, ast.AsyncFor, ast.comprehension)):
+            src = {x.id for x in ast.walk(n.iter) if isinstance(x, ast.Name)}
+            for x in ast.walk(n.target):
+                if isinstance(x, ast.Name):
+                    deps.setdefault(x.id, set()).update(src)
+    inside: set[int] = set()
+    used: set[str] = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call):
+            name = n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", "")
+            if name in _NET_CALLS:
+                for a in list(n.args) + [k.value for k in n.keywords]:
+                    for x in ast.walk(a):
+                        inside.add(id(x))
+                        if isinstance(x, ast.Name):
+                            used.add(x.id)
+    todo = list(used)
+    while todo:
+        for d in deps.get(todo.pop(), ()):
+            if d not in used:
+                used.add(d)
+                todo.append(d)
+    return inside, used
+
+
+def _collector(rel: str, tree: ast.Module, source_hint: str) -> list[Finding]:
+    """A request-catcher host (possibly base64-encoded) that actually reaches a network call."""
+    if not _NET_HINT.search(source_hint):
+        return []
+
+    def is_collector(text) -> bool:
+        # a URL or host on its own, not a sentence or a command that mentions one
+        return isinstance(text, str) and len(text) < 500 and not re.search(r"\s", text.strip()) \
+            and bool(COLLECTOR_HOSTS.search(text))
+
+    hits = []
+    for c in ast.walk(tree):
+        if isinstance(c, ast.Constant) and isinstance(c.value, (str, bytes)) and len(c.value) >= 8:
+            if is_collector(c.value) or any(hidden and is_collector(t) for t, hidden in _decodings(c.value)):
+                hits.append(c)
+    if not hits:
+        return []
+    inside, used = _net_arg_names(tree)
+    reaches = set(inside)
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign) and any(isinstance(x, ast.Name) and x.id in used
+                                             for t in n.targets for x in ast.walk(t)):
+            reaches |= {id(x) for x in ast.walk(n.value)}
+        elif isinstance(n, (ast.For, ast.AsyncFor)) and any(isinstance(x, ast.Name) and x.id in used
+                                                             for x in ast.walk(n.target)):
+            reaches |= {id(x) for x in ast.walk(n.iter)}
+    scope = _scope_of(tree)
+    for c in hits:
+        if id(c) in reaches:
+            return [Finding("collector_beacon", scope.get(id(c), "<module>"), c.lineno)]
+    return []
+
+
+def analyze(modules: list[tuple[str, ast.Module]], snippet: bool = False) -> list[tuple[str, Finding]]:
+    """modules: (rel_path, tree). snippet=True treats module-level code as import-time
+    (a pasted file is assumed to be a module that runs on import)."""
+    budget = [MAX_PAYLOADS]
+    extra = []
+    for rel, tree in modules:
+        extra.extend((r, t) for r, t, _line, _hidden in _payloads(rel, tree, budget))
+    all_mods = list(modules) + extra
+
+    found = list(analyze_package(all_mods, opts=OPTS))
+    for rel, tree in all_mods:
+        try:
+            src_hint = ast.unparse(tree)
+        except Exception:
+            src_hint = ""
+        found += [(rel, f) for f in _obfuscated_payload(rel, tree)]
+        found += [(rel, f) for f in _decoded_cmd(rel, tree)]
+        found += [(rel, f) for f in _collector(rel, tree, src_hint)]
+
+    trees = dict(modules)
+    install_rels = {rel for rel, tree in modules if is_install_time(rel, tree)}
+
+    def installish(r: str) -> bool:
+        base = r.split("::", 1)[0]
+        return base in install_rels or (base not in trees and is_install_time(base))
+
+    out = []
+    for rel, f in found:
+        install = installish(rel) or bool(f.origin and installish(f.origin)) or \
+            (snippet and f.func == "<module>")
+        if f.rule == "exfil_hostinfo" and install:
+            f = Finding("install_beacon", f.func, f.line, f.via, f.loose, f.origin)
+        if "::payload@" in rel:
+            # report on the line of the outer file that carries the payload
+            outer, _, at = rel.partition("::payload@")
+            f = Finding(f.rule, f.func, int(at.split("::")[0]), f.via or "hidden payload", f.loose, f.origin)
+            rel = outer
+        out.append((rel, f))
+    return out

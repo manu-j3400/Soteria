@@ -1596,7 +1596,7 @@ def analyze(current_user):
             print(f"Entropy profiler error: {_e}")
 
     # 4. MALWARE EVIDENCE — dataflow rules on the un-normalized tree
-    dataflow_evidence = _python_evidence(_py_tree) if detected_language == 'python' else []
+    dataflow_evidence = _python_evidence(_py_tree, filename) if detected_language == 'python' else []
 
     # ML / GCN scores below are advisory only: they are reported in metadata and
     # never decide the verdict (0.02% precision on a real PyPI week).
@@ -3322,7 +3322,7 @@ def process_files_batch(files, user_id=None):
                     _tree_b = ast.parse(code)
                 except SyntaxError:
                     _tree_b = None
-            _ev_b = _python_evidence(_tree_b) if _tree_b is not None else []
+            _ev_b = _python_evidence(_tree_b, filename) if _tree_b is not None else []
             _dec_b = _decide_verdict(detected_language, _ev_b, triggerKeywords,
                                      SEVERITY_LOOKUP, BUZZ_WORDS)
             verdict = _dec_b['verdict']

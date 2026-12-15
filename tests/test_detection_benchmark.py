@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 
-from tests.detection_samples import BENIGN, MALICIOUS
+from tests.detection_samples import BENIGN, BENIGN_TRICKY, MALICIOUS, MALICIOUS_EVASION
 
 
 def _scan(client, name, code, n):
@@ -50,3 +50,19 @@ def test_ml_score_cannot_flip_verdict(client):
         data = _scan(client, 'git_tool', BENIGN['git_tool'] + '\n# ml-override-check\n', 200)
     assert data['malicious'] is False
     assert data['metadata']['ml_probability'] == pytest.approx(0.999)
+
+
+@pytest.mark.parametrize('name', sorted(MALICIOUS_EVASION))
+def test_evasion_samples_flagged(client, name):
+    """Shapes the v4 rules missed in the Datadog corpus: hidden payloads, escaped eval
+    chains, request-catcher beacons, import-time fingerprinting, assembled commands."""
+    data = _scan(client, name, MALICIOUS_EVASION[name], 300 + sorted(MALICIOUS_EVASION).index(name))
+    assert data['malicious'] is True, data['reason']
+    assert data['risk_level'] == 'CRITICAL'
+
+
+@pytest.mark.parametrize('name', sorted(BENIGN_TRICKY))
+def test_tricky_benign_not_malicious(client, name):
+    """Benign shapes that triggered early versions of those rules on the PyPI week."""
+    data = _scan(client, name, BENIGN_TRICKY[name], 400 + sorted(BENIGN_TRICKY).index(name))
+    assert data['malicious'] is False, data['reason']
