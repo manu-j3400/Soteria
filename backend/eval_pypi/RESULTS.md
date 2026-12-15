@@ -358,3 +358,37 @@ Left on purpose: packages that download a binary or installer and run it
 (updaters, VLC / CLI bootstrap), `exec(response.text)` tools (webrunc), and
 `pyyi` (the live malware). Still noisy: `exfil_env_bulk` when code iterates
 `os.environ.items()` to build configuration (8 projects).
+
+## v5.2: second recall pass (Dec 15, 2026)
+
+Read the Datadog packages v5.1 still missed (860, 362 shapes). Additions:
+
+- **Import aliases** (`from os import system as _ssystem`, `import urllib.request
+  as urqt`) are resolved before analysis, on a copy of the tree.
+- **`socket_vars`**: `.send()` on any variable bound to `socket.socket()` /
+  `create_connection()` is a network send (system info over a raw socket).
+- **`stealer_sources`**: `browser_cookie3.*`, `CryptUnprotectData`, and credential
+  files copied or archived (zip before upload) are credential sources.
+- **Encrypted payloads**: `exec` of anything `.decrypt()`-ed is
+  `obfuscated_payload`; with the Fernet key in the code the payload is decrypted
+  and analyzed.
+- **Import-time fingerprinting anywhere**: host info sent from module-level
+  code runs on import. 0 of 15,203 PyPI-week releases do that (v4 findings), so
+  it is `install_beacon`. A file that imports setuptools / distutils and calls
+  `setup()` is install-time under any name.
+
+| Datadog (2,406 with parseable .py, tests skipped) | strong |
+|---|---|
+| v4 | 1,122 (46.6%) |
+| v5.1 | 1,546 (64.3%) |
+| **v5.2** | **1,694 (70.4%)**, 0 lost vs v5.1 or v4 |
+
+Newly caught by sole new rule: install_beacon 71, shell_download 53 (aliased
+`os.system` downloaders), exfil_cred_file 13, several 10, other 1.
+
+**PyPI week:** 1,795 of 8,076 projects (3,981 releases) contain a string these
+changes can act on (aliased network/process/encoding imports, raw sockets,
+cookie/DPAPI calls, `.decrypt(`, host-info calls). Scanned (matching files only,
+tests skipped): 7 strong releases, all in projects already flagged by v4; **0 new
+projects.** The setup-script-under-any-name change came after that scan and was
+checked on Datadog only. Same caveat as v5: built on these misses, tuned on this week.

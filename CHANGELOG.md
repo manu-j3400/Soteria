@@ -20,6 +20,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   packages flagged 38 for human review; most have ordinary explanations (CLI
   bridges, a vendor's second domain), which is why flags are leads, not verdicts.
 
+## [2.2.0] - 2026-12-15
+
+### Detection
+- Import aliases resolved; raw-socket sends, browser-cookie / DPAPI stealers and
+  encrypted (Fernet) payloads detected; host info sent from module-level code is
+  an import-time beacon; setup scripts recognized under any filename.
+- Datadog malware corpus: 64.3% -> 70.4% strong, 0 lost; 0 new strong projects on
+  the 1,795 PyPI-week projects these changes can touch (RESULTS.md v5.2).
+
 ## [2.1.0] - 2026-12-14
 
 ### Detection

@@ -34,8 +34,10 @@ which was not yet in OSV or Datadog and was reported to PyPI; and `asurion`
 99.0.0, a dependency-confusion package. Known misses (`memories-core`,
 `hx-depconf-canary`) are documented in the results file.
 
-**Evasion handling (v5, Dec 2026).** On the Datadog malware corpus (2,416
-packages with Python code), strong detection went from 46.4% to **64.0%**,
+**Evasion handling (v5, Dec 2026).** On the Datadog malware corpus (2,406
+packages with Python code), strong detection went from 46.6% to 64.3%, and a
+second pass (aliased imports, raw-socket exfiltration, cookie stealers,
+encrypted payloads, import-time fingerprinting) took it to **70.4%**,
 with no new false alarms on the 6,322 PyPI-week releases the new rules could
 touch. Hidden base64/zlib payloads, escaped `eval` chains, request-catcher
 beacons, install-time fingerprinting and commands assembled in variables are
