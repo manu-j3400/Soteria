@@ -35,9 +35,9 @@ import zlib
 from pathlib import PurePosixPath
 
 try:
-    from dataflow_rules_v4 import Finding, analyze_package
+    from dataflow_rules_v4 import _CRED_PATH, Finding, analyze_package
 except ImportError:  # pragma: no cover
-    from backend.src.dataflow_rules_v4 import Finding, analyze_package
+    from backend.src.dataflow_rules_v4 import _CRED_PATH, Finding, analyze_package
 
 OPTS = frozenset({"urlopen_get", "obfuscation", "shell_consts", "cmd_position", "env_item", "hostid_auth",
                   "socket_vars", "stealer_sources"})
@@ -222,7 +222,7 @@ def _is_decoder_call(x: ast.Call) -> bool:
 
 def _printable_cmd(text: str) -> bool:
     t = text.strip()
-    return 2 <= len(t) <= 4000 and t.isprintable() and any(ch.isalpha() for ch in t)
+    return 2 <= len(t) <= 4000 and re.sub(r"[\r\n\t]", " ", t).isprintable() and any(ch.isalpha() for ch in t)
 
 
 def _constants_any(tree: ast.AST):
@@ -491,16 +491,145 @@ def _fernet_payloads(tree: ast.Module):
                 continue
 
 
+def _assign_values(tree: ast.Module) -> dict[str, list[ast.AST]]:
+    vals: dict[str, list[ast.AST]] = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign):
+            for t in n.targets:
+                for x in ast.walk(t):
+                    if isinstance(x, ast.Name):
+                        vals.setdefault(x.id, []).append(n.value)
+        elif isinstance(n, ast.NamedExpr):
+            vals.setdefault(n.target.id, []).append(n.value)
+    return vals
+
+
+def _closure(expr: ast.AST, vals: dict[str, list[ast.AST]], limit: int = 400) -> list[ast.AST]:
+    """expr plus every value assigned to the names it reads, transitively."""
+    out, seen, todo = [expr], set(), [x.id for x in ast.walk(expr) if isinstance(x, ast.Name)]
+    while todo and len(out) < limit:
+        name = todo.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        for v in vals.get(name, []):
+            out.append(v)
+            todo += [x.id for x in ast.walk(v) if isinstance(x, ast.Name)]
+    return out
+
+
+def _is_decrypt_or_unmarshal(x: ast.AST) -> bool:
+    if not isinstance(x, ast.Call):
+        return False
+    f = x.func
+    if isinstance(f, ast.Attribute) and f.attr == "decrypt":
+        return True
+    return isinstance(f, ast.Attribute) and f.attr == "loads" and isinstance(f.value, ast.Name) \
+        and f.value.id == "marshal"
+
+
+def _scoped_values(tree: ast.Module) -> list[tuple[ast.AST, dict[str, list[ast.AST]]]]:
+    """(scope node, name -> assigned values) for the module and each function; a function's
+    view falls back to module-level assignments only for names it does not assign itself."""
+    module_vals: dict[str, list[ast.AST]] = {}
+    for st in tree.body:
+        if not isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            for name, vs in _assign_values(ast.Module(body=[st], type_ignores=[])).items():
+                module_vals.setdefault(name, []).extend(vs)
+    out: list[tuple[ast.AST, dict[str, list[ast.AST]]]] = [(tree, module_vals)]
+    for fn in ast.walk(tree):
+        if isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            own = _assign_values(ast.Module(body=fn.body, type_ignores=[]))
+            out.append((fn, {**module_vals, **own}))
+    return out
+
+
 def _encrypted_exec(rel: str, tree: ast.Module) -> list[Finding]:
-    """exec/eval/compile (possibly via marshal/zlib) of something .decrypt()-ed: an encrypted payload."""
+    """exec/eval/compile of something .decrypt()-ed or marshal.loads()-ed, directly or through
+    a chain of variables in the same scope: an encrypted or compiled payload."""
     scope = _scope_of(tree)
+    owner: dict[int, dict[str, list[ast.AST]]] = {}
+    for node, vals in _scoped_values(tree):   # functions come after the module, so they win
+        for x in ast.walk(node):
+            owner[id(x)] = vals
     out = []
     for n in ast.walk(tree):
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in _EXECS and n.args:
-            if any(isinstance(x, ast.Call) and isinstance(x.func, ast.Attribute) and x.func.attr == "decrypt"
-                   for x in ast.walk(n.args[0])):
+            chain = _closure(n.args[0], owner.get(id(n), {}))
+            nodes = [x for c in chain for x in ast.walk(c)]
+            unpacks = any(_is_decrypt_or_unmarshal(x) or (isinstance(x, ast.Attribute) and x.attr == "loads"
+                                                          and isinstance(x.value, ast.Name) and x.value.id == "marshal")
+                          for x in nodes)
+            # the blob must travel inside the code (a constant or a decoder over one); marshal of
+            # bytes read from a file is ordinary import machinery (zipimport, pkgutil)
+            carried = any((isinstance(x, ast.Constant) and isinstance(x.value, (str, bytes)) and len(x.value) >= MIN_LEN)
+                          or (isinstance(x, ast.Call) and _is_decoder_call(x)) for x in nodes)
+            if unpacks and carried:
                 out.append(Finding("obfuscated_payload", scope.get(id(n), "<module>"), n.lineno))
     return out
+
+
+_OBFUSCATOR_MARKERS = re.compile(r"pyobfuscate\.com|BlankOBF|Obfuscated with Hyperion|Kramer-Specter|"
+                                 r"pyobfuscate=|# ?Obfuscated by|--obf--", re.I)
+
+
+def _obfuscator(rel: str, tree: ast.Module, source_hint: str) -> list[Finding]:
+    """Output of public obfuscators favored by PyPI malware (not PyArmor, which vendors use)
+    that also executes something it rebuilt."""
+    if not _OBFUSCATOR_MARKERS.search(source_hint):
+        return []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in _EXECS:
+            return [Finding("obfuscated_payload", "<module>", getattr(n, "lineno", 1))]
+    return []
+
+
+def _archive_exfil(rel: str, tree: ast.Module) -> list[Finding]:
+    """Credential files written into an archive that is then sent over the network
+    (wallet / browser-profile stealers zip the files and upload the zip)."""
+    vals = _assign_values(tree)
+
+    def credish(expr: ast.AST) -> bool:
+        return any(isinstance(x, ast.Constant) and isinstance(x.value, str) and _CRED_PATH.search(x.value)
+                   for c in _closure(expr, vals, 50) for x in ast.walk(c))
+
+    archives: dict[str, ast.AST] = {}   # archive object name -> path expression
+    for n in ast.walk(tree):
+        items = []
+        if isinstance(n, (ast.With, ast.AsyncWith)):
+            items = [(it.optional_vars, it.context_expr) for it in n.items]
+        elif isinstance(n, ast.Assign) and len(n.targets) == 1:
+            items = [(n.targets[0], n.value)]
+        for target, value in items:
+            if isinstance(target, ast.Name) and isinstance(value, ast.Call) and value.args and \
+                    (getattr(value.func, "id", None) in {"ZipFile", "TarFile"} or
+                     getattr(value.func, "attr", None) in {"ZipFile", "TarFile"} or
+                     (getattr(value.func, "attr", None) == "open" and
+                      getattr(getattr(value.func, "value", None), "id", None) == "tarfile")):
+                archives[target.id] = value.args[0]
+    if not archives:
+        return []
+    stolen_paths = []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in {"write", "add"} \
+                and isinstance(n.func.value, ast.Name) and n.func.value.id in archives and n.args \
+                and credish(n.args[0]):
+            stolen_paths.append((archives[n.func.value.id], n))
+    if not stolen_paths:
+        return []
+    inside, used = _net_arg_names(tree)
+    scope = _scope_of(tree)
+    for path, call in stolen_paths:
+        names = {x.id for x in ast.walk(path) if isinstance(x, ast.Name)}
+        # the archive path, or a file opened from it, reaches a network call
+        opened = {t.id for n in ast.walk(tree) if isinstance(n, (ast.With, ast.AsyncWith))
+                  for it in n.items if isinstance(it.optional_vars, ast.Name) and isinstance(it.context_expr, ast.Call)
+                  and getattr(it.context_expr.func, "id", None) == "open" and it.context_expr.args
+                  and {x.id for x in ast.walk(it.context_expr.args[0]) if isinstance(x, ast.Name)} & names
+                  for t in [it.optional_vars]}
+        if (names | opened) & used or any(id(x) in inside for x in ast.walk(path)):
+            return [Finding("exfil_cred_file", scope.get(id(call), "<module>"), call.lineno)]
+    return []
 
 
 def analyze(modules: list[tuple[str, ast.Module]], snippet: bool = False) -> list[tuple[str, Finding]]:
@@ -528,6 +657,8 @@ def analyze(modules: list[tuple[str, ast.Module]], snippet: bool = False) -> lis
         found += [(rel, f) for f in _obfuscated_payload(rel, tree)]
         found += [(rel, f) for f in _decoded_cmd(rel, tree)]
         found += [(rel, f) for f in _encrypted_exec(rel, tree)]
+        found += [(rel, f) for f in _obfuscator(rel, tree, src_hint)]
+        found += [(rel, f) for f in _archive_exfil(rel, tree)]
         found += [(rel, f) for f in _collector(rel, tree, src_hint)]
 
     trees = dict(modules)
