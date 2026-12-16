@@ -182,6 +182,10 @@ def _cwe_to_category(cwe_id):
     return CWE_CATEGORY_MAP.get(cwe_id, 'Security Issue')
 
 
+# Generic pattern CWEs that a malicious-behavior finding on the same line already covers.
+_EXPLAINED_BY_DATAFLOW = {'CWE-94', 'CWE-95', 'CWE-78', 'CWE-506', 'CWE-494', 'CWE-502'}
+
+
 def generate_tldr_summary(vulnerabilities):
     """Generate a one-sentence executive summary from vulnerability findings."""
     if not vulnerabilities:
@@ -213,6 +217,7 @@ def generate_tldr_summary(vulnerabilities):
     sorted_cats = sorted(categories.items(), key=lambda x: len(x[1]), reverse=True)[:2]
     cat_texts = []
     for cat_name, lines in sorted_cats:
+        lines = sorted(set(lines), key=lambda l: (not isinstance(l, int), l if isinstance(l, int) else 0))
         line_str = ", ".join(str(l) for l in lines[:3])
         if len(lines) > 3:
             line_str += f" (+{len(lines)-3} more)"
@@ -1760,6 +1765,15 @@ def analyze(current_user):
 
     # Full RF feature row (used by source→sink correlation below and scan save)
     _feat_row = featuresDf.iloc[0].to_dict() if not featuresDf.empty else {}
+
+    # A malicious-behavior finding already explains the generic exec / obfuscation /
+    # entropy hits on its own line; listing them again just repeats it.
+    _explained = {v['line'] for v in vulnerabilities
+                  if v.get('source') == 'dataflow' and v.get('severity') == 'CRITICAL'}
+    if _explained:
+        vulnerabilities = [v for v in vulnerabilities
+                           if v.get('source') == 'dataflow' or v.get('line') not in _explained
+                           or v.get('cwe') not in _EXPLAINED_BY_DATAFLOW]
 
     if vulnerabilities:
         result['vulnerabilities'] = vulnerabilities
