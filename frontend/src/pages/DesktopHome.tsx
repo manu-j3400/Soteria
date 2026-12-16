@@ -686,7 +686,7 @@ export default function DesktopHome() {
                 SELECT 2 TO COMPARE
               </span>
               <span className="text-[11px] ml-auto" style={{ color: C.faint, ...MONO }}>
-                KYBER ENGINE v3.0
+                SOTERIA 2.0
               </span>
             </div>
           </div>

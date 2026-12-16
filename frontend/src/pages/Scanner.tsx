@@ -1267,7 +1267,7 @@ export default function Scanner() {
             }}>
               {([
                 { key: 'verdict' as ResultTab, label: 'VERDICT' },
-                { key: 'analysis' as ResultTab, label: 'KYBER REPORT', disabled: !hasResults },
+                { key: 'analysis' as ResultTab, label: 'DEEP REPORT', disabled: !hasResults },
               ]).map(tab => (
                 <button
                   key={tab.key}
@@ -1309,7 +1309,7 @@ export default function Scanner() {
                     <div style={{ marginTop: 16, color: C.muted }}>PASTE OR UPLOAD CODE TO BEGIN ANALYSIS</div>
                     <div style={{ color: C.muted }}>SUPPORTED: {SUPPORTED_EXTENSIONS.slice(0, 6).join(' ').toUpperCase()} + MORE</div>
                     <div style={{ marginTop: 16, color: C.muted }}>ENGINES: GCN · ENTROPY · SNN · PATTERN</div>
-                    <div style={{ color: C.muted }}>DEEP SCAN: KYBER REPORT AUTO-GENERATES AFTER ANALYSIS</div>
+                    <div style={{ color: C.muted }}>DEEP SCAN: REPORT AUTO-GENERATES AFTER ANALYSIS</div>
                   </div>
                 </motion.div>
               )}
@@ -1417,7 +1417,7 @@ export default function Scanner() {
                         [ ✓ SELF-VERIFIED ]
                       </span>
                       <span style={{ fontSize: 13, color: C.subdued, letterSpacing: '0.06em' }}>
-                        cross-engine consensus · auto-labeled for retraining
+                        pattern scanner and dataflow rules agree
                       </span>
                     </div>
                   )}
@@ -1569,7 +1569,7 @@ export default function Scanner() {
                   style={{ padding: 20, height: '100%', display: 'flex', flexDirection: 'column' }}
                 >
                   <div style={{ fontSize: 13, color: C.subdued, letterSpacing: '0.12em', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span>KYBER DEEP ANALYSIS</span>
+                    <span>DEEP ANALYSIS</span>
                     {deepScanStatus === 'done' && <span style={{ color: C.acid }}>[ COMPLETE ]</span>}
                   </div>
                   <div style={{ flex: 1, overflow: 'auto', background: C.dim, padding: 16, border: `1px solid ${C.border}` }}>
