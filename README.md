@@ -37,7 +37,9 @@ which was not yet in OSV or Datadog and was reported to PyPI; and `asurion`
 **Evasion handling (v5, Dec 2026).** On the Datadog malware corpus (2,406
 packages with Python code), strong detection went from 46.6% to 64.3%, and a
 second pass (aliased imports, raw-socket exfiltration, cookie stealers,
-encrypted payloads, import-time fingerprinting) took it to **70.4%**,
+encrypted payloads, import-time fingerprinting) took it to 70.4%, and a third
+(wallet zip-and-upload stealers, marshal / decrypt chains, obfuscator output)
+to **73.6%**,
 with no new false alarms on the 6,322 PyPI-week releases the new rules could
 touch. Hidden base64/zlib payloads, escaped `eval` chains, request-catcher
 beacons, install-time fingerprinting and commands assembled in variables are

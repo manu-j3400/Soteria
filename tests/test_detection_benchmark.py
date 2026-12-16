@@ -9,8 +9,9 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 
-from tests.detection_samples import (BENIGN, BENIGN_PRECISION, BENIGN_TRICKY, BENIGN_V52, MALICIOUS,
-                                     MALICIOUS_EVASION, MALICIOUS_PRECISION, MALICIOUS_V52)
+from tests.detection_samples import (BENIGN, BENIGN_PRECISION, BENIGN_TRICKY, BENIGN_V52, BENIGN_V53,
+                                     MALICIOUS, MALICIOUS_EVASION, MALICIOUS_PRECISION, MALICIOUS_V52,
+                                     MALICIOUS_V53)
 
 
 def _scan(client, name, code, n):
@@ -93,4 +94,17 @@ def test_v52_malicious_flagged(client, name):
 @pytest.mark.parametrize('name', sorted(BENIGN_V52))
 def test_v52_benign_not_malicious(client, name):
     data = _scan(client, name, BENIGN_V52[name], 800 + sorted(BENIGN_V52).index(name))
+    assert data['malicious'] is False, data['reason']
+
+
+@pytest.mark.parametrize('name', sorted(MALICIOUS_V53))
+def test_v53_malicious_flagged(client, name):
+    """Wallet zip-and-upload, marshal chains, obfuscator output, multi-line commands (RESULTS.md v5.3)."""
+    data = _scan(client, name, MALICIOUS_V53[name], 900 + sorted(MALICIOUS_V53).index(name))
+    assert data['malicious'] is True, data['reason']
+
+
+@pytest.mark.parametrize('name', sorted(BENIGN_V53))
+def test_v53_benign_not_malicious(client, name):
+    data = _scan(client, name, BENIGN_V53[name], 950 + sorted(BENIGN_V53).index(name))
     assert data['malicious'] is False, data['reason']

@@ -20,6 +20,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   packages flagged 38 for human review; most have ordinary explanations (CLI
   bridges, a vendor's second domain), which is why flags are leads, not verdicts.
 
+## [2.3.0] - 2026-12-16
+
+### Detection
+- Credential files zipped and uploaded, `exec` of marshal / decrypt chains carried
+  in the code, public-obfuscator output, multi-line hidden commands.
+- Datadog malware corpus: 70.4% -> 73.6% strong, 0 lost; 0 new strong projects on
+  the 968 PyPI-week projects these rules can touch (RESULTS.md v5.3).
+
+### Scanner
+- Findings a malicious-behavior finding already explains are not listed again;
+  summaries list each line once; stale Kyber labels removed.
+
 ## [2.2.0] - 2026-12-15
 
 ### Detection

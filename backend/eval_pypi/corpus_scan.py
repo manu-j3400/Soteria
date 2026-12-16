@@ -35,6 +35,7 @@ CAND = re.compile(r"(^|\n)\s*import (os|subprocess|socket|urllib[a-z0-9_.]*|requ
                   r"getpass|pty|shutil|http\.client)( |,)[^\n]* as |(^|\n)\s*from (os|subprocess|socket|urllib[a-z0-9_.]*|"
                   r"requests|httpx|base64|marshal|zlib|platform|getpass|pty|shutil|http\.client)[a-z0-9_.]* import [^\n]* as |"
                   r"socket\.socket|create_connection|browser_cookie3|CryptUnprotectData|\.decrypt\(|platform\.(node|uname)|"
+                  r"marshal|\.decrypt\(|pyobfuscate|BlankOBF|Hyperion|Kramer-Specter|Obfuscated by|ZipFile|TarFile|tarfile\.open|"
                   r"b64decode|fromhex|decompress\(|codecs\.decode|\[::-1\]|webhook\.site|oast|interact\.?sh|"
                   r"pipedream|requestbin|burpcollaborator|canarytokens|dnslog|ngrok|powershell|certutil|"
                   r"bitsadmin|mshta|/dev/tcp|gethostname|getuser|getlogin|(eval|exec)\(\s*[\"']")

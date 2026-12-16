@@ -392,3 +392,33 @@ cookie/DPAPI calls, `.decrypt(`, host-info calls). Scanned (matching files only,
 tests skipped): 7 strong releases, all in projects already flagged by v4; **0 new
 projects.** The setup-script-under-any-name change came after that scan and was
 checked on Datadog only. Same caveat as v5: built on these misses, tuned on this week.
+
+## v5.3: third recall pass (Dec 16, 2026)
+
+- **Archive exfiltration**: credential files (wallets, browser profiles, `~/.ssh`
+  ...) written into a ZipFile / tarfile whose path, or a file opened from it,
+  reaches a network call -> `exfil_cred_file` (Exodus-wallet stealers zip
+  `seed.seco` / `passphrase.json` and upload the zip to a Telegram bot).
+- **Unpacking chains**: `exec` of something `marshal.loads`-ed or `.decrypt()`-ed
+  through any chain of variables in the same scope -> `obfuscated_payload`, only
+  when the blob is carried in the code (a constant or a decoder over one).
+  `marshal.loads(<bytes read from a file>)` + `exec` is import machinery
+  (`zipimport`) and stays quiet; a vendored stdlib on the PyPI week caught this.
+- **Obfuscator signatures**: output of public obfuscators PyPI malware favors
+  (pyobfuscate.com, BlankOBF, Hyperion, Kramer-Specter) that executes what it
+  rebuilt. PyArmor is not included (vendors use it).
+- Decoded shell commands may span lines (`type nul > x.txt\ndir`).
+
+| Datadog (2,406) | strong |
+|---|---|
+| v5.2 | 1,694 (70.4%) |
+| **v5.3** | **1,772 (73.6%)**, 0 lost |
+
+Newly caught by sole new rule: obfuscated_payload 56, exfil_cred_file 20,
+decoded_cmd_exec 2.
+
+**PyPI week:** 968 projects (2,168 releases) contain `marshal`, `.decrypt(`, an
+obfuscator marker, or an archive API next to a credential path. Scanned: one new
+project family (a vendored CPython stdlib, zipimport) flagged; the rule was
+tightened (blob must be carried in the code, chains are scope-aware) and it no
+longer is. **0 new strong projects.** Same caveat: built on these misses.
