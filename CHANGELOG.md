@@ -20,6 +20,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   packages flagged 38 for human review; most have ordinary explanations (CLI
   bridges, a vendor's second domain), which is why flags are leads, not verdicts.
 
+## [2.3.2] - 2026-12-17
+
+### Detection
+- Second held-out day (3,055 unseen PyPI releases): v5.3.1 flagged 1.12% of
+  projects; after narrowing four rules, 0.96%. Most remaining flags really download
+  and run code. Datadog recall unchanged (73.6%, 0 lost).
+- Corrected the 2.3.1 held-out figure: 10 projects (0.44%), not 8; the earlier
+  count came from a review script that read files the scanner skips.
+
 ## [2.3.1] - 2026-12-16
 
 ### Detection
