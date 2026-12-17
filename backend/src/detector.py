@@ -40,10 +40,10 @@ except ImportError:  # pragma: no cover
     from backend.src.dataflow_rules_v4 import _CRED_PATH, Finding, analyze_package
 
 OPTS = frozenset({"urlopen_get", "obfuscation", "shell_consts", "cmd_position", "env_item", "hostid_auth",
-                  "socket_vars", "stealer_sources"})
+                  "socket_vars", "stealer_sources", "session_dict"})
 
 # Rules that only mark code suspicious. Everything else is strong.
-WEAK_RULES = frozenset({"decoded_exec", "exfil_hostinfo"})
+WEAK_RULES = frozenset({"decoded_exec", "exfil_hostinfo", "exfil_env_via_param"})
 
 INSTALL_TIME_NAMES = {"setup.py", "conftest.py", "hatch_build.py", "build.py", "_build.py",
                       "build_ext.py", "pdm_build.py", "__main__.py"}
@@ -403,8 +403,13 @@ def _collector(rel: str, tree: ast.Module, source_hint: str) -> list[Finding]:
         return isinstance(text, str) and len(text) < 500 and not re.search(r"\s", text.strip()) \
             and bool(COLLECTOR_HOSTS.search(text))
 
+    # a long literal list of service names is a blocklist, not a destination
+    listed = {id(e) for n in ast.walk(tree) if isinstance(n, (ast.List, ast.Tuple, ast.Set)) and len(n.elts) >= 4
+              for e in n.elts if isinstance(e, ast.Constant) and isinstance(e.value, str) and "://" not in e.value}
     hits = []
     for c in ast.walk(tree):
+        if id(c) in listed:
+            continue
         if isinstance(c, ast.Constant) and isinstance(c.value, (str, bytes)) and len(c.value) >= 8:
             if is_collector(c.value) or any(hidden and is_collector(t) for t, hidden in _decodings(c.value)):
                 hits.append(c)
@@ -674,6 +679,10 @@ def analyze(modules: list[tuple[str, ast.Module]], snippet: bool = False) -> lis
         install = installish(rel) or bool(f.origin and installish(f.origin)) or f.func == "<module>"
         if f.rule == "exfil_hostinfo" and install:
             f = Finding("install_beacon", f.func, f.line, f.via, f.loose, f.origin)
+        if f.rule == "exfil_env_bulk" and f.via:
+            # "the whole environment" reached only through a function parameter is where the
+            # taint is least precise (LLM / HTTP helpers that also receive env dicts)
+            f = Finding("exfil_env_via_param", f.func, f.line, f.via, f.loose, f.origin)
         if "::payload@" in rel:
             # report on the line of the outer file that carries the payload
             outer, _, at = rel.partition("::payload@")
