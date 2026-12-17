@@ -35,9 +35,9 @@ import zlib
 from pathlib import PurePosixPath
 
 try:
-    from dataflow_rules_v4 import _CRED_PATH, Finding, analyze_package
+    from dataflow_rules_v4 import _CRED_PATH, Finding, _only_reserved, analyze_package
 except ImportError:  # pragma: no cover
-    from backend.src.dataflow_rules_v4 import _CRED_PATH, Finding, analyze_package
+    from backend.src.dataflow_rules_v4 import _CRED_PATH, Finding, _only_reserved, analyze_package
 
 OPTS = frozenset({"urlopen_get", "obfuscation", "shell_consts", "cmd_position", "env_item", "hostid_auth",
                   "socket_vars", "stealer_sources", "session_dict"})
@@ -264,6 +264,10 @@ def _payloads(rel: str, tree: ast.Module, budget: list[int], depth: int = 0):
             if h in seen:
                 continue
             seen.add(h)
+            if not hidden and _only_reserved(text):
+                # plain code in a string that only talks to example.invalid / *.test hosts is
+                # test data (security tools ship fake attack scripts); it can reach no one
+                continue
             sub = _as_code(text, hidden)
             if sub is None:
                 continue
