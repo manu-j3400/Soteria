@@ -11,7 +11,7 @@ import pytest
 
 from tests.detection_samples import (BENIGN, BENIGN_PRECISION, BENIGN_TRICKY, BENIGN_V52, BENIGN_V53,
                                      MALICIOUS, MALICIOUS_EVASION, MALICIOUS_PRECISION, MALICIOUS_V52,
-                                     MALICIOUS_V53)
+                                     MALICIOUS_V53, BENIGN_LIVE, MALICIOUS_LIVE)
 
 
 def _scan(client, name, code, n):
@@ -107,4 +107,18 @@ def test_v53_malicious_flagged(client, name):
 @pytest.mark.parametrize('name', sorted(BENIGN_V53))
 def test_v53_benign_not_malicious(client, name):
     data = _scan(client, name, BENIGN_V53[name], 950 + sorted(BENIGN_V53).index(name))
+    assert data['malicious'] is False, data['reason']
+
+
+@pytest.mark.parametrize('name', sorted(MALICIOUS_LIVE))
+def test_live_malicious_flagged(client, name):
+    """Real shapes kept flagged after the held-out live precision fixes."""
+    data = _scan(client, name, MALICIOUS_LIVE[name], 1000 + sorted(MALICIOUS_LIVE).index(name))
+    assert data['malicious'] is True, data['reason']
+
+
+@pytest.mark.parametrize('name', sorted(BENIGN_LIVE))
+def test_live_benign_not_malicious(client, name):
+    """False positives found on the held-out live PyPI run."""
+    data = _scan(client, name, BENIGN_LIVE[name], 1050 + sorted(BENIGN_LIVE).index(name))
     assert data['malicious'] is False, data['reason']

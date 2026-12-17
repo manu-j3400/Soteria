@@ -20,6 +20,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   packages flagged 38 for human review; most have ordinary explanations (CLI
   bridges, a vendor's second domain), which is why flags are leads, not verdicts.
 
+## [2.3.1] - 2026-12-16
+
+### Detection
+- First held-out test: every PyPI upload of one day (2,881 releases), never seen
+  while tuning. v5.3 flagged 0.79% of projects as malicious (v4: 1.49%); after
+  fixing the shapes behind those flags, 0.35%. Datadog recall unchanged (73.6%,
+  0 lost). See RESULTS.md "Held-out live run".
+- Reverse shells need a socket descriptor; appended and `*`-spliced argument lists
+  are resolved; `session.get("key")` is a dict; blocklists of service names and
+  RFC 2606 hosts (`example.invalid`) are not destinations; the whole environment
+  reaching a helper only through a parameter is a weak signal.
+
 ## [2.3.0] - 2026-12-16
 
 ### Detection

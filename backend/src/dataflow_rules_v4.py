@@ -100,6 +100,15 @@ _OFFICIAL_INSTALLER = re.compile(
     r"https?://(claude\.ai|astral\.sh|get\.docker\.com|sh\.rustup\.rs|deno\.land|bun\.sh|ollama\.com|"
     r"install\.python-poetry\.org|pyenv\.run|get\.helm\.sh|starship\.rs|nixos\.org|"
     r"cli\.github\.com|fnm\.vercel\.app|raw\.githubusercontent\.com/nvm-sh/)", re.I)
+# RFC 2606 / 6761 names never resolve to an attacker: docs, fixtures and scanner test data use them
+_RESERVED_HOST = re.compile(r"^(?:[\w-]+\.)*(?:example(?:\.(?:com|net|org))?|invalid|test|localhost)(?::\d+)?$", re.I)
+
+
+def _only_reserved(text: str) -> bool:
+    hosts = re.findall(r"https?://([^/\s'\"|;)]+)", text)
+    return bool(hosts) and all(_RESERVED_HOST.match(h) for h in hosts)
+
+
 _METADATA_HOSTS = re.compile(r"169\.254\.169\.254|metadata\.google\.internal|fd00:ec2::254")
 
 
@@ -229,7 +238,11 @@ class _FunctionTaint:
         out = set(args) | set(recv)
 
         if name in {"urlopen", "urlretrieve"} or (name in _NET_FETCH and base in _NET_BASES):
-            out.add(NET)
+            # session.get("model"): a dict key, not a URL (opt-in; a requests Session takes a URL)
+            if not ("session_dict" in self.opts and name == "get" and base in {"session", "sess"}
+                    and call.args and isinstance(call.args[0], ast.Constant)
+                    and isinstance(call.args[0].value, str) and not re.search(r"[/:.]", call.args[0].value)):
+                out.add(NET)
         # resolve package helpers only for f(...) / self.f(...) / cls.f(...)
         if name in self.returns and (isinstance(call.func, ast.Name) or base in {"self", "cls"}):
             out |= self.returns[name]
@@ -366,11 +379,20 @@ class _FunctionTaint:
 
     def _list_literal(self, node: ast.AST):
         if isinstance(node, (ast.List, ast.Tuple)):
-            return node.elts
+            out = []
+            for e in node.elts:  # [*command, wheel] where command = [...] earlier
+                if isinstance(e, ast.Starred) and isinstance(e.value, ast.Name):
+                    inner = self._list_literal(e.value)
+                    out.extend(inner if inner is not None else [e])
+                else:
+                    out.append(e)
+            return out
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):  # cmd + ["-o", out]
             left = self._list_literal(node.left)
             right = self._list_literal(node.right) if left is not None else None
-            return None if left is None else left + (right if right is not None else [node.right])
+            # an appended list that is not a literal stands for "the remaining arguments"
+            rest = [ast.Starred(value=node.right, ctx=ast.Load())]
+            return None if left is None else left + (right if right is not None else rest)
         if isinstance(node, ast.Name):
             last = None
             for st in self._stmts():
@@ -421,7 +443,8 @@ class _FunctionTaint:
                 return self.labels(a0)
             # the program did not come from the network. It may still be an interpreter held in a
             # variable ([python_exe, downloaded_script]), so the script slot and -c code count.
-            if len(elts) > 1 and not (isinstance(elts[1], ast.Constant) and str(elts[1].value).startswith("-")) \
+            if len(elts) > 1 and not isinstance(elts[1], ast.Starred) \
+                    and not (isinstance(elts[1], ast.Constant) and str(elts[1].value).startswith("-")) \
                     and self.labels(elts[1]):
                 return self.labels(elts[1])
             for i, e in enumerate(elts[1:], 1):
@@ -513,8 +536,19 @@ class _FunctionTaint:
             if isinstance(node, ast.Call):
                 n = _call_name(node)
                 if n == "dup2" and "fileno" in ast.unparse(node):
-                    has_dup2_fileno = True
-                if n in {"socket", "create_connection", "connect"}:
+                    if "socket_vars" in self.opts:
+                        # the redirected descriptor must be a socket, not a log file
+                        socks = self.socket_vars()
+                        has_dup2_fileno |= any(
+                            isinstance(x, ast.Call) and _call_name(x) == "fileno" and isinstance(x.func, ast.Attribute)
+                            and ((_key(x.func.value) or "").lower() in socks or
+                                 (isinstance(x.func.value, ast.Call) and _call_name(x.func.value) in
+                                  {"socket", "create_connection"}))
+                            for x in ast.walk(node))
+                    else:
+                        has_dup2_fileno = True
+                if n in ({"socket", "create_connection"} if "socket_vars" in self.opts
+                         else {"socket", "create_connection", "connect"}):
                     has_socket = True
                 if n == "spawn" and _dotted(node.func).startswith("pty") and \
                         re.search(r"/bin/(ba|z)?sh\b", ast.unparse(node)):
@@ -555,7 +589,8 @@ class _FunctionTaint:
                 pattern = _SHELL_DOWNLOAD_STRICT if "shell_consts" in self.opts else _SHELL_DOWNLOAD
                 if consts and pattern.search(consts) and \
                         not ("shell_consts" in self.opts and (_OFFICIAL_INSTALLER.search(consts)
-                                                              or _only_metadata(consts))) and \
+                                                              or _only_metadata(consts)
+                                                              or _only_reserved(consts))) and \
                         not re.match(r"\s*(git|pip|python|cmake|make|conda|npm)\b", consts):
                     found.append(Finding("shell_download", func, line))
             if name in _EXEC_FILE and (base in _CMD_BASES or self._bare_cmd(node)) and NETFILE in (
