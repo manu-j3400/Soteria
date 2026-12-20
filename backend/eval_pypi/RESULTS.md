@@ -445,13 +445,13 @@ but OSV lists other versions (1.82.7/1.82.8/1.107.0 and 0.0.1) than the ones we 
 |---|---|---|
 | v4 | 49 (1.73%) | 34 (1.49%) |
 | v5.3 (as deployed) | 23 (0.81%) | 18 (0.79%) |
-| v5.3 + this pass | 9 (0.32%) | 8 (0.35%) |
+| v5.3 + this pass (v5.3.1) | 12 (0.42%) | 10 (0.44%) |
 
 Live-collected releases: v4 2 strong, v5.3 + this pass 0.
 
 **What the 18 v5.3 flags were, and what changed.**
 
-- *Fixed (10 projects):* `os.dup2(log.fileno(), 1)` read as a reverse shell
+- *Fixed (8 projects):* `os.dup2(log.fileno(), 1)` read as a reverse shell
   (the descriptor must now come from a socket); `[cli] + args` and
   `[*command, wheel]` read as a downloaded script in the script slot (appended
   lists are spliced, flags are skipped); `session.get("model")` read as an HTTP
@@ -461,10 +461,11 @@ Live-collected releases: v4 2 strong, v5.3 + this pass 0.
   | sh` (RFC 2606 hosts never resolve to an attacker); `os.environ` reaching
   an LLM or HTTP helper only through a function parameter (now a weak signal,
   `exfil_env_via_param`).
-- *True behavior, benign intent (3):* a CLI that pipes a GitHub-hosted install
+- *True behavior, benign intent (5):* a CLI that pipes a GitHub-hosted install
   script to bash, one that downloads a PowerShell installer and runs it with
   `-Command`, a device-registration call that sends the hostname and machine id
-  to the vendor. These do exactly what droppers and beacons do; the verdict is
+  to the vendor, and two builds of a cloud-VM bootstrap script that downloads
+  and runs a launcher (see the correction below). These do exactly what droppers and beacons do; the verdict is
   "this code downloads and runs a script" and a human decides whether the host
   is trusted.
 - *Residual imprecision (5):* a version string from PyPI's JSON API ending up in
@@ -479,3 +480,71 @@ strong projects. 7 new regression samples (4 benign, 3 malicious) cover these
 shapes. Same caveat as before, now smaller: the fixes were made after looking
 at this day's flags, so the 0.35% is a tuned number on this day; the 0.79% for
 v5.3 is the honest held-out one.
+
+**Correction (Dec 17).** The "after" row above first said 9 releases / 8
+projects. Those counts came from a review script that read every file,
+including tests and files over 1 MB, which the scanner skips. Re-run with the
+scanner itself, v5.3.1 flags 12 releases / 10 projects on this day:
+`freesolo-flash` and `freesolo-flash-dev` were not fixed. They ship a cloud-VM
+bootstrap script that downloads `launch.py`, checks its SHA-256 and runs it,
+which is exactly what the rule describes. The review script now loads files
+the same way the scanner does.
+
+## Second held-out day (Dec 17, 2026)
+
+The Dec 16 fixes were made after looking at that day's flags, so its "after"
+number is tuned. This is the next day, scored with v5.3.1 as deployed before
+anyone looked at it: every PyPI upload from Dec 16 to Dec 17 that was not already
+in the Dec 16 run. That leaves 3,055 releases (2,994 with Python) from 2,490
+projects, 2,231 of them never seen in any earlier run. The known malware
+uploaded in this window (`pyhrev99` to `pyhrev102`, in OSV) was taken down
+before download. `litellm` 1.112.8 / 1.115.0rc1 and `plural` 0.44.2 share names
+with OSV entries, but OSV lists other versions of them.
+
+| strong ("malicious") | releases | projects |
+|---|---|---|
+| v5.3.1, held out | 50 (1.67%) | 28 (1.12%) |
+| after this pass | 34 (1.14%) | 24 (0.96%) |
+
+| Dec 16 set, scored by the scanner | releases | projects |
+|---|---|---|
+| v5.3.1 | 12 (0.42%) | 10 (0.44%) |
+| after this pass | 11 (0.39%) | 9 (0.39%) |
+
+v5.3 scored 0.79% of projects on its held-out day and v5.3.1 scores 1.12% on
+this one. The day-to-day spread is larger than the gain from one round of
+fixes, so one day is not enough to state a stable false-positive rate. Several
+days are needed before quoting one.
+
+**What the 24 remaining flags are.**
+
+- *Download and run code (14):* installers and self-updaters that fetch a binary
+  or script and execute it (Ollama, GNSS tools, SVG tools, a CLI's own
+  binary), a CLI that pipes a GitHub script to bash, cloud-VM bootstrap scripts
+  that download and run a launcher, and a Blender add-on whose update check
+  executes the source it downloads. This is the behavior the rules describe;
+  the verdict can't know the host is the vendor's.
+- *Send machine or browser data to their own service (2):* device registration
+  with hostname and machine id, and a CLI that reads browser cookies and posts
+  them to its own API.
+- *Security-tool fixture (1):* a scanner's positive-test sample that downloads
+  and runs a binary.
+- *Imprecision (7):* flow-insensitive taint (the environment copied into one
+  variable, a network response into a same-named one elsewhere), an LLM client
+  path where env-derived settings reach the request, a notebook kernel's own
+  `exec` of cells it receives, and a CI script's version strings in install
+  steps.
+
+**Fixed in this pass (4 projects; all changes narrow a rule):**
+
+- `start x.exe` must be a command (first word, after `cmd /c`, or after a
+  separator). `-m app start --port 8788 ... pythonw.exe` is not. The first
+  version of this change lost 61 Datadog packages (`start
+  {python.replace('.exe','w.exe')}`, executables under `Start Menu\Programs`),
+  which the Datadog check caught; both shapes are now explicit and tested.
+- Plain code in a string whose only hosts are reserved (`collector.invalid`,
+  `evil.invalid`) is test data. Security tools ship fake attack scripts.
+- `sess.logs.get(page)` is a dict on an attribute, and a Chrome DevTools
+  `session.send("Page.captureScreenshot", ...)` sends nothing off the machine.
+
+Datadog strong stays 1,772 / 2,406, 0 lost. 10 new regression samples.

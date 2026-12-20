@@ -95,7 +95,13 @@ _SHELL_DOWNLOAD = re.compile(
 # opts={"shell_consts"}: certutil only in its download/decode modes, and curl|sh from
 # well-known official installers is not a downloader (PyPI week false positives).
 _SHELL_DOWNLOAD_STRICT = re.compile(
-    _SHELL_DOWNLOAD.pattern.replace(r"certutil|", r"certutil[^\n]*-(urlcache|decode|verifyctl)|"), re.I)
+    _SHELL_DOWNLOAD.pattern.replace(r"certutil|", r"certutil[^\n]*-(urlcache|decode|verifyctl)|")
+    # `start x.exe` as a command (first word, after cmd /c or a separator), not "-m app start --port ... x.exe"
+    .replace(r"start\s+[^\n]*\.exe",
+             r"(?:^|\bcmd(?:\.exe)?\s+/[ck]\s+|[&|;]\s*)start\s+[^\n]*\.exe\b"
+             # an executable under the Start Menu (incl. its Startup folder) is persistence
+             r"|\bstart menu[\\/][^\n]*\.exe\b"),
+    re.I | re.M)
 _OFFICIAL_INSTALLER = re.compile(
     r"https?://(claude\.ai|astral\.sh|get\.docker\.com|sh\.rustup\.rs|deno\.land|bun\.sh|ollama\.com|"
     r"install\.python-poetry\.org|pyenv\.run|get\.helm\.sh|starship\.rs|nixos\.org|"
@@ -239,9 +245,10 @@ class _FunctionTaint:
 
         if name in {"urlopen", "urlretrieve"} or (name in _NET_FETCH and base in _NET_BASES):
             # session.get("model"): a dict key, not a URL (opt-in; a requests Session takes a URL)
-            if not ("session_dict" in self.opts and name == "get" and base in {"session", "sess"}
-                    and call.args and isinstance(call.args[0], ast.Constant)
-                    and isinstance(call.args[0].value, str) and not re.search(r"[/:.]", call.args[0].value)):
+            sess = "session_dict" in self.opts and base in {"session", "sess"}
+            if not (sess and (dotted.count(".") > 1 or (  # sess.logs.get(page): an attribute's dict
+                    name == "get" and call.args and isinstance(call.args[0], ast.Constant)
+                    and isinstance(call.args[0].value, str) and not re.search(r"[/:.]", call.args[0].value)))):
                 out.add(NET)
         # resolve package helpers only for f(...) / self.f(...) / cls.f(...)
         if name in self.returns and (isinstance(call.func, ast.Name) or base in {"self", "cls"}):
@@ -563,6 +570,12 @@ class _FunctionTaint:
             base = dotted.split(".")[0].lower() if "." in dotted else ""
             args = self._args_labels(node)
             line = getattr(node, "lineno", 0)
+            sink_base = base
+            if "session_dict" in self.opts and base in {"session", "sess"} and (
+                    dotted.count(".") > 1 or (  # sess.logs.get(page); CDP session.send("Page.x", ...)
+                        node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)
+                        and re.fullmatch(r"[A-Z][A-Za-z]+\.[a-z]\w*", node.args[0].value))):
+                sink_base = ""
             if "obfuscation" in self.opts and name in (execs | {"eval", "exec", "compile"}) - {"__import__"} \
                     and len(node.args) == 1 \
                     and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str) \
@@ -602,7 +615,7 @@ class _FunctionTaint:
             if is_get_beacon:
                 # urlopen(url) with no body is a GET: hostname in the URL is a beacon
                 found.append(Finding("exfil_hostid", func, line))
-            elif name in _NET_SEND and (base in _NET_BASES or name == "urlopen" or (
+            elif name in _NET_SEND and (sink_base in _NET_BASES or name == "urlopen" or (
                     "socket_vars" in self.opts and base and
                     (base in self.socket_vars() or dotted.rsplit(".", 1)[0].lower() in self.socket_vars()))):
                 sent = self.payload_labels(node) if "hostid_auth" in self.opts else args
@@ -611,7 +624,7 @@ class _FunctionTaint:
                     if lab in sent:
                         found.append(Finding(rule, func, line))
             # hostname/username smuggled out in a GET URL / params, or as a DNS label
-            if name == "get" and base in _NET_BASES and HOSTID in (
+            if name == "get" and sink_base in _NET_BASES and HOSTID in (
                     self.payload_labels(node) if "hostid_auth" in self.opts else args):
                 found.append(Finding("exfil_hostid", func, line))
             elif name in _DNS and HOSTID in args and node.args and self._glued_to_domain(node.args[0]):
