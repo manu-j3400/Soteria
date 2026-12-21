@@ -1,0 +1,53 @@
+name: PyPI watch
+
+# Scans new PyPI uploads about an hour after they appear, while malware is
+# still online, and stores only the scan results on the watch-data branch
+# (never on main, so nothing here triggers a deploy). Packages are parsed,
+# never installed or executed.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pypi-watch-data
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: github.repository == 'manu-j3400/Soteria'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check out the watch-data branch
+        run: |
+          if git fetch --depth 1 origin watch-data 2>/dev/null; then
+            git worktree add -B watch-data "$RUNNER_TEMP/data" FETCH_HEAD
+          else
+            git worktree add --detach "$RUNNER_TEMP/data"
+            git -C "$RUNNER_TEMP/data" checkout -q --orphan watch-data
+            git -C "$RUNNER_TEMP/data" rm -rf -q .
+          fi
+
+      - name: Scan new uploads
+        run: |
+          python3 -I backend/eval_pypi/watch_pypi.py run \
+            --data "$RUNNER_TEMP/data" --work "$RUNNER_TEMP/pkgs" --rev "${GITHUB_SHA::7}"
+
+      - name: Save results
+        run: |
+          cd "$RUNNER_TEMP/data"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name="Manu Jawahar" -c user.email="79956191+manu-j3400@users.noreply.github.com" \
+            commit -q -m "watch: $(date -u +%Y-%m-%dT%H:%M)Z"
+          git push -q origin HEAD:watch-data
