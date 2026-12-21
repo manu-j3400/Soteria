@@ -1,0 +1,38 @@
+{
+ "per_day": {
+  "2026-12-21": {
+   "releases": 600,
+   "scanned": 558,
+   "strong": 4,
+   "unconfirmed": 4
+  }
+ },
+ "lists": {
+  "caught": [],
+  "missed": [],
+  "taken_down": [],
+  "unconfirmed": [
+   {
+    "name": "verfy",
+    "version": "0.81.0",
+    "day": "2026-12-21"
+   },
+   {
+    "name": "dinkster-supervisor",
+    "version": "0.0.19.dev1865",
+    "day": "2026-12-21"
+   },
+   {
+    "name": "socketsecurity",
+    "version": "2.16.9",
+    "day": "2026-12-21"
+   },
+   {
+    "name": "logicpacks",
+    "version": "1.0.30",
+    "day": "2026-12-21"
+   }
+  ],
+  "reviewed_benign": []
+ }
+}
