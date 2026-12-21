@@ -1,0 +1,54 @@
+name: PyPI watch report
+
+# Once a day: mark the last 14 days of scanned uploads against OSV's
+# malicious-package list and refresh SUMMARY.md on the watch-data branch.
+on:
+  schedule:
+    - cron: "43 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pypi-watch-data
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: github.repository == 'manu-j3400/Soteria'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check out the watch-data branch
+        run: |
+          if git fetch --depth 1 origin watch-data 2>/dev/null; then
+            git worktree add -B watch-data "$RUNNER_TEMP/data" FETCH_HEAD
+          else
+            echo "watch-data does not exist yet"; exit 1
+          fi
+
+      - name: Fetch OSV malicious PyPI entries
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/ossf/malicious-packages "$RUNNER_TEMP/osv"
+          git -C "$RUNNER_TEMP/osv" sparse-checkout set osv/malicious/pypi
+
+      - name: Build report
+        run: |
+          python3 -I backend/eval_pypi/watch_pypi.py report \
+            --data "$RUNNER_TEMP/data" --osv "$RUNNER_TEMP/osv" --days 14
+
+      - name: Save report
+        run: |
+          cd "$RUNNER_TEMP/data"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="Manu Jawahar" -c user.email="79956191+manu-j3400@users.noreply.github.com" \
+            commit -q -m "report: $(date -u +%Y-%m-%d)"
+          git push -q origin HEAD:watch-data
