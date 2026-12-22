@@ -1,10 +1,16 @@
 {
  "per_day": {
   "2026-12-21": {
-   "releases": 600,
-   "scanned": 558,
+   "releases": 597,
+   "scanned": 556,
    "strong": 4,
    "unconfirmed": 4
+  },
+  "2026-12-22": {
+   "releases": 1793,
+   "scanned": 1692,
+   "strong": 26,
+   "unconfirmed": 26
   }
  },
  "lists": {
@@ -31,6 +37,136 @@
     "name": "logicpacks",
     "version": "1.0.30",
     "day": "2026-12-21"
+   },
+   {
+    "name": "claude-china",
+    "version": "0.7.0",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "intent-flow",
+    "version": "1.0.12",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "maxc-cli",
+    "version": "0.12.0",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b16",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.21.1rc2",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "dinkster-supervisor",
+    "version": "0.0.19.dev1866",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "tokensafe",
+    "version": "5.21.0",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "spellwarden",
+    "version": "1.43.0",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "dinkster-supervisor",
+    "version": "0.0.19.dev1867",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.21.1rc3",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "dinkster-supervisor",
+    "version": "0.0.19.dev1868",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "frappe-manager",
+    "version": "1.0.0",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "mcp-for-blender",
+    "version": "2.6.8",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "dinkster-supervisor",
+    "version": "0.0.19.dev1869",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "konduktor-nightly",
+    "version": "0.1.0.dev20261221103945",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "the-mill",
+    "version": "0.8.26rc1",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.16",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "mcp-for-blender",
+    "version": "2.7.0",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "doc-redaction",
+    "version": "2.11.2",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "pyexocross",
+    "version": "1.1.23",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "dinkster-supervisor",
+    "version": "0.0.19.dev1870",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "clearcote",
+    "version": "0.78.0",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "socketsecurity",
+    "version": "2.16.10",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "dinkster-supervisor",
+    "version": "0.0.19.dev1871",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "llmctl-cli",
+    "version": "0.42.0",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "turbocore",
+    "version": "0.44.1",
+    "day": "2026-12-22"
    }
   ],
   "reviewed_benign": []
