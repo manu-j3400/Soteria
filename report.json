@@ -7,16 +7,44 @@
    "unconfirmed": 4
   },
   "2026-12-22": {
-   "releases": 1793,
-   "scanned": 1692,
-   "strong": 26,
-   "unconfirmed": 26
+   "releases": 2390,
+   "scanned": 2257,
+   "strong": 31,
+   "unconfirmed": 31
+  },
+  "2026-12-23": {
+   "releases": 1199,
+   "scanned": 1132,
+   "strong": 9,
+   "unconfirmed": 9,
+   "taken_down": 4
   }
  },
  "lists": {
   "caught": [],
   "missed": [],
-  "taken_down": [],
+  "taken_down": [
+   {
+    "name": "ci-warden",
+    "version": "0.1.0",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "buildforge-cli",
+    "version": "0.1.0",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "deploykite",
+    "version": "0.1.0",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "stagecraft-ci",
+    "version": "0.1.0",
+    "day": "2026-12-23"
+   }
+  ],
   "unconfirmed": [
    {
     "name": "verfy",
@@ -167,6 +195,76 @@
     "name": "turbocore",
     "version": "0.44.1",
     "day": "2026-12-22"
+   },
+   {
+    "name": "naas-abi-cli",
+    "version": "6.2.1",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "spellwarden",
+    "version": "1.43.1",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b17",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "mcp-fingerprints",
+    "version": "1.6.5",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.21.1rc4",
+    "day": "2026-12-22"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.17",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "mograder",
+    "version": "0.3.28",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "verfy",
+    "version": "0.82.0",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "exomind",
+    "version": "0.7.3",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.21.1rc5",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "intent-flow",
+    "version": "1.0.13",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "tokensafe",
+    "version": "5.21.1",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "paasta-tools",
+    "version": "1.68.6",
+    "day": "2026-12-23"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.18",
+    "day": "2026-12-23"
    }
   ],
   "reviewed_benign": []
