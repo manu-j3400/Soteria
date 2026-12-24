@@ -1798,3 +1798,603 @@
 {"name": "quantstats-lumi", "version": "1.1.7", "ts": 1797878899, "serial": 45483950, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
 {"name": "autoware-carla-scenario", "version": "36.2.10", "ts": 1797878903, "serial": 45483963, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 566, "n_bad": 0, "rules": {}, "strong": false}
 {"name": "mindroom", "version": "2026.12.592", "ts": 1797878914, "serial": 45483978, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1884, "n_bad": 361, "rules": {}, "strong": false}
+{"name": "CTkTree", "version": "1.0.1", "ts": 1797878917, "serial": 45483980, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "fastdisjointset", "version": "1.0.6", "ts": 1797878917, "serial": 45483982, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ctao-dpps-clients", "version": "0.11.0rc1", "ts": 1797878920, "serial": 45483986, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 71, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "nyms", "version": "0.0.58", "ts": 1797878920, "serial": 45483989, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 37, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sakz", "version": "0.3.0", "ts": 1797878925, "serial": 45483997, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dofit", "version": "0.1.23", "ts": 1797878925, "serial": 45483999, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 23, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "proofmass-check", "version": "0.19.0", "ts": 1797878929, "serial": 45484008, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 42, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "skilltotal", "version": "1.55.0", "ts": 1797878941, "serial": 45484032, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 127, "n_bad": 0, "rules": {"collector_beacon": 1}, "strong": true, "findings": [{"rule": "collector_beacon", "file": "skilltotal-1.55.0/skilltotal/scanners/workflow_exfil.py", "line": 157}]}
+{"name": "reflex-components-core", "version": "0.12.2", "ts": 1797878952, "serial": 45484048, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 49, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "aiober", "version": "0.1.1", "ts": 1797878963, "serial": 45484056, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 39, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "stl-driver", "version": "36.2.10", "ts": 1797878983, "serial": 45484059, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fireworks-ai", "version": "1.2.48", "ts": 1797878998, "serial": 45484063, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 469, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "costfluent", "version": "1.8.6", "ts": 1797879042, "serial": 45484067, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 871, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sase-core-rs", "version": "0.46.14", "ts": 1797879041, "serial": 45484069, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "game-assets", "version": "0.15.0", "ts": 1797879046, "serial": 45484073, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "biform-dmt", "version": "0.1.0a3", "ts": 1797879060, "serial": 45484081, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 51, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fintekkers-ledger-models", "version": "1.1.120", "ts": 1797879064, "serial": 45484084, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 322, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "noca-desktop-mcp", "version": "1.0.0", "ts": 1797879065, "serial": 45484086, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 22, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "metaseed-seek", "version": "0.86.0", "ts": 1797879098, "serial": 45484090, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 31, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pdfaccessguru", "version": "1.2.3", "ts": 1797879100, "serial": 45484093, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 279, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "py-jura", "version": "0.3.0", "ts": 1797879111, "serial": 45484096, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 90, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "package-version-check-mcp", "version": "1.2.46", "ts": 1797879112, "serial": 45484099, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 30, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pdaqp", "version": "1.0.0", "ts": 1797879120, "serial": 45484102, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mekia-connect", "version": "1.4.0a25", "ts": 1797879139, "serial": 45484111, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 190, "n_bad": 0, "rules": {"exfil_hostinfo": 2}, "strong": false}
+{"name": "se-scientific-record-kit", "version": "0.1.0", "ts": 1797879160, "serial": 45484116, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reccmp", "version": "0.1.12", "ts": 1797879167, "serial": 45484119, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 136, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cartesia-mcp", "version": "1.22.0", "ts": 1797879173, "serial": 45484124, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 39, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "taskuary", "version": "0.5.0.49", "ts": 1797879175, "serial": 45484129, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "pipecat-anam", "version": "0.3.0", "ts": 1797879190, "serial": 45484132, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "CTkTree", "version": "1.0.2", "ts": 1797879191, "serial": 45484135, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "vloex-mcp-proxy", "version": "0.6.9", "ts": 1797879195, "serial": 45484138, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 83, "n_bad": 0, "rules": {"exfil_hostinfo": 1}, "strong": false}
+{"name": "kallfi-sdk", "version": "0.3.12", "ts": 1797879202, "serial": 45484141, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "egeo", "version": "2.5.3", "ts": 1797879205, "serial": 45484144, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 25, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "verifiers", "version": "0.5.2.dev85", "ts": 1797879220, "serial": 45484147, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 193, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "optomech", "version": "0.1.0", "ts": 1797879231, "serial": 45484152, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 107, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "openrouter", "version": "1.3.335", "ts": 1797879234, "serial": 45484157, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1450, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pystagram-mcp", "version": "0.1.0", "ts": 1797879237, "serial": 45484160, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 18, "n_bad": 5, "rules": {}, "strong": false}
+{"name": "anycubic-cloud-api", "version": "0.4.42", "ts": 1797879240, "serial": 45484163, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 33, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "intellihybrid", "version": "1.1.5", "ts": 1797879248, "serial": 45484166, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 16, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "daylily-tapdb", "version": "20.0.1", "ts": 1797879265, "serial": 45484169, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 203, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "verifiers", "version": "0.5.2.dev87", "ts": 1797879271, "serial": 45484172, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 194, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idds-atlas", "version": "2.6.23", "ts": 1797879286, "serial": 45484175, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 47, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idds-client", "version": "2.6.23", "ts": 1797879287, "serial": 45484177, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idds-common", "version": "2.6.23", "ts": 1797879288, "serial": 45484179, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 18, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idds-doma", "version": "2.6.23", "ts": 1797879290, "serial": 45484181, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cmpnd", "version": "0.187.0", "ts": 1797879291, "serial": 45484183, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 155, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idds-server", "version": "2.6.23", "ts": 1797879291, "serial": 45484185, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 146, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idds-monitor", "version": "2.6.23", "ts": 1797879293, "serial": 45484188, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idds-prompt", "version": "2.6.23", "ts": 1797879294, "serial": 45484190, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idds-website", "version": "2.6.23", "ts": 1797879295, "serial": 45484192, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "proprioceptive-lens", "version": "0.1.33", "ts": 1797879296, "serial": 45484194, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idds-workflow", "version": "2.6.23", "ts": 1797879297, "serial": 45484197, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 25, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dlt-filesystem", "version": "0.29.7", "ts": 1797879301, "serial": 45484204, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 47, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bunny-cdn-sdk", "version": "2.11.0", "ts": 1797879308, "serial": 45484211, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 33, "n_bad": 5, "rules": {}, "strong": false}
+{"name": "verifiers", "version": "0.5.2.dev91", "ts": 1797879320, "serial": 45484214, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 194, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "openqml", "version": "0.78.0", "ts": 1797879322, "serial": 45484217, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "hashbinkit", "version": "0.4.4", "ts": 1797879330, "serial": 45484223, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "agent-voice-input", "version": "0.27.11", "ts": 1797879336, "serial": 45484230, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 83, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "romanalfaz", "version": "0.3.0a3", "ts": 1797879352, "serial": 45484235, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "osrsclans", "version": "1.15.10", "ts": 1797879355, "serial": 45484238, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 746, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "code-standards", "version": "9.760.0", "ts": 1797879364, "serial": 45484241, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 185, "n_bad": 75, "rules": {}, "strong": false}
+{"name": "sarj-standards", "version": "9.760.0", "ts": 1797879366, "serial": 45484243, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pkbs", "version": "0.10.1", "ts": 1797879368, "serial": 45484247, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 47, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "android-re-mcp", "version": "1.17.1", "ts": 1797879371, "serial": 45484250, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 46, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "verifiers", "version": "0.5.2.dev95", "ts": 1797879371, "serial": 45484252, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 194, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pixelhook", "version": "3.2.1", "ts": 1797879384, "serial": 45484256, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "FuzzManager", "version": "0.13.0", "ts": 1797879384, "serial": 45484258, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 180, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reflect-mcp", "version": "0.10.653", "ts": 1797879387, "serial": 45484262, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 382, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "eeg-nullcheck", "version": "2.0.1", "ts": 1797879401, "serial": 45484267, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 40, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "metaseed-metabolights", "version": "0.86.0", "ts": 1797879410, "serial": 45484270, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "goodfence", "version": "0.16.0", "ts": 1797879414, "serial": 45484273, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 119, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "verifiers", "version": "0.5.2.dev101", "ts": 1797879419, "serial": 45484276, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 194, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "burdenoff-sdk-libs", "version": "2026.1221.1", "ts": 1797879423, "serial": 45484279, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 735, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "draco-insomnis", "version": "0.4.18", "ts": 1797879432, "serial": 45484282, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 29, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pmx-io", "version": "9.70.0", "ts": 1797879435, "serial": 45484287, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 50, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "roguestop", "version": "0.3.1", "ts": 1797879440, "serial": 45484290, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 33, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pipecat-trelis", "version": "0.2.0", "ts": 1797879454, "serial": 45484293, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "livekit-plugins-trelis", "version": "0.2.0", "ts": 1797879458, "serial": 45484296, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "verifiers", "version": "0.5.2.dev105", "ts": 1797879463, "serial": 45484299, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 194, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "camoucore", "version": "0.9.2", "ts": 1797879472, "serial": 45484302, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 96, "n_bad": 1, "rules": {"exfil_hostinfo": 1}, "strong": false}
+{"name": "cjson5", "version": "0.1.5", "ts": 1797879473, "serial": 45484304, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 23, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "lorefile", "version": "0.4.32", "ts": 1797879473, "serial": 45484307, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "data-pipeline-toolkit", "version": "0.0.0.dev0", "ts": 1797879477, "serial": 45484312, "new_project": true, "status": "no_py", "rev": "f54fe6e"}
+{"name": "toolnexus", "version": "0.33.0", "ts": 1797879482, "serial": 45484320, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 74, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bhad", "version": "0.7.0", "ts": 1797879487, "serial": 45484327, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "prodc", "version": "0.11.20", "ts": 1797879490, "serial": 45484333, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 36, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ytdlm", "version": "1.3.0", "ts": 1797879495, "serial": 45484339, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pysubtrans", "version": "1.9.0", "ts": 1797879502, "serial": 45484347, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 148, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gleanly", "version": "0.1.0a11", "ts": 1797879513, "serial": 45484357, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 69, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "verifiers", "version": "0.5.2.dev109", "ts": 1797879521, "serial": 45484362, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 194, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pyshacl-turbo", "version": "0.10.33", "ts": 1797879539, "serial": 45484365, "new_project": false, "status": "unavailable", "rev": "f54fe6e"}
+{"name": "snmp-mcp", "version": "1.1.0", "ts": 1797879546, "serial": 45484368, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "shipmail", "version": "0.6.18", "ts": 1797879552, "serial": 45484371, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 69, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pressjet", "version": "0.2.3", "ts": 1797879595, "serial": 45484375, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "litestar-mcp", "version": "0.25.1", "ts": 1797879600, "serial": 45484379, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 225, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "au-fpa-pack", "version": "0.18.0", "ts": 1797879602, "serial": 45484381, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 113, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "kognos", "version": "0.0.1", "ts": 1797879603, "serial": 45484385, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "kontexa", "version": "0.0.1", "ts": 1797879607, "serial": 45484393, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "redshape", "version": "0.0.6", "ts": 1797879610, "serial": 45484398, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tensorcircuit-nightly", "version": "1.11.0.dev20261221", "ts": 1797879648, "serial": 45484405, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 135, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "omnipython", "version": "0.10.0rc19", "ts": 1797879655, "serial": 45484408, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 130, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "omnipython-desktop", "version": "0.10.0rc19", "ts": 1797879656, "serial": 45484410, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 93, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vaxrank", "version": "3.142.0", "ts": 1797879662, "serial": 45484415, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 142, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "rizamo", "version": "1.32.0", "ts": 1797879667, "serial": 45484418, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 479, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "discolike-cli", "version": "0.8.3", "ts": 1797879698, "serial": 45484423, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "discolike", "version": "0.8.3", "ts": 1797879698, "serial": 45484425, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 30, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "security-review", "version": "15.0.0", "ts": 1797879720, "serial": 45484429, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 197, "n_bad": 11, "rules": {}, "strong": false}
+{"name": "security-review-ci", "version": "15.0.0", "ts": 1797879721, "serial": 45484431, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "django-chassis", "version": "1.0.34", "ts": 1797879732, "serial": 45484435, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 590, "n_bad": 8, "rules": {}, "strong": false}
+{"name": "pypilzoo", "version": "0.1", "ts": 1797879742, "serial": 45484440, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "daecore", "version": "0.3.11", "ts": 1797879743, "serial": 45484443, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1118, "n_bad": 8, "rules": {"decoded_exec": 3, "obfuscated_payload": 1}, "strong": true, "findings": [{"rule": "obfuscated_payload", "file": "daecore-0.3.11/relay/bootstrap.py", "line": 29}]}
+{"name": "weevr-cli", "version": "3.0.0a4", "ts": 1797879748, "serial": 45484447, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 63, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cirq", "version": "1.9.0.dev20261221185203", "ts": 1797879751, "serial": 45484451, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "cirq-aqt", "version": "1.9.0.dev20261221185203", "ts": 1797879754, "serial": 45484453, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cirq-core", "version": "1.9.0.dev20261221185203", "ts": 1797879755, "serial": 45484455, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 391, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vernot", "version": "0.6.0", "ts": 1797879758, "serial": 45484457, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 70, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cirq-google", "version": "1.9.0.dev20261221185203", "ts": 1797879758, "serial": 45484459, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 148, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cirq-ionq", "version": "1.9.0.dev20261221185203", "ts": 1797879761, "serial": 45484462, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cirq-pasqal", "version": "1.9.0.dev20261221185203", "ts": 1797879762, "serial": 45484464, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cirq-web", "version": "1.9.0.dev20261221185203", "ts": 1797879763, "serial": 45484466, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "deskc", "version": "0.1.137", "ts": 1797879770, "serial": 45484469, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 44, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "reflect-mcp", "version": "0.10.654", "ts": 1797879774, "serial": 45484472, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 382, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "openhands-oh", "version": "0.2.0", "ts": 1797879787, "serial": 45484475, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 26, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cf-webui-host", "version": "0.1.0", "ts": 1797879794, "serial": 45484480, "new_project": true, "status": "no_py", "rev": "f54fe6e"}
+{"name": "batonmark", "version": "0.1.0", "ts": 1797879804, "serial": 45484484, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "agent-runtimes", "version": "1.13.71", "ts": 1797879818, "serial": 45484488, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 692, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dataforge-sdk", "version": "11.1.0rc34", "ts": 1797879823, "serial": 45484491, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idlefree-mcp", "version": "0.2.7", "ts": 1797879825, "serial": 45484494, "new_project": false, "status": "unavailable", "rev": "f54fe6e"}
+{"name": "disco-eb", "version": "2.6.1", "ts": 1797879832, "serial": 45484497, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 19, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vera-cve-tools", "version": "0.3.0", "ts": 1797879836, "serial": 45484500, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 21, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "autoware-carla-scenario", "version": "36.2.11", "ts": 1797879846, "serial": 45484503, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 566, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "animl", "version": "3.4.0", "ts": 1797879853, "serial": 45484506, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 24, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "behave-bo", "version": "0.0.23", "ts": 1797879860, "serial": 45484509, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 72, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "wholagged", "version": "0.12.1", "ts": 1797879865, "serial": 45484512, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 15, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "cf-install-services", "version": "0.1.24", "ts": 1797879865, "serial": 45484514, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dota-netcheck", "version": "0.12.1", "ts": 1797879867, "serial": 45484517, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "napari-czann-segment", "version": "0.1.3", "ts": 1797879879, "serial": 45484520, "new_project": false, "status": "too_big", "rev": "f54fe6e"}
+{"name": "jchat", "version": "0.4.0", "ts": 1797879880, "serial": 45484522, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "immich-memories", "version": "1.2.0rc1", "ts": 1797879880, "serial": 45484525, "new_project": false, "status": "too_big", "rev": "f54fe6e"}
+{"name": "fulcrum-sc", "version": "0.10.0", "ts": 1797879888, "serial": 45484528, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vllm-sr", "version": "0.6.0.dev20261221164929", "ts": 1797879889, "serial": 45484532, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 249, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "across-tools", "version": "1.7.1", "ts": 1797879891, "serial": 45484534, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 70, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ai-sdk-m8", "version": "0.3.2", "ts": 1797879897, "serial": 45484538, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 33, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "memloft", "version": "0.2.0", "ts": 1797879912, "serial": 45484541, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 42, "n_bad": 5, "rules": {}, "strong": false}
+{"name": "stl-driver", "version": "36.2.11", "ts": 1797879913, "serial": 45484543, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "qdrant-edge-py", "version": "0.10.0", "ts": 1797879930, "serial": 45484548, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cf-runtime", "version": "0.1.27", "ts": 1797879932, "serial": 45484550, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 33, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "distribution-algebra", "version": "0.1.91", "ts": 1797879940, "serial": 45484556, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 30, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "archy", "version": "0.67.2", "ts": 1797879954, "serial": 45484567, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 134, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "py-jura", "version": "0.3.1", "ts": 1797879963, "serial": 45484574, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 90, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "livingproof-unitree-go1", "version": "4.3.6", "ts": 1797879969, "serial": 45484577, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "verifiers", "version": "0.5.2.dev110", "ts": 1797879971, "serial": 45484580, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 194, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "langchain-pixelhook", "version": "0.2.1", "ts": 1797879994, "serial": 45484583, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "doquet", "version": "0.2.0", "ts": 1797879998, "serial": 45484586, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cf-concept-webui", "version": "0.1.3", "ts": 1797879999, "serial": 45484588, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "labd", "version": "0.1.0", "ts": 1797880013, "serial": 45484594, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ibex-cli", "version": "0.3.0", "ts": 1797880014, "serial": 45484597, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "narwhal-inference", "version": "0.63.0", "ts": 1797880014, "serial": 45484599, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 470, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "voronotalt", "version": "1.1.504", "ts": 1797880014, "serial": 45484601, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pulumi-kubernetes-cert-manager", "version": "0.4.0a1797877641", "ts": 1797880018, "serial": 45484605, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dnfseek", "version": "0.1.13", "ts": 1797880018, "serial": 45484607, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dkist-processing-common", "version": "14.13.0", "ts": 1797880033, "serial": 45484621, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 78, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "layerforge", "version": "0.1.0", "ts": 1797880047, "serial": 45484635, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "aiober", "version": "0.1.2", "ts": 1797880048, "serial": 45484639, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 39, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "layer", "version": "1.0.181", "ts": 1797880051, "serial": 45484643, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 26, "n_bad": 0, "rules": {"exfil_hostinfo": 2}, "strong": false}
+{"name": "httpchat", "version": "0.1.0", "ts": 1797880056, "serial": 45484653, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 43, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hsgp", "version": "0.1.2", "ts": 1797880058, "serial": 45484657, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "llama-index-readers-pixelhook", "version": "0.2.1", "ts": 1797880058, "serial": 45484659, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "unkernel-rs", "version": "0.13.1", "ts": 1797880058, "serial": 45484662, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "shotensec", "version": "0.2.10", "ts": 1797880063, "serial": 45484670, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cf-webui-layout-standard", "version": "0.1.0", "ts": 1797880065, "serial": 45484678, "new_project": true, "status": "no_py", "rev": "f54fe6e"}
+{"name": "zetify", "version": "0.1.726", "ts": 1797880064, "serial": 45484680, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "smart-face-recognition", "version": "1.6.0", "ts": 1797880105, "serial": 45484716, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 89, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "datamint", "version": "2.61.6", "ts": 1797880112, "serial": 45484720, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 187, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pynesys-pynecore", "version": "6.18.1", "ts": 1797880118, "serial": 45484725, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 327, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "longwhisper", "version": "0.1.0", "ts": 1797880121, "serial": 45484730, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cf-webui-package-manager", "version": "0.1.0", "ts": 1797880132, "serial": 45484744, "new_project": true, "status": "no_py", "rev": "f54fe6e"}
+{"name": "pyragy", "version": "0.2.0", "ts": 1797880150, "serial": 45484759, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "normal-form", "version": "0.4.0", "ts": 1797880155, "serial": 45484766, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reboot-cloud", "version": "1.8.0", "ts": 1797880160, "serial": 45484772, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "olas-connect", "version": "0.1.30", "ts": 1797880163, "serial": 45484778, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 93, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastsubsync", "version": "0.1.0", "ts": 1797880164, "serial": 45484780, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reboot", "version": "1.8.0", "ts": 1797880174, "serial": 45484796, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 392, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sandboost", "version": "0.2.31", "ts": 1797880176, "serial": 45484799, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "annals", "version": "0.0.142", "ts": 1797880187, "serial": 45484813, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 48, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "crypto-lob-stream", "version": "0.14.1", "ts": 1797880197, "serial": 45484824, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 37, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cogniflow", "version": "0.1.37", "ts": 1797880198, "serial": 45484826, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 46, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "autumn-sdk", "version": "1.3.179", "ts": 1797880202, "serial": 45484829, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 277, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "livingproof-evaluator-health", "version": "2.0.67", "ts": 1797880204, "serial": 45484831, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 22, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph", "version": "3.2.0b19", "ts": 1797880206, "serial": 45484835, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-base", "version": "3.2.0b19", "ts": 1797880207, "serial": 45484838, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 212, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "distribution-algebra", "version": "0.1.92", "ts": 1797880208, "serial": 45484840, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 30, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-bedrock", "version": "3.2.0b19", "ts": 1797880209, "serial": 45484842, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-cli", "version": "3.2.0b19", "ts": 1797880210, "serial": 45484845, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 145, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "standardbots", "version": "2.20261213.6", "ts": 1797880209, "serial": 45484847, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-cloze", "version": "3.2.0b19", "ts": 1797880211, "serial": 45484849, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-docling", "version": "3.2.0b19", "ts": 1797880212, "serial": 45484852, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "amd-mori-nightly", "version": "1.2.6.dev20261221", "ts": 1797880211, "serial": 45484854, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 168, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-embeddings-hf", "version": "3.2.0b19", "ts": 1797880212, "serial": 45484856, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-flow", "version": "3.2.0b19", "ts": 1797880213, "serial": 45484858, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 461, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-laya", "version": "3.2.0b19", "ts": 1797880215, "serial": 45484860, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-mcp", "version": "3.2.0b19", "ts": 1797880216, "serial": 45484863, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-ocr", "version": "3.2.0b19", "ts": 1797880217, "serial": 45484865, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-span", "version": "3.2.0b19", "ts": 1797880218, "serial": 45484868, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "deskc", "version": "0.1.138", "ts": 1797880217, "serial": 45484870, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 44, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "trustgraph-vertexai", "version": "3.2.0b19", "ts": 1797880218, "serial": 45484872, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "viur-core", "version": "3.9.8", "ts": 1797880218, "serial": 45484874, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 114, "n_bad": 3, "rules": {}, "strong": false}
+{"name": "aimarket-histor", "version": "0.14.19", "ts": 1797880226, "serial": 45484878, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 88, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "arthur-client", "version": "1.4.3232", "ts": 1797880234, "serial": 45484885, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 666, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "devvantage", "version": "0.2.0", "ts": 1797880253, "serial": 45484897, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "thebes", "version": "1.0.0", "ts": 1797880253, "serial": 45484899, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "kotharcomputing", "version": "1.21.0", "ts": 1797880263, "serial": 45484914, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "livery-workshop", "version": "0.22.2", "ts": 1797880264, "serial": 45484916, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 96, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "katopsis", "version": "0.7.2", "ts": 1797880284, "serial": 45484935, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 35, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hashbinkit", "version": "0.4.5", "ts": 1797880290, "serial": 45484943, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ki-supply", "version": "1.4.0", "ts": 1797880291, "serial": 45484947, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 42, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "investfacts-mcp", "version": "1.0.1", "ts": 1797880296, "serial": 45484956, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustlayer-evals", "version": "0.4.0", "ts": 1797880296, "serial": 45484958, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alerts-dbx", "version": "0.0.0.dev0", "ts": 1797880301, "serial": 45484967, "new_project": true, "status": "no_py", "rev": "f54fe6e"}
+{"name": "pystac-ext-disaster", "version": "1.1.0", "ts": 1797880313, "serial": 45484975, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "batchpack", "version": "0.1.0", "ts": 1797880314, "serial": 45484978, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "distillr", "version": "0.20.16", "ts": 1797880329, "serial": 45484986, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 433, "n_bad": 34, "rules": {}, "strong": false}
+{"name": "valuein-sdk", "version": "1.5.2", "ts": 1797880330, "serial": 45484989, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 50, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bidradar-pro", "version": "1.0.1", "ts": 1797880333, "serial": 45484993, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "repo-steward", "version": "0.6.0", "ts": 1797880335, "serial": 45484998, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 53, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "zack", "version": "0.3.3", "ts": 1797880338, "serial": 45485001, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mirage-pcap", "version": "1.3.0", "ts": 1797880339, "serial": 45485004, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "prismadata", "version": "0.30.1", "ts": 1797880344, "serial": 45485007, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 23, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "checkmaite", "version": "0.10.0", "ts": 1797880345, "serial": 45485009, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 100, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "miniapppolis-common-utils", "version": "9.31.1", "ts": 1797880348, "serial": 45485013, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 102, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "toloka-platform", "version": "0.24.0", "ts": 1797880348, "serial": 45485015, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 78, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "quantman", "version": "0.1.4", "ts": 1797880355, "serial": 45485018, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 73, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alerts-service", "version": "0.0.0.dev0", "ts": 1797880363, "serial": 45485023, "new_project": true, "status": "no_py", "rev": "f54fe6e"}
+{"name": "tinderbox-runtime", "version": "0.7.5", "ts": 1797880365, "serial": 45485025, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 93, "n_bad": 7, "rules": {}, "strong": false}
+{"name": "vention-sim-grpc-py-sdk", "version": "0.1.55.dev5087745327101", "ts": 1797880370, "serial": 45485028, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 105, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "langgraph-checkpointer-couchbase", "version": "2.1.0", "ts": 1797880392, "serial": 45485038, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "culpa", "version": "0.0.3", "ts": 1797880406, "serial": 45485046, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ic-basilisk-toolkit", "version": "0.6.1", "ts": 1797880412, "serial": 45485051, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 24, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "brmatch", "version": "0.3.0", "ts": 1797880423, "serial": 45485056, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 11, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "api-usage-analytics", "version": "0.0.0.dev0", "ts": 1797880425, "serial": 45485060, "new_project": true, "status": "no_py", "rev": "f54fe6e"}
+{"name": "fmsave", "version": "0.22.0", "ts": 1797880425, "serial": 45485063, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 104, "n_bad": 23, "rules": {}, "strong": false}
+{"name": "noca-desktop-mcp", "version": "1.0.1", "ts": 1797880428, "serial": 45485066, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 22, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "blip-speedtest", "version": "0.9.0", "ts": 1797880429, "serial": 45485069, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sega", "version": "0.6.0", "ts": 1797880435, "serial": 45485076, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 31, "n_bad": 0, "rules": {"exfil_hostinfo": 4}, "strong": false}
+{"name": "terp-spec", "version": "0.55.0", "ts": 1797880436, "serial": 45485079, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "kerfplan", "version": "0.2.0", "ts": 1797880440, "serial": 45485083, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "escapement-db", "version": "0.5.0b2", "ts": 1797880446, "serial": 45485086, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "devlens-analyzer", "version": "0.3.0", "ts": 1797880450, "serial": 45485088, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 49, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "flyshell", "version": "1.9.0", "ts": 1797880473, "serial": 45485098, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 55, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bmxp", "version": "0.6.2", "ts": 1797880478, "serial": 45485104, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 21, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "policyengine", "version": "6.28.8", "ts": 1797880488, "serial": 45485115, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 171, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gowkhtmltopdf", "version": "0.3.1", "ts": 1797880493, "serial": 45485118, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "Mesa", "version": "3.5.5", "ts": 1797880517, "serial": 45485126, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 104, "n_bad": 8, "rules": {}, "strong": false}
+{"name": "csv-checkup", "version": "0.3.0", "ts": 1797880520, "serial": 45485129, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 27, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vicerpf", "version": "0.9.6", "ts": 1797880527, "serial": 45485132, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hashbinkit", "version": "0.4.6", "ts": 1797880530, "serial": 45485135, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "agental-sdk", "version": "0.114.1", "ts": 1797880537, "serial": 45485140, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "olyzon-sdk", "version": "0.50.0.dev210", "ts": 1797880541, "serial": 45485143, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 647, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pytest-fixtureledger", "version": "0.2.0", "ts": 1797880546, "serial": 45485146, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "py-wlcli", "version": "0.17.0", "ts": 1797880547, "serial": 45485148, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 278, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "wl-cli-core", "version": "0.17.0", "ts": 1797880550, "serial": 45485151, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "shunollo", "version": "0.4.0", "ts": 1797880565, "serial": 45485154, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 94, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "animageo", "version": "1.36.1", "ts": 1797880567, "serial": 45485157, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 261, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "c2cgeoportal-commons", "version": "2.8.1.444", "ts": 1797880584, "serial": 45485161, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 74, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "c2cgeoportal-geoportal", "version": "2.8.1.444", "ts": 1797880586, "serial": 45485163, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 63, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "b4n1-enc", "version": "0.2.0", "ts": 1797880590, "serial": 45485167, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "c2cgeoportal-admin", "version": "2.8.1.444", "ts": 1797880589, "serial": 45485169, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 37, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "httpx-pkcs12", "version": "3.0.1", "ts": 1797880599, "serial": 45485172, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "duckdb-server", "version": "0.36.0", "ts": 1797880605, "serial": 45485175, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mosaic-widget", "version": "0.36.0", "ts": 1797880606, "serial": 45485177, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vgplot", "version": "0.36.0", "ts": 1797880608, "serial": 45485179, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "musealign", "version": "0.1.0rc2", "ts": 1797880624, "serial": 45485186, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 24, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "acadus-kb", "version": "3.0.0", "ts": 1797880627, "serial": 45485191, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 134, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "papyrus-newsroom", "version": "6.37.2", "ts": 1797880638, "serial": 45485194, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "worker-automate-hub", "version": "0.5.1212", "ts": 1797880645, "serial": 45485198, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 141, "n_bad": 23, "rules": {}, "strong": false}
+{"name": "ibm-watsonx-orchestrate", "version": "3.0.0", "ts": 1797880653, "serial": 45485201, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 250, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "user-local", "version": "0.0.25b5498.post1801", "ts": 1797880654, "serial": 45485203, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ibm-watsonx-orchestrate-clients", "version": "3.0.0", "ts": 1797880655, "serial": 45485206, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 37, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ibm-watsonx-orchestrate-core", "version": "3.0.0", "ts": 1797880656, "serial": 45485210, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 29, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ibm-watsonx-orchestrate-mcp-server", "version": "3.0.0", "ts": 1797880657, "serial": 45485212, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 36, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "acadus-exp", "version": "3.0.0", "ts": 1797880657, "serial": 45485214, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 54, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ibm-watsonx-orchestrate-sdk", "version": "3.0.0", "ts": 1797880658, "serial": 45485216, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 30, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "OpenFisca-Policy", "version": "7.1.0", "ts": 1797880661, "serial": 45485222, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mpi4jax", "version": "1.0.0", "ts": 1797880661, "serial": 45485225, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 26, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "deskc", "version": "0.1.139", "ts": 1797880666, "serial": 45485232, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 44, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "md2star", "version": "3.14.1", "ts": 1797880679, "serial": 45485235, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 41, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "meshora", "version": "0.9.0", "ts": 1797880690, "serial": 45485240, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "livekit-any-sfu", "version": "0.5.0", "ts": 1797880704, "serial": 45485246, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 21, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pgdorm", "version": "0.128.5", "ts": 1797880708, "serial": 45485249, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 251, "n_bad": 115, "rules": {}, "strong": false}
+{"name": "fugle-marketdata", "version": "3.0.0rc16", "ts": 1797880743, "serial": 45485257, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "django-flat-file-exporter", "version": "0.1.4", "ts": 1797880760, "serial": 45485265, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "lorcana-mcp", "version": "2.11.0", "ts": 1797880765, "serial": 45485268, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 15, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "policyengine-uk", "version": "3.10.0", "ts": 1797880791, "serial": 45485271, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1759, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pyarkon", "version": "1.0.19", "ts": 1797880797, "serial": 45485274, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 86, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "arkond", "version": "1.0.19", "ts": 1797880799, "serial": 45485277, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 86, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "a-rk-on-engine", "version": "1.0.19", "ts": 1797880812, "serial": 45485280, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 86, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reflect-mcp", "version": "0.10.657", "ts": 1797880816, "serial": 45485284, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 385, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ghostspec", "version": "0.2.0", "ts": 1797880824, "serial": 45485287, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ci-esta", "version": "1.50.0", "ts": 1797880832, "serial": 45485291, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 115, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "autoware-carla-scenario", "version": "36.2.12", "ts": 1797880836, "serial": 45485294, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 566, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ostorlab", "version": "2.31.0", "ts": 1797880838, "serial": 45485297, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 609, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "abx-dl", "version": "1.14.103", "ts": 1797880852, "serial": 45485301, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 24, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dumpsterpanda", "version": "0.4.6", "ts": 1797880861, "serial": 45485306, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 59, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "stl-driver", "version": "36.2.12", "ts": 1797880866, "serial": 45485309, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "orbuculum-client", "version": "0.52.0", "ts": 1797880867, "serial": 45485311, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 645, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "neatelo", "version": "0.4.2", "ts": 1797880873, "serial": 45485317, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 15, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "safe-table", "version": "0.2.2", "ts": 1797880876, "serial": 45485320, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "olyzon-sdk", "version": "0.50.0", "ts": 1797880879, "serial": 45485323, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 647, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "OpenFisca-Policy", "version": "7.1.1", "ts": 1797880879, "serial": 45485325, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "chalkruntime", "version": "3.43.176", "ts": 1797880880, "serial": 45485329, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 135, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alphasix-hexiom", "version": "1.2.76", "ts": 1797880884, "serial": 45485333, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 160, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "whatsapp-models", "version": "0.4.1", "ts": 1797880886, "serial": 45485335, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 29, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "interleaf-core", "version": "0.4.0", "ts": 1797880893, "serial": 45485338, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "olyzon-sdk", "version": "0.51.0.dev212", "ts": 1797880895, "serial": 45485341, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 647, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bhad", "version": "0.7.1", "ts": 1797880898, "serial": 45485346, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ochreml", "version": "1.0.1a4", "ts": 1797880901, "serial": 45485349, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 57, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastcore", "version": "2.3.30", "ts": 1797880906, "serial": 45485355, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 35, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "python-fastllm", "version": "0.0.94", "ts": 1797880906, "serial": 45485358, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "grapharium", "version": "0.4.1", "ts": 1797880912, "serial": 45485365, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 72, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vtk", "version": "9.7.3", "ts": 1797880914, "serial": 45485371, "new_project": false, "status": "too_big", "rev": "f54fe6e"}
+{"name": "pgwhatif", "version": "0.1.5", "ts": 1797880919, "serial": 45485374, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 16, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "fountain-life-service-clients", "version": "7.84.0", "ts": 1797880929, "serial": 45485384, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 41, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "magic-hour", "version": "0.111.1", "ts": 1797880931, "serial": 45485389, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 284, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vectorcompiler", "version": "6.6.0", "ts": 1797880933, "serial": 45485394, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 28, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sqlmetric-cli", "version": "0.8.0", "ts": 1797880934, "serial": 45485399, "new_project": false, "status": "unavailable", "rev": "f54fe6e"}
+{"name": "flop-sdk", "version": "0.8.0", "ts": 1797880939, "serial": 45485403, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tooldrift", "version": "0.7.0", "ts": 1797880944, "serial": 45485408, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 11, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastws-cli", "version": "0.0.50", "ts": 1797880946, "serial": 45485411, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {"shell_download": 1}, "strong": true, "findings": [{"rule": "shell_download", "file": "fastws_cli-0.0.50/fastws/core.py", "line": 298}]}
+{"name": "mighty-colab", "version": "0.8.2", "ts": 1797880980, "serial": 45485422, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 73, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sericite", "version": "0.26.1", "ts": 1797880999, "serial": 45485428, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 41, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "loopmini", "version": "0.2.6", "ts": 1797881029, "serial": 45485431, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mekia-connect", "version": "1.4.0a26", "ts": 1797881049, "serial": 45485437, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 190, "n_bad": 0, "rules": {"exfil_hostinfo": 2}, "strong": false}
+{"name": "pdt-cli", "version": "0.1.20", "ts": 1797881052, "serial": 45485439, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 83, "n_bad": 4, "rules": {}, "strong": false}
+{"name": "womm-cli", "version": "6.0.0", "ts": 1797881060, "serial": 45485442, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 216, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "opik-mcp", "version": "3.0.18", "ts": 1797881063, "serial": 45485446, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 178, "n_bad": 6, "rules": {}, "strong": false}
+{"name": "pyobs-core", "version": "2.50.0", "ts": 1797881063, "serial": 45485448, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 493, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "jupygate", "version": "0.1.17", "ts": 1797881065, "serial": 45485452, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "par-ai-core", "version": "0.5.14", "ts": 1797881067, "serial": 45485455, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 24, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "iii-helpers", "version": "0.28.1rc2", "ts": 1797881069, "serial": 45485459, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 15, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "truvari", "version": "5.6.0", "ts": 1797881073, "serial": 45485465, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 37, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cookiecut", "version": "0.1.0", "ts": 1797881074, "serial": 45485467, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reflect-mcp", "version": "0.10.658", "ts": 1797881075, "serial": 45485470, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 385, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "nanofastq", "version": "0.1.0", "ts": 1797881084, "serial": 45485479, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "fastmcp-slim", "version": "4.2.11a1", "ts": 1797881105, "serial": 45485489, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 288, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "teleprint", "version": "0.1.12", "ts": 1797881105, "serial": 45485491, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph", "version": "3.2.0b20", "ts": 1797881107, "serial": 45485495, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sqlmetric-cli", "version": "0.9.0", "ts": 1797881106, "serial": 45485497, "new_project": false, "status": "unavailable", "rev": "f54fe6e"}
+{"name": "trustgraph-base", "version": "3.2.0b20", "ts": 1797881108, "serial": 45485500, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 212, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-bedrock", "version": "3.2.0b20", "ts": 1797881110, "serial": 45485503, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-cli", "version": "3.2.0b20", "ts": 1797881111, "serial": 45485505, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 145, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "trustgraph-cloze", "version": "3.2.0b20", "ts": 1797881112, "serial": 45485507, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-docling", "version": "3.2.0b20", "ts": 1797881113, "serial": 45485509, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-embeddings-hf", "version": "3.2.0b20", "ts": 1797881114, "serial": 45485512, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-flow", "version": "3.2.0b20", "ts": 1797881115, "serial": 45485514, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 461, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-laya", "version": "3.2.0b20", "ts": 1797881116, "serial": 45485516, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-mcp", "version": "3.2.0b20", "ts": 1797881117, "serial": 45485518, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-ocr", "version": "3.2.0b20", "ts": 1797881118, "serial": 45485520, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-span", "version": "3.2.0b20", "ts": 1797881119, "serial": 45485522, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trustgraph-vertexai", "version": "3.2.0b20", "ts": 1797881120, "serial": 45485525, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "noaa-apiroute", "version": "0.4.0", "ts": 1797881126, "serial": 45485527, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 430, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastasyncpg", "version": "0.1.6", "ts": 1797881126, "serial": 45485529, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastsql", "version": "2.1.4", "ts": 1797881127, "serial": 45485532, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastdownload", "version": "0.0.10", "ts": 1797881127, "serial": 45485535, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastship", "version": "0.1.38", "ts": 1797881128, "serial": 45485538, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 31, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastcocoa", "version": "0.1.7", "ts": 1797881127, "serial": 45485540, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastaistyle", "version": "0.0.30", "ts": 1797881127, "serial": 45485542, "new_project": false, "status": "unavailable", "rev": "f54fe6e"}
+{"name": "fastspec", "version": "0.2.17", "ts": 1797881127, "serial": 45485545, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastmcp-events", "version": "4.2.11a1", "ts": 1797881133, "serial": 45485549, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastanki", "version": "0.0.8", "ts": 1797881127, "serial": 45485551, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastmcp-tasks", "version": "4.2.11a1", "ts": 1797881134, "serial": 45485556, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 18, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastmcp-remote", "version": "4.2.11a1", "ts": 1797881134, "serial": 45485558, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bento-lib", "version": "18.6.0", "ts": 1797881139, "serial": 45485565, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 89, "n_bad": 11, "rules": {}, "strong": false}
+{"name": "pytube", "version": "16.2.0", "ts": 1797881141, "serial": 45485568, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 25, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "warmpy", "version": "0.1.3", "ts": 1797881143, "serial": 45485571, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cordslite", "version": "0.2.6", "ts": 1797881145, "serial": 45485574, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastclaude", "version": "0.0.9", "ts": 1797881146, "serial": 45485577, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "safecmd", "version": "0.1.19", "ts": 1797881147, "serial": 45485579, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pshnb", "version": "0.0.5", "ts": 1797881148, "serial": 45485582, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastai", "version": "2.8.15", "ts": 1797881148, "serial": 45485584, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 72, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "claudette", "version": "0.3.17", "ts": 1797881148, "serial": 45485586, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "plash_cli", "version": "0.3.18", "ts": 1797881153, "serial": 45485592, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "g8-mcp-server", "version": "0.273.0", "ts": 1797881183, "serial": 45485595, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 135, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "openorange", "version": "1.126.39", "ts": 1797881193, "serial": 45485600, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 113, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "django-brok", "version": "0.1.0", "ts": 1797881196, "serial": 45485603, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "run-radar-run", "version": "1.0.7", "ts": 1797881204, "serial": 45485606, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastmcp", "version": "4.2.11a1", "ts": 1797881204, "serial": 45485608, "new_project": false, "status": "too_big", "rev": "f54fe6e"}
+{"name": "verifiers", "version": "0.5.2.dev111", "ts": 1797881208, "serial": 45485612, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 194, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sound", "version": "0.3.1", "ts": 1797881211, "serial": 45485615, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 33, "n_bad": 3, "rules": {}, "strong": false}
+{"name": "leanfran", "version": "0.24.0", "ts": 1797881221, "serial": 45485618, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 15, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "idlefree-mcp", "version": "0.2.8", "ts": 1797881222, "serial": 45485620, "new_project": false, "status": "unavailable", "rev": "f54fe6e"}
+{"name": "smarter-types", "version": "0.9.0", "ts": 1797881239, "serial": 45485624, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mcp-code", "version": "1.0.1.dev0", "ts": 1797881242, "serial": 45485627, "new_project": false, "status": "unavailable", "rev": "f54fe6e"}
+{"name": "neuro-san", "version": "0.7.32", "ts": 1797881250, "serial": 45485630, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 451, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "ecfr-mcp", "version": "1.1.32", "ts": 1797881258, "serial": 45485633, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "oc-box", "version": "2.1.122.dev0", "ts": 1797881272, "serial": 45485637, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 440, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "rawtine", "version": "0.1.2", "ts": 1797881273, "serial": 45485639, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "wardrobe-client", "version": "0.26.1221", "ts": 1797881274, "serial": 45485641, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "wardrobe-embedded", "version": "0.26.1221", "ts": 1797881275, "serial": 45485645, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "origami-local", "version": "1.2.0", "ts": 1797881282, "serial": 45485648, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 346, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "jupyasyncclient", "version": "0.2.35", "ts": 1797881287, "serial": 45485651, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "shell-sage", "version": "1.1.8", "ts": 1797881287, "serial": 45485653, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "toolslm", "version": "0.3.52", "ts": 1797881287, "serial": 45485656, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gclientid", "version": "0.1.12", "ts": 1797881287, "serial": 45485658, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mithril-client", "version": "0.1.0", "ts": 1797881290, "serial": 45485661, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 238, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ghapi", "version": "2.1.11", "ts": 1797881288, "serial": 45485663, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "faststripe", "version": "2026.11.18.post2", "ts": 1797881289, "serial": 45485665, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastgws", "version": "0.2.16", "ts": 1797881287, "serial": 45485668, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastcflare", "version": "0.1.4", "ts": 1797881290, "serial": 45485673, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dbos", "version": "3.10.0a5", "ts": 1797881297, "serial": 45485681, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 54, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "forgetcode-rsi", "version": "0.2.7", "ts": 1797881305, "serial": 45485684, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 89, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "basstler-plan", "version": "6.14.9", "ts": 1797881305, "serial": 45485686, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 63, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "meetkai-mka1", "version": "0.30.0", "ts": 1797881306, "serial": 45485688, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2090, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tccli", "version": "3.1.226.1", "ts": 1797881305, "serial": 45485690, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "basstler", "version": "6.14.9", "ts": 1797881308, "serial": 45485693, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "basstler-core", "version": "6.14.9", "ts": 1797881308, "serial": 45485696, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 48, "n_bad": 3, "rules": {}, "strong": false}
+{"name": "mikro", "version": "16.4.0", "ts": 1797881308, "serial": 45485698, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 43, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "basstler-stack", "version": "6.14.9", "ts": 1797881309, "serial": 45485700, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 44, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "basstler-build", "version": "6.14.9", "ts": 1797881309, "serial": 45485702, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "basstler-rules", "version": "6.14.9", "ts": 1797881309, "serial": 45485706, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 41, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "basstler-packaging", "version": "6.14.9", "ts": 1797881310, "serial": 45485708, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "basstler-github", "version": "6.14.9", "ts": 1797881310, "serial": 45485713, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 59, "n_bad": 5, "rules": {}, "strong": false}
+{"name": "basstler-review-triage", "version": "6.14.9", "ts": 1797881310, "serial": 45485715, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "basstler-hub", "version": "6.14.9", "ts": 1797881311, "serial": 45485719, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 48, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "basstler-reviews", "version": "6.14.9", "ts": 1797881311, "serial": 45485722, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 23, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "basstler-notes", "version": "6.14.9", "ts": 1797881313, "serial": 45485727, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 34, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "basstler-git", "version": "6.14.9", "ts": 1797881316, "serial": 45485730, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "basstler-orchestration", "version": "6.14.9", "ts": 1797881323, "serial": 45485734, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pytest-powercut", "version": "0.2.0", "ts": 1797881327, "serial": 45485737, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "basstler-recommender", "version": "6.14.9", "ts": 1797881329, "serial": 45485740, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "fmot", "version": "3.21.9", "ts": 1797881339, "serial": 45485743, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 220, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "strata-python", "version": "1.0.18", "ts": 1797881350, "serial": 45485754, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 153, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reflect-mcp", "version": "0.10.659", "ts": 1797881356, "serial": 45485757, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 385, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dofit", "version": "0.1.24", "ts": 1797881375, "serial": 45485760, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 23, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "eac-sdk", "version": "0.1.0", "ts": 1797881379, "serial": 45485763, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reolink-aio", "version": "0.25.0", "ts": 1797881380, "serial": 45485768, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 19, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dspkit-toolbox", "version": "0.8.1", "ts": 1797881385, "serial": 45485771, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 18, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sungrow-modbus", "version": "0.1.86", "ts": 1797881389, "serial": 45485774, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 93, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "nmax", "version": "0.6.1", "ts": 1797881393, "serial": 45485777, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 27, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "iii-observability", "version": "0.28.1rc2", "ts": 1797881416, "serial": 45485782, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reproit", "version": "0.3.0", "ts": 1797881416, "serial": 45485784, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "llm-pool-manager", "version": "1.0.1", "ts": 1797881432, "serial": 45485790, "new_project": false, "status": "unavailable", "rev": "f54fe6e"}
+{"name": "medicafe", "version": "0.261221.1", "ts": 1797881431, "serial": 45485792, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "paracelsus", "version": "0.16.0", "ts": 1797881437, "serial": 45485796, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 15, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python", "version": "3.1.231", "ts": 1797881437, "serial": 45485798, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "OpenGeodeWeb-Back", "version": "7.7.0rc2", "ts": 1797881440, "serial": 45485801, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 122, "n_bad": 3, "rules": {}, "strong": false}
+{"name": "OpenGeodeWeb-Viewer", "version": "1.44.0rc1", "ts": 1797881451, "serial": 45485805, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 286, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-ags", "version": "3.1.231", "ts": 1797881457, "serial": 45485808, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-cfs", "version": "3.1.231", "ts": 1797881471, "serial": 45485811, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "quantkya", "version": "1.1.8", "ts": 1797881479, "serial": 45485814, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-common", "version": "3.1.231", "ts": 1797881484, "serial": 45485817, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 22, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sonore", "version": "0.11.0", "ts": 1797881486, "serial": 45485820, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 118, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "silvanexum", "version": "0.5.0", "ts": 1797881491, "serial": 45485823, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "silvanexum-mcp", "version": "0.2.1", "ts": 1797881494, "serial": 45485826, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "orbli", "version": "0.2.0", "ts": 1797881497, "serial": 45485831, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 11, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-csip", "version": "3.1.231", "ts": 1797881499, "serial": 45485834, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "youtube-super-mcp", "version": "0.1.1", "ts": 1797881501, "serial": 45485836, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 58, "n_bad": 3, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-cwp", "version": "3.1.231", "ts": 1797881514, "serial": 45485840, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "climdata", "version": "1.3.0", "ts": 1797881521, "serial": 45485843, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 79, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "crawlee", "version": "1.11.9b5", "ts": 1797881523, "serial": 45485846, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 209, "n_bad": 11, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-databuddy", "version": "3.1.231", "ts": 1797881528, "serial": 45485849, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tiny-grounder", "version": "0.2.0", "ts": 1797881536, "serial": 45485852, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 137, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "uydatos", "version": "0.22.16", "ts": 1797881536, "serial": 45485854, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 77, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "Gooey", "version": "1.0.9rc1", "ts": 1797881542, "serial": 45485858, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 88, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-es", "version": "3.1.231", "ts": 1797881542, "serial": 45485860, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-bundler", "version": "0.12.0", "ts": 1797881543, "serial": 45485863, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "anthropic", "version": "2.24.0", "ts": 1797881546, "serial": 45485867, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3758, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-db2", "version": "0.12.0", "ts": 1797881547, "serial": 45485870, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "vertebra-core", "version": "0.12.0", "ts": 1797881547, "serial": 45485872, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1051, "n_bad": 254, "rules": {"decoded_exec": 2}, "strong": false}
+{"name": "vertebra-server", "version": "0.12.0", "ts": 1797881551, "serial": 45485882, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 653, "n_bad": 164, "rules": {"decoded_exec": 2}, "strong": false}
+{"name": "vertebra-bigquery", "version": "0.12.0", "ts": 1797881554, "serial": 45485890, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "vertebra-databricks", "version": "0.12.0", "ts": 1797881554, "serial": 45485892, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "tencentcloud-sdk-python-hai", "version": "3.1.231", "ts": 1797881555, "serial": 45485895, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gtsimulation", "version": "0.4.2", "ts": 1797881568, "serial": 45485941, "new_project": false, "status": "too_big", "rev": "f54fe6e"}
+{"name": "tencentcloud-sdk-python-live", "version": "3.1.231", "ts": 1797881569, "serial": 45485945, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "zof-neutral-slack", "version": "0.26.0", "ts": 1797881570, "serial": 45485948, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 24, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "zof-neutral-ui-sdk", "version": "0.26.0", "ts": 1797881570, "serial": 45485950, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "deity-informant", "version": "0.90.1", "ts": 1797881574, "serial": 45485970, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 48, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "eventfullymanaged-sdk", "version": "2026.1221.1", "ts": 1797881575, "serial": 45485972, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "zof-neutral-client", "version": "0.26.0", "ts": 1797881576, "serial": 45485979, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 28, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dlubal.api", "version": "2.16.12", "ts": 1797881577, "serial": 45485987, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 687, "n_bad": 3, "rules": {}, "strong": false}
+{"name": "game-assets", "version": "0.16.0", "ts": 1797881581, "serial": 45486000, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-lkeap", "version": "3.1.231", "ts": 1797881583, "serial": 45486010, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "rpgp-py", "version": "0.21.1", "ts": 1797881584, "serial": 45486012, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "flight-replay", "version": "0.10.1", "ts": 1797881585, "serial": 45486023, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 107, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sarj-python-lint", "version": "1.585.0", "ts": 1797881591, "serial": 45486044, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 531, "n_bad": 154, "rules": {}, "strong": false}
+{"name": "iii-sdk", "version": "0.28.1rc2", "ts": 1797881593, "serial": 45486048, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 35, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-mps", "version": "3.1.231", "ts": 1797881597, "serial": 45486062, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "zof-neutral", "version": "0.26.0", "ts": 1797881601, "serial": 45486071, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "tencentcloud-sdk-python-rce", "version": "3.1.231", "ts": 1797881610, "serial": 45486081, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 18, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "find-work", "version": "1.0.2", "ts": 1797881615, "serial": 45486084, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 24, "n_bad": 6, "rules": {}, "strong": false}
+{"name": "maskering-sdk", "version": "0.3.0", "ts": 1797881623, "serial": 45486089, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 15, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-rum", "version": "3.1.231", "ts": 1797881623, "serial": 45486091, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "aiopulsegrow", "version": "2026.12.21", "ts": 1797881635, "serial": 45486097, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-sqlserver", "version": "3.1.231", "ts": 1797881635, "serial": 45486099, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-mongodb", "version": "0.12.0", "ts": 1797881635, "serial": 45486102, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "masonlab-vault-sqlalchemy", "version": "0.1.0", "ts": 1797881636, "serial": 45486104, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 18, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-mssql", "version": "0.12.0", "ts": 1797881638, "serial": 45486109, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "tencentcloud-sdk-python-tione", "version": "3.1.231", "ts": 1797881649, "serial": 45486125, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tucodb", "version": "0.1.0", "ts": 1797881652, "serial": 45486129, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-duckdb", "version": "0.12.0", "ts": 1797881652, "serial": 45486132, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "graphscope-flex", "version": "0.31.0a20261221", "ts": 1797881654, "serial": 45486136, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 86, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-oracle", "version": "0.12.0", "ts": 1797881654, "serial": 45486140, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "code-standards", "version": "9.761.0", "ts": 1797881654, "serial": 45486142, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 185, "n_bad": 75, "rules": {}, "strong": false}
+{"name": "gsctl", "version": "0.31.0a20261221", "ts": 1797881655, "serial": 45486144, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 110, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sarj-standards", "version": "9.761.0", "ts": 1797881656, "serial": 45486150, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-mysql", "version": "0.12.0", "ts": 1797881658, "serial": 45486156, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "pdfgate", "version": "1.4.0", "ts": 1797881663, "serial": 45486173, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bexhoma", "version": "0.14.2", "ts": 1797881664, "serial": 45486179, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 141, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-tms", "version": "3.1.231", "ts": 1797881664, "serial": 45486182, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-postgres", "version": "0.12.0", "ts": 1797881671, "serial": 45486204, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "tencentcloud-sdk-python-tsf", "version": "3.1.231", "ts": 1797881677, "serial": 45486226, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pyiec61850-ng", "version": "1.6.3.1", "ts": 1797881692, "serial": 45486262, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 37, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-vod", "version": "3.1.231", "ts": 1797881694, "serial": 45486270, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "nightskill", "version": "0.8.15", "ts": 1797881709, "serial": 45486296, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 119, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "tencentcloud-sdk-python-waf", "version": "3.1.231", "ts": 1797881713, "serial": 45486305, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mcuctl", "version": "0.3.1rc17", "ts": 1797881715, "serial": 45486310, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 35, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-redis", "version": "0.12.0", "ts": 1797881723, "serial": 45486322, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "tencentcloud-sdk-python-workbuddyenterprise", "version": "3.1.231", "ts": 1797881732, "serial": 45486331, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "climakitae", "version": "1.7.1", "ts": 1797881731, "serial": 45486333, "new_project": false, "status": "too_big", "rev": "f54fe6e"}
+{"name": "mesa-reader", "version": "0.4.1", "ts": 1797881740, "serial": 45486343, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mcp-code", "version": "1.0.0", "ts": 1797881747, "serial": 45486352, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 40, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pyami-3forge", "version": "3.2.0", "ts": 1797881749, "serial": 45486356, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-spanner", "version": "0.12.0", "ts": 1797881749, "serial": 45486359, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "fwl-aragog", "version": "26.12.21", "ts": 1797881755, "serial": 45486369, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 111, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-storage", "version": "0.12.0", "ts": 1797881756, "serial": 45486373, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "vertebra-sqlite", "version": "0.12.0", "ts": 1797881758, "serial": 45486378, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "vertebra-sybase", "version": "0.12.0", "ts": 1797881766, "serial": 45486395, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "pegghy-back", "version": "1.5.0rc1", "ts": 1797881770, "serial": 45486406, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "resultseal", "version": "0.6.0", "ts": 1797881771, "serial": 45486411, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 27, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vease-modeling-back", "version": "1.14.0rc1", "ts": 1797881776, "serial": 45486424, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 25, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sandboost", "version": "0.2.32", "ts": 1797881779, "serial": 45486434, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ellipsis-dev", "version": "0.63.0", "ts": 1797881787, "serial": 45486455, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "voicepatch", "version": "0.2.0a1", "ts": 1797881791, "serial": 45486466, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 80, "n_bad": 20, "rules": {}, "strong": false}
+{"name": "reflect-mcp", "version": "0.10.661", "ts": 1797881791, "serial": 45486473, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 385, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "optimizely-opal.opal-tools-sdk", "version": "0.2.7.dev0", "ts": 1797881792, "serial": 45486475, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 21, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastfork", "version": "0.1.0", "ts": 1797881795, "serial": 45486483, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-valkey", "version": "0.12.0", "ts": 1797881795, "serial": 45486489, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "aerleon", "version": "1.19.0", "ts": 1797881797, "serial": 45486497, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 75, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vease-back", "version": "1.22.0rc1", "ts": 1797881798, "serial": 45486500, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "normal-form", "version": "0.5.0", "ts": 1797881798, "serial": 45486502, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "apswutils", "version": "0.1.3", "ts": 1797881810, "serial": 45486530, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "commercelogica-mcp", "version": "0.1.0", "ts": 1797881811, "serial": 45486532, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "drivine-cypher-compiler", "version": "0.67.2", "ts": 1797881814, "serial": 45486538, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "scisdk", "version": "2.2.49", "ts": 1797881820, "serial": 45486546, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "PEGGHy-Viewer", "version": "1.4.0rc1", "ts": 1797881821, "serial": 45486549, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "adrlint", "version": "0.5.5", "ts": 1797881820, "serial": 45486551, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ovos-skill-bricks", "version": "0.1.0a5", "ts": 1797881827, "serial": 45486561, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pdf-arabic-fix", "version": "1.0.4", "ts": 1797881833, "serial": 45486570, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "aws-pynamo", "version": "0.1.0b11", "ts": 1797881841, "serial": 45486578, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 28, "n_bad": 14, "rules": {}, "strong": false}
+{"name": "dinary", "version": "1.15.3", "ts": 1797881843, "serial": 45486580, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 137, "n_bad": 1, "rules": {"shell_download": 4}, "strong": true, "findings": [{"rule": "shell_download", "file": "dinary-1.15.3/tasks/db.py", "line": 103}, {"rule": "shell_download", "file": "dinary-1.15.3/tasks/deploy.py", "line": 96}, {"rule": "shell_download", "file": "dinary-1.15.3/tasks/ssh_utils.py", "line": 54}, {"rule": "shell_download", "file": "dinary-1.15.3/tasks/ssh_utils.py", "line": 75}]}
+{"name": "Vease-Viewer", "version": "2.23.0rc1", "ts": 1797881852, "serial": 45486583, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hitlist", "version": "2.179.0", "ts": 1797881868, "serial": 45486586, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 207, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "par-scrape", "version": "0.11.1", "ts": 1797881875, "serial": 45486588, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastlite", "version": "0.2.6", "ts": 1797881888, "serial": 45486592, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "memora-orbis", "version": "0.5.0", "ts": 1797881896, "serial": 45486597, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "courtzide-agent-guard", "version": "0.4.0", "ts": 1797881897, "serial": 45486600, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "technas", "version": "0.46.0", "ts": 1797881898, "serial": 45486603, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 30, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reflect-mcp", "version": "0.10.660", "ts": 1797881910, "serial": 45486606, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 385, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "archon-operating-system", "version": "0.7.2.1", "ts": 1797881912, "serial": 45486608, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "autocad-mcp-pro", "version": "1.9.0", "ts": 1797881930, "serial": 45486612, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 286, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "crunch-cli", "version": "14.3.1", "ts": 1797881930, "serial": 45486614, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 100, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "searoute", "version": "1.7.1", "ts": 1797881975, "serial": 45486618, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pdf-arabic-fix", "version": "1.0.5", "ts": 1797881987, "serial": 45486621, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "haryx", "version": "0.6.1", "ts": 1797882008, "serial": 45486624, "new_project": false, "status": "no_py", "rev": "f54fe6e"}
+{"name": "taskuary", "version": "0.5.0.50", "ts": 1797882008, "serial": 45486626, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "juntagrico-mfa", "version": "0.1", "ts": 1797882014, "serial": 45486632, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 29, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "autoware-carla-scenario", "version": "36.2.13", "ts": 1797882016, "serial": 45486636, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 566, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pyqt-mini-browser", "version": "0.2.0a2", "ts": 1797882027, "serial": 45486641, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "stl-driver", "version": "36.2.13", "ts": 1797882029, "serial": 45486644, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "idiscord", "version": "0.9.0", "ts": 1797882030, "serial": 45486646, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 109, "n_bad": 57, "rules": {}, "strong": false}
+{"name": "pybelay", "version": "0.1.0a15", "ts": 1797882045, "serial": 45486651, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "contree-client", "version": "0.7.0", "ts": 1797882054, "serial": 45486655, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pyqcu", "version": "0.4.1", "ts": 1797882062, "serial": 45486658, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 115, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mira-ai", "version": "2.0.0rc2", "ts": 1797882078, "serial": 45486660, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 93, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "shellcentral", "version": "1.6.0", "ts": 1797882083, "serial": 45486663, "new_project": false, "status": "too_big", "rev": "f54fe6e"}
+{"name": "abx-plugins", "version": "1.14.243", "ts": 1797882092, "serial": 45486665, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 232, "n_bad": 1, "rules": {"exfil_hostinfo": 3}, "strong": false}
+{"name": "agricola", "version": "1.6.0", "ts": 1797882107, "serial": 45486668, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 30, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "smoldyn", "version": "2.77.dev202612211940", "ts": 1797882124, "serial": 45486672, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "interleaf-core", "version": "0.4.1", "ts": 1797882141, "serial": 45486674, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gratinglab", "version": "0.6.1", "ts": 1797882149, "serial": 45486679, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 156, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dofit", "version": "0.1.25", "ts": 1797882151, "serial": 45486681, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 23, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "native-dlm", "version": "0.1.9", "ts": 1797882155, "serial": 45486685, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 4, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "openvideo-server", "version": "0.9.3", "ts": 1797882182, "serial": 45486688, "new_project": false, "status": "unavailable", "rev": "f54fe6e"}
+{"name": "holon-types", "version": "0.0.1.dev121", "ts": 1797882182, "serial": 45486693, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "slugline", "version": "0.1.0", "ts": 1797882183, "serial": 45486695, "new_project": true, "status": "ok", "rev": "f54fe6e", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "lvi-api-client", "version": "0.30.1", "ts": 1797882189, "serial": 45486703, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "create-holon-app", "version": "0.0.1.dev121", "ts": 1797882197, "serial": 45486707, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "isovar", "version": "2.23.0", "ts": 1797882197, "serial": 45486709, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 207, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tektii", "version": "2.0.0", "ts": 1797882202, "serial": 45486711, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reflect-mcp", "version": "0.10.663", "ts": 1797882213, "serial": 45486715, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 386, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "whatsapp-mcp-local", "version": "0.6.0", "ts": 1797882216, "serial": 45486718, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "reflect-mcp", "version": "0.10.662", "ts": 1797882217, "serial": 45486721, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 386, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "kepos", "version": "0.3.1", "ts": 1797882219, "serial": 45486723, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 44, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "human-mcp", "version": "0.3.0", "ts": 1797882231, "serial": 45486727, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 20, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "opencode-py", "version": "1.2.0", "ts": 1797882248, "serial": 45486730, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 35, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fountain-life-service-clients", "version": "7.85.0", "ts": 1797882258, "serial": 45486733, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 41, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "opifex", "version": "0.2.28", "ts": 1797882285, "serial": 45486740, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 629, "n_bad": 9, "rules": {}, "strong": false}
+{"name": "pymlt-gpu", "version": "0.7.0", "ts": 1797882289, "serial": 45486745, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "asusrouter", "version": "2.0.1", "ts": 1797882290, "serial": 45486748, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 299, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "fastmatchit", "version": "0.1.9", "ts": 1797882293, "serial": 45486753, "new_project": false, "status": "ok", "rev": "f54fe6e", "n_py": 46, "n_bad": 0, "rules": {}, "strong": false}
