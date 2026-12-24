@@ -26,7 +26,9 @@ import argparse
 import datetime as dt
 import json
 import re
+import shutil
 import sys
+import time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
@@ -93,56 +95,82 @@ def _scan_one(item):
     return cs.scan(item, WATCH_RULES, False)
 
 
-def cmd_run(a):
-    data, work = Path(a.data), Path(a.work)
-    (data / "results").mkdir(parents=True, exist_ok=True)
-    work.mkdir(parents=True, exist_ok=True)
-    state_path = data / "state.json"
-    rpc = fp._rpc()
-    if state_path.exists():
-        serial = json.loads(state_path.read_text())["serial"]
-    else:
-        serial = rpc.changelog_last_serial()
-        state_path.write_text(json.dumps({"serial": serial}))
-        print("first run: starting at the current serial, nothing to scan yet")
-        return
-    events = take_events(fp.iter_events(serial), a.cap)
-    if not events:
-        print("no new events")
-        return
+def scan_batch(a, data: Path, work: Path, events: list) -> int:
+    """Download and scan the releases in these events; append rows; return strong count."""
     recs = list(fp.releases_from_events(events).values())
-    print(f"{len(events)} events, {len(recs)} releases")
-
     with ThreadPoolExecutor(a.workers) as ex:
         fetched = list(ex.map(lambda r: fp.fetch_release(r, work), recs))
-
     items = [(r["name"], r["version"], str(work / r["path"])) for r in fetched if r.get("status") == "ok"]
     scans = {}
     with ProcessPoolExecutor(a.scan_workers) as ex:
         for item, row in zip(items, ex.map(_scan_one, items)):
             scans[(item[0], item[1])] = row
 
-    day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    now = dt.datetime.now(dt.timezone.utc)
     n_strong = 0
-    with (data / "results" / f"{day}.jsonl").open("a") as fh:
+    with (data / "results" / f"{now:%Y-%m-%d}.jsonl").open("a") as fh:
         for r in fetched:
             key = (r["name"], r["version"])
             row = {"name": r["name"], "version": r["version"], "ts": r["ts"], "serial": r["serial"],
-                   "new_project": bool(r.get("new_project")), "status": r["status"], "rev": a.rev}
-            s = scans.get(key)
-            if s is not None:
-                row.update(n_py=s.get("n_py", 0), n_bad=s.get("n_bad", 0))
-                if "error" in s:
-                    row["scan_error"] = s["error"]
+                   "lag_min": round((now.timestamp() - r["ts"]) / 60), "new_project": bool(r.get("new_project")),
+                   "status": r["status"], "rev": a.rev}
+            sc = scans.get(key)
+            if sc is not None:
+                row.update(n_py=sc.get("n_py", 0), n_bad=sc.get("n_bad", 0))
+                if "error" in sc:
+                    row["scan_error"] = sc["error"]
                 else:
-                    row["rules"] = s["rules_v5"]
-                    row["strong"] = bool(s["strong_v5"])
+                    row["rules"] = sc["rules_v5"]
+                    row["strong"] = bool(sc["strong_v5"])
                     if row["strong"]:
                         n_strong += 1
                         row["findings"] = scan_findings(work / r["path"])
             fh.write(json.dumps(row) + "\n")
-    state_path.write_text(json.dumps({"serial": events[-1][4]}))
-    print(f"scanned {len(items)}, strong {n_strong}, serial -> {events[-1][4]}")
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True, exist_ok=True)
+    return n_strong
+
+
+def cmd_run(a):
+    data, work = Path(a.data), Path(a.work)
+    (data / "results").mkdir(parents=True, exist_ok=True)
+    work.mkdir(parents=True, exist_ok=True)
+    state_path = data / "state.json"
+    rpc = fp._rpc()
+    if not state_path.exists():
+        state_path.write_text(json.dumps({"serial": rpc.changelog_last_serial()}))
+        print("first run: starting at the current serial, nothing to scan yet")
+        return
+    state = json.loads(state_path.read_text())
+    serial = state["serial"]
+    deadline = time.time() + a.minutes * 60
+
+    # A scan of a three-day-old upload says nothing about catching malware before takedown,
+    # so a backlog older than --max-age-hours is skipped (and logged) rather than worked through.
+    head = rpc.changelog_since_serial(serial)[:1]
+    if head and time.time() - head[0][2] > a.max_age_hours * 3600:
+        new_serial = fp.serial_at(int(time.time() - a.max_age_hours * 3600))
+        gaps = state.get("gaps", [])
+        gaps.append({"from": serial, "to": new_serial, "skipped_events": new_serial - serial,
+                     "oldest_age_h": round((time.time() - head[0][2]) / 3600, 1),
+                     "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")})
+        state.update(serial=new_serial, gaps=gaps[-50:])
+        state_path.write_text(json.dumps(state))
+        serial = new_serial
+        print(f"backlog older than {a.max_age_hours}h: skipped {gaps[-1]['skipped_events']} events")
+
+    total = strong = 0
+    while time.time() < deadline:
+        events = take_events(fp.iter_events(serial), a.cap)
+        if not events:
+            break
+        strong += scan_batch(a, data, work, events)
+        total += len(events)
+        serial = events[-1][4]
+        state["serial"] = serial
+        state_path.write_text(json.dumps(state))
+        print(f"batch done: serial {serial}, strong so far {strong}", flush=True)
+    print(f"{total} events scanned this run, strong {strong}, serial {serial}")
 
 
 # ── report: OSV cross-check ──────────────────────────────────────────────────
@@ -217,7 +245,7 @@ def summarize(rows: list[dict], idx: dict, labels: dict | None = None) -> dict:
         if r.get("status") == "unavailable" and hit:
             c["taken_down"] += 1
             lists["taken_down"].append(r)
-    return {"per_day": {d: dict(c) for d, c in sorted(per_day.items())}, "lists": lists}
+    return {"per_day": {d: dict(c) for d, c in sorted(per_day.items())}, "lists": lists, "rows": rows}
 
 
 def render(summary: dict, days: int) -> str:
@@ -235,6 +263,14 @@ def render(summary: dict, days: int) -> str:
                    f"{c.get('caught', 0)} | {c.get('unconfirmed', 0)} | {c.get('missed', 0)} | {c.get('taken_down', 0)} |")
     out.append(f"| **total** | {total['releases']} | {total['scanned']} | {total['strong']} | {total['caught']} | "
                f"{total['unconfirmed']} | {total['missed']} | {total['taken_down']} |")
+    lags = sorted(r["lag_min"] for r in summary.get("rows", []) if "lag_min" in r)
+    if lags:
+        out.insert(5, f"Scan delay after upload: median {lags[len(lags) // 2]} min, "
+                      f"90th percentile {lags[int(len(lags) * 0.9)]} min ({len(lags)} releases measured).\n")
+    gaps = summary.get("gaps", [])
+    if gaps:
+        out.insert(5, f"Gaps (backlog skipped because the watcher fell behind): {len(gaps)}, most recent "
+                      f"{gaps[-1]['at']} ({gaps[-1]['skipped_events']} events, oldest {gaps[-1]['oldest_age_h']} h old).\n")
     sc = total["scanned"] or 1
     out += ["", f"- Flag rate: {total['strong'] / sc:.2%} of scanned releases "
                 f"({projects('caught') + projects('unconfirmed') + projects('reviewed_benign')} projects).",
@@ -259,6 +295,8 @@ def cmd_report(a):
     labels_path = data / "labels.json"
     labels = json.loads(labels_path.read_text()) if labels_path.exists() else {}
     summary = summarize(load_rows(data, a.days), osv_index(Path(a.osv)), labels)
+    st = data / "state.json"
+    summary["gaps"] = json.loads(st.read_text()).get("gaps", []) if st.exists() else []
     (data / "SUMMARY.md").write_text(render(summary, a.days))
     slim = {"per_day": summary["per_day"],
             "lists": {k: [{"name": r["name"], "version": r["version"], "day": r["_day"]} for r in v]
@@ -274,7 +312,9 @@ def main():
     r.add_argument("--data", required=True)
     r.add_argument("--work", required=True)
     r.add_argument("--rev", default="")
-    r.add_argument("--cap", type=int, default=600, help="most releases handled per run")
+    r.add_argument("--cap", type=int, default=200, help="most releases handled per batch")
+    r.add_argument("--minutes", type=float, default=38, help="keep taking batches until this long has passed")
+    r.add_argument("--max-age-hours", type=float, default=3, help="skip a backlog older than this")
     r.add_argument("--workers", type=int, default=8)
     r.add_argument("--scan-workers", type=int, default=2)
     q = sub.add_parser("report")
