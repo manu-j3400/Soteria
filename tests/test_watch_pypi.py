@@ -76,3 +76,11 @@ def test_scan_findings_reports_rule_and_line_without_code(tmp_path):
     (tmp_path / "setup.py").write_text(MALICIOUS_LIVE["socket_dup2_shell"])
     found = w.scan_findings(tmp_path)
     assert found and set(found[0]) == {"rule", "file", "line"}
+
+
+def test_summary_reports_scan_delay_and_gaps():
+    rows = [dict(row("a", "1"), lag_min=10), dict(row("b", "1"), lag_min=50)]
+    s = w.summarize(rows, {})
+    s["gaps"] = [{"at": "2026-12-24T10:00+00:00", "skipped_events": 5000, "oldest_age_h": 72.0}]
+    md = w.render(s, 14)
+    assert "median 50 min" in md and "5000 events" in md

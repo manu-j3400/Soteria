@@ -20,7 +20,7 @@ jobs:
   scan:
     if: github.repository == 'manu-j3400/Soteria'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
 
