@@ -1,8 +1,8 @@
 {
  "per_day": {
   "2026-12-21": {
-   "releases": 597,
-   "scanned": 556,
+   "releases": 596,
+   "scanned": 555,
    "strong": 4,
    "unconfirmed": 4
   },
@@ -13,17 +13,25 @@
    "unconfirmed": 31
   },
   "2026-12-23": {
-   "releases": 2394,
-   "scanned": 2238,
+   "releases": 2393,
+   "scanned": 2237,
    "strong": 19,
    "unconfirmed": 19,
    "taken_down": 21
   },
   "2026-12-24": {
-   "releases": 1199,
-   "scanned": 1139,
-   "strong": 6,
-   "unconfirmed": 6
+   "releases": 2397,
+   "scanned": 2252,
+   "strong": 13,
+   "unconfirmed": 13,
+   "taken_down": 2
+  },
+  "2026-12-25": {
+   "releases": 2246,
+   "scanned": 2116,
+   "strong": 13,
+   "unconfirmed": 13,
+   "taken_down": 6
   }
  },
  "lists": {
@@ -134,6 +142,46 @@
     "name": "stagecraft-ci",
     "version": "0.1.5",
     "day": "2026-12-23"
+   },
+   {
+    "name": "tg-hosting-utils",
+    "version": "0.1.5",
+    "day": "2026-12-24"
+   },
+   {
+    "name": "tg-hosting-utils",
+    "version": "0.1.7",
+    "day": "2026-12-24"
+   },
+   {
+    "name": "centaur-sdk",
+    "version": "0.0.1",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "centaur-sdk",
+    "version": "0.1.0",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "centaur-sdk",
+    "version": "0.1.1",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "centaur-sdk",
+    "version": "0.2.0",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "centaur-sdk",
+    "version": "1.0.0",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "centaur-sdk",
+    "version": "1.0.1",
+    "day": "2026-12-25"
    }
   ],
   "unconfirmed": [
@@ -436,6 +484,106 @@
     "name": "musubi-client",
     "version": "0.28.1",
     "day": "2026-12-24"
+   },
+   {
+    "name": "dinary",
+    "version": "1.15.2",
+    "day": "2026-12-24"
+   },
+   {
+    "name": "rightsizer",
+    "version": "0.2.0",
+    "day": "2026-12-24"
+   },
+   {
+    "name": "exomind",
+    "version": "0.7.5",
+    "day": "2026-12-24"
+   },
+   {
+    "name": "skilltotal",
+    "version": "1.55.0",
+    "day": "2026-12-24"
+   },
+   {
+    "name": "daecore",
+    "version": "0.3.11",
+    "day": "2026-12-24"
+   },
+   {
+    "name": "fastws-cli",
+    "version": "0.0.50",
+    "day": "2026-12-24"
+   },
+   {
+    "name": "dinary",
+    "version": "1.15.3",
+    "day": "2026-12-24"
+   },
+   {
+    "name": "pandrator",
+    "version": "0.20.0",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "fastws-cli",
+    "version": "0.0.51",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "skilltotal",
+    "version": "1.56.0",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "microharness",
+    "version": "0.9.0",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "magehand",
+    "version": "0.94.5",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "pandrator",
+    "version": "0.20.6",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "skilltotal",
+    "version": "1.71.1",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "the-mill",
+    "version": "0.9.4rc1",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "pipenv",
+    "version": "2026.16.0",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "mythril-agent-skills",
+    "version": "0.3.6",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "molass-legacy",
+    "version": "1.7.7",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "medharness",
+    "version": "0.114.1",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "autoinference-utils",
+    "version": "0.3.7",
+    "day": "2026-12-25"
    }
   ],
   "reviewed_benign": []
