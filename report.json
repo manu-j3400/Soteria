@@ -27,11 +27,17 @@
    "taken_down": 2
   },
   "2026-12-25": {
-   "releases": 2246,
-   "scanned": 2116,
-   "strong": 13,
-   "unconfirmed": 13,
+   "releases": 4212,
+   "scanned": 3968,
+   "strong": 30,
+   "unconfirmed": 30,
    "taken_down": 6
+  },
+  "2026-12-26": {
+   "releases": 1593,
+   "scanned": 1506,
+   "strong": 11,
+   "unconfirmed": 11
   }
  },
  "lists": {
@@ -584,6 +590,146 @@
     "name": "autoinference-utils",
     "version": "0.3.7",
     "day": "2026-12-25"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.25.1rc3",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.25.1rc4",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "msw-labwatch",
+    "version": "0.2.2",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "the-mill",
+    "version": "0.9.4",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "acbox",
+    "version": "0.1.4",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "firewatcher",
+    "version": "1.83",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "cf-install-services",
+    "version": "0.1.31",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "imagen-cli",
+    "version": "0.1.44",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.25.1rc5",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "camat",
+    "version": "0.2.14",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "p01.pagelet",
+    "version": "2.0.1",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "runlab-client",
+    "version": "0.4.22",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "spellwarden",
+    "version": "1.48.0",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "pandrator",
+    "version": "0.20.8",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "skilltotal",
+    "version": "1.74.1",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "whole-body-compute",
+    "version": "0.1.27",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "naas-abi-cli",
+    "version": "6.5.0",
+    "day": "2026-12-25"
+   },
+   {
+    "name": "the-mill",
+    "version": "0.9.5rc2",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "pw-agent",
+    "version": "1.73.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "spellwarden",
+    "version": "1.49.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "firewatcher",
+    "version": "1.84",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "papyrus-newsroom",
+    "version": "6.59.1.dev2",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "megadetector-yolov5",
+    "version": "0.1.2",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "mcptoon",
+    "version": "0.8.58",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "the-mill",
+    "version": "0.9.5",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "daecore",
+    "version": "0.3.15",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "proj-flow",
+    "version": "0.40.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "metalist",
+    "version": "0.39.0",
+    "day": "2026-12-26"
    }
   ],
   "reviewed_benign": []
