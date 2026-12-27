@@ -34,15 +34,45 @@
    "taken_down": 6
   },
   "2026-12-26": {
-   "releases": 1593,
-   "scanned": 1506,
-   "strong": 11,
-   "unconfirmed": 11
+   "releases": 3571,
+   "scanned": 3387,
+   "strong": 33,
+   "unconfirmed": 33,
+   "taken_down": 2
+  },
+  "2026-12-27": {
+   "releases": 2951,
+   "scanned": 2802,
+   "strong": 26,
+   "unconfirmed": 26,
+   "taken_down": 2,
+   "missed": 4
   }
  },
  "lists": {
   "caught": [],
-  "missed": [],
+  "missed": [
+   {
+    "name": "centaur-sdk-py",
+    "version": "0.0.2",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "centaur-sdk-py",
+    "version": "0.1.2",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "centaur-sdk-py",
+    "version": "0.2.1",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "centaur-sdk-py",
+    "version": "1.0.2",
+    "day": "2026-12-27"
+   }
+  ],
   "taken_down": [
    {
     "name": "ci-warden",
@@ -188,6 +218,26 @@
     "name": "centaur-sdk",
     "version": "1.0.1",
     "day": "2026-12-25"
+   },
+   {
+    "name": "httpfetch",
+    "version": "2.0.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "httpfetch",
+    "version": "2.1.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "pkgdiagpygl6ybc",
+    "version": "0.0.1",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "pkgdiagpygl6ybc",
+    "version": "0.0.2",
+    "day": "2026-12-27"
    }
   ],
   "unconfirmed": [
@@ -730,6 +780,246 @@
     "name": "metalist",
     "version": "0.39.0",
     "day": "2026-12-26"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.35.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1044.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.36.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "piceli",
+    "version": "0.138.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "kp-sync",
+    "version": "0.17.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "wexample-wex-addon-dev-javascript",
+    "version": "8.17.1",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "llmctl-cli",
+    "version": "0.44.1",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "offgit",
+    "version": "0.1.7",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "novavision-cli",
+    "version": "0.1.18",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.37.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.53",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "whole-body-compute",
+    "version": "0.1.28",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.37.1",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1048.0",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "shebangrun",
+    "version": "1.10.14",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "msw-labwatch",
+    "version": "0.3.0a2",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "shebangrun",
+    "version": "1.10.15",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "gnosis-air",
+    "version": "0.3.17",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "tokensafe",
+    "version": "5.26.5",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "synlynk",
+    "version": "0.41.4",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.55",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "shebangrun",
+    "version": "1.10.16",
+    "day": "2026-12-26"
+   },
+   {
+    "name": "AutoCua",
+    "version": "4.2.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.38.1",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "proj-flow",
+    "version": "0.41.2",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "medharness",
+    "version": "0.114.2",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "papyrus-newsroom",
+    "version": "6.63.0.dev1",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "party-continuum",
+    "version": "0.10.40",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.39.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "runlab-client",
+    "version": "0.4.23",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "gemini-desktop-control",
+    "version": "8.5.1",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.42.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.43.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "jinwu-ep",
+    "version": "0.5.9",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "imedoc",
+    "version": "0.5.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "fundev",
+    "version": "5.3.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "alloy-language",
+    "version": "1.4.1",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "fadenstack",
+    "version": "0.7.4.1",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "clearml-agent",
+    "version": "4.0.20rc0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "alloy-language",
+    "version": "1.4.2",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "tzero-mcp",
+    "version": "12.4.7",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "the-mill",
+    "version": "0.9.6rc3",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "autopwn-suite",
+    "version": "2.13.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "anyhop",
+    "version": "0.1.24",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "upmahi",
+    "version": "0.1.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "papyrus-newsroom",
+    "version": "6.63.0.dev8",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.44.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "pretext",
+    "version": "2.60.1.dev20261227124434",
+    "day": "2026-12-27"
    }
   ],
   "reviewed_benign": []
