@@ -95,6 +95,30 @@ def _scan_one(item):
     return cs.scan(item, WATCH_RULES, False)
 
 
+def keep_new_projects(fetched: list, work: Path, keep: Path, per_release: int = 1_000_000,
+                      total: int = 150_000_000) -> None:
+    """Copy the .py text of brand-new projects into keep/ (one .tar.gz each) so a miss can
+    be studied after PyPI removes the package. The workflow uploads keep/ as a private
+    Actions artifact that expires in 3 days; it is never committed."""
+    import tarfile
+
+    keep.mkdir(parents=True, exist_ok=True)
+    used = sum(f.stat().st_size for f in keep.glob("*.tar.gz"))
+    for r in fetched:
+        if not r.get("new_project") or r.get("status") != "ok" or used > total:
+            continue
+        src = work / r["path"]
+        size = sum(f.stat().st_size for f in src.rglob("*.py") if f.is_file())
+        if not size or size > per_release:
+            continue
+        out = keep / f"{norm(r['name'])}__{r['version']}.tar.gz"
+        with tarfile.open(out, "w:gz") as tf:
+            for f in src.rglob("*.py"):
+                if f.is_file() and not f.is_symlink():
+                    tf.add(f, arcname=str(f.relative_to(src)))
+        used += out.stat().st_size
+
+
 def scan_batch(a, data: Path, work: Path, events: list) -> int:
     """Download and scan the releases in these events; append rows; return strong count."""
     recs = list(fp.releases_from_events(events).values())
@@ -126,6 +150,8 @@ def scan_batch(a, data: Path, work: Path, events: list) -> int:
                         n_strong += 1
                         row["findings"] = scan_findings(work / r["path"])
             fh.write(json.dumps(row) + "\n")
+    if a.keep:
+        keep_new_projects(fetched, work, Path(a.keep))
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True, exist_ok=True)
     return n_strong
@@ -162,8 +188,9 @@ def cmd_run(a):
     total = strong = 0
     while time.time() < deadline:
         events = take_events(fp.iter_events(serial), a.cap)
-        if not events:
-            break
+        if not events:  # caught up: wait for new uploads instead of ending the run early
+            time.sleep(min(a.poll_seconds, max(0, deadline - time.time())))
+            continue
         strong += scan_batch(a, data, work, events)
         total += len(events)
         serial = events[-1][4]
@@ -314,6 +341,8 @@ def main():
     r.add_argument("--rev", default="")
     r.add_argument("--cap", type=int, default=200, help="most releases handled per batch")
     r.add_argument("--minutes", type=float, default=38, help="keep taking batches until this long has passed")
+    r.add_argument("--poll-seconds", type=int, default=120, help="wait this long when caught up")
+    r.add_argument("--keep", default="", help="directory for 3-day copies of new-project uploads")
     r.add_argument("--max-age-hours", type=float, default=3, help="skip a backlog older than this")
     r.add_argument("--workers", type=int, default=8)
     r.add_argument("--scan-workers", type=int, default=2)
