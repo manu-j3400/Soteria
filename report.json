@@ -34,19 +34,25 @@
    "taken_down": 6
   },
   "2026-12-26": {
-   "releases": 3571,
-   "scanned": 3387,
+   "releases": 3569,
+   "scanned": 3385,
    "strong": 33,
    "unconfirmed": 33,
    "taken_down": 2
   },
   "2026-12-27": {
-   "releases": 2951,
-   "scanned": 2802,
-   "strong": 26,
-   "unconfirmed": 26,
+   "releases": 3741,
+   "scanned": 3553,
+   "strong": 34,
+   "unconfirmed": 34,
    "taken_down": 2,
    "missed": 4
+  },
+  "2026-12-28": {
+   "releases": 2587,
+   "scanned": 2446,
+   "strong": 24,
+   "unconfirmed": 24
   }
  },
  "lists": {
@@ -1020,6 +1026,166 @@
     "name": "pretext",
     "version": "2.60.1.dev20261227124434",
     "day": "2026-12-27"
+   },
+   {
+    "name": "zx-next-unite",
+    "version": "9.8.4",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.46.1",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "alloy-language",
+    "version": "1.5.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b19",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "sudd-skill",
+    "version": "1.19.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "alloy-language",
+    "version": "1.6.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "papyrus-newsroom",
+    "version": "6.64.0.dev2",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1049.0",
+    "day": "2026-12-27"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1053.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "amd-gaia",
+    "version": "0.28.3rc5",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1054.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "pandrator",
+    "version": "0.21.2",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1055.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "dinkster-supervisor",
+    "version": "0.0.20",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "papyrus-newsroom",
+    "version": "6.64.0.dev4",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1056.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1057.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1058.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1059.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "desktop-monkey",
+    "version": "0.25.1",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "metalist",
+    "version": "0.39.2",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "imedoc",
+    "version": "0.12.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "intent-flow",
+    "version": "1.0.15",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "CASSIA",
+    "version": "1.4.3",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "uber-mcp",
+    "version": "0.14.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.987",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.48.2",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.65",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "logicpacks",
+    "version": "1.0.36",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "llmctl-cli",
+    "version": "0.46.0",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.48.3",
+    "day": "2026-12-28"
+   },
+   {
+    "name": "mailbench",
+    "version": "0.6.13",
+    "day": "2026-12-28"
    }
   ],
   "reviewed_benign": []
