@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: pypi-watch-data
@@ -20,7 +21,7 @@ jobs:
   scan:
     if: github.repository == 'manu-j3400/Soteria'
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
 
@@ -38,10 +39,14 @@ jobs:
             git -C "$RUNNER_TEMP/data" rm -rf -q .
           fi
 
+      - name: Note start time
+        run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
+
       - name: Scan new uploads
         run: |
           python3 -I backend/eval_pypi/watch_pypi.py run \
-            --data "$RUNNER_TEMP/data" --work "$RUNNER_TEMP/pkgs" --rev "${GITHUB_SHA::7}"
+            --data "$RUNNER_TEMP/data" --work "$RUNNER_TEMP/pkgs" --keep "$RUNNER_TEMP/keep" \
+            --rev "${GITHUB_SHA::7}"
 
       - name: Save results
         run: |
@@ -51,3 +56,28 @@ jobs:
           git -c user.name="Manu Jawahar" -c user.email="79956191+manu-j3400@users.noreply.github.com" \
             commit -q -m "watch: $(date -u +%Y-%m-%dT%H:%M)Z"
           git push -q origin HEAD:watch-data
+
+      # Copies of brand-new projects' .py files, so a missed package can be studied after PyPI
+      # removes it. A private artifact that expires in 3 days; never committed to the repo.
+      - name: Keep new-project uploads for 3 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-uploads-${{ github.run_id }}
+          path: ${{ runner.temp }}/keep
+          retention-days: 3
+          if-no-files-found: ignore
+
+      # GitHub often skips hourly schedules, so each run starts the next one. The 20-minute
+      # check stops a run that crashed right away from re-triggering itself in a loop;
+      # the hourly schedule then restarts the chain.
+      - name: Start the next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ $(( $(date +%s) - ${STARTED:-0} )) -ge 1200 ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/pypi-watch.yml/dispatches" -f ref=main
+          else
+            echo "run ended early; leaving the next start to the hourly schedule"
+          fi

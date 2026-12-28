@@ -84,3 +84,23 @@ def test_summary_reports_scan_delay_and_gaps():
     s["gaps"] = [{"at": "2026-12-24T10:00+00:00", "skipped_events": 5000, "oldest_age_h": 72.0}]
     md = w.render(s, 14)
     assert "median 50 min" in md and "5000 events" in md
+
+
+def test_keep_new_projects_copies_only_small_new_project_py_files(tmp_path):
+    import tarfile
+
+    work, keep = tmp_path / "work", tmp_path / "keep"
+    for name, text in (("newpkg", "print(1)"), ("oldpkg", "print(2)"), ("bigpkg", "x" * 2000)):
+        d = work / name / "1.0"
+        d.mkdir(parents=True)
+        (d / "setup.py").write_text(text)
+        (d / "README.md").write_text("not python")
+    fetched = [{"name": "NewPkg", "version": "1.0", "path": "newpkg/1.0", "status": "ok", "new_project": True},
+               {"name": "oldpkg", "version": "1.0", "path": "oldpkg/1.0", "status": "ok", "new_project": False},
+               {"name": "bigpkg", "version": "1.0", "path": "bigpkg/1.0", "status": "ok", "new_project": True},
+               {"name": "gone", "version": "1.0", "path": "gone/1.0", "status": "unavailable", "new_project": True}]
+    w.keep_new_projects(fetched, work, keep, per_release=1000)
+    files = sorted(p.name for p in keep.iterdir())
+    assert files == ["newpkg__1.0.tar.gz"]
+    with tarfile.open(keep / files[0]) as tf:
+        assert tf.getnames() == ["setup.py"]  # .py only, never the README
