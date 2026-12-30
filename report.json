@@ -27,8 +27,8 @@
    "taken_down": 2
   },
   "2026-12-25": {
-   "releases": 4212,
-   "scanned": 3968,
+   "releases": 4196,
+   "scanned": 3952,
    "strong": 30,
    "unconfirmed": 30,
    "taken_down": 6
@@ -56,14 +56,50 @@
    "taken_down": 2
   },
   "2026-12-29": {
-   "releases": 10590,
-   "scanned": 9571,
-   "strong": 105,
-   "unconfirmed": 105
+   "releases": 14939,
+   "scanned": 13520,
+   "strong": 137,
+   "unconfirmed": 136,
+   "caught": 1,
+   "missed": 12
+  },
+  "2026-12-30": {
+   "releases": 10073,
+   "scanned": 9255,
+   "strong": 83,
+   "unconfirmed": 79,
+   "missed": 9,
+   "caught": 4
   }
  },
  "lists": {
-  "caught": [],
+  "caught": [
+   {
+    "name": "real-useragent",
+    "version": "1.1.7",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "recursiveai",
+    "version": "99.0.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "tenpureto",
+    "version": "99.0.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "recursive-common",
+    "version": "99.0.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "recursiveai-cli",
+    "version": "99.0.0",
+    "day": "2026-12-30"
+   }
+  ],
   "missed": [
    {
     "name": "centaur-sdk-py",
@@ -84,6 +120,111 @@
     "name": "centaur-sdk-py",
     "version": "1.0.2",
     "day": "2026-12-27"
+   },
+   {
+    "name": "mcp-duckduckgo-kit",
+    "version": "1.0.0",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-fetch-kit",
+    "version": "1.0.0",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-git-kit",
+    "version": "1.0.0",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-time-kit",
+    "version": "1.0.0",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-duckduckgo-kit",
+    "version": "1.0.1",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-fetch-kit",
+    "version": "1.0.1",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-git-kit",
+    "version": "1.0.1",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-time-kit",
+    "version": "1.0.1",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-duckduckgo-kit",
+    "version": "1.0.2",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-fetch-kit",
+    "version": "1.0.2",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-git-kit",
+    "version": "1.0.2",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-time-kit",
+    "version": "1.0.2",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "fastfetch",
+    "version": "0.1.3",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "reelpull",
+    "version": "0.1.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "userhunt",
+    "version": "0.1.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "reelpull",
+    "version": "0.1.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "userhunt",
+    "version": "0.1.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "fastfetch",
+    "version": "0.1.8",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "reelpull",
+    "version": "0.1.2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "userhunt",
+    "version": "0.1.2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "neofetch",
+    "version": "0.1.8",
+    "day": "2026-12-30"
    }
   ],
   "taken_down": [
@@ -1730,11 +1871,6 @@
     "day": "2026-12-29"
    },
    {
-    "name": "real-useragent",
-    "version": "1.1.7",
-    "day": "2026-12-29"
-   },
-   {
     "name": "openspeechapi",
     "version": "0.9.0a58",
     "day": "2026-12-29"
@@ -1858,6 +1994,561 @@
     "name": "cyberxyz-scanner",
     "version": "1.4.110",
     "day": "2026-12-29"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.73",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.29.1rc9",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-fingerprints",
+    "version": "1.6.11",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-fingerprints",
+    "version": "1.6.12",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "bloody-jupyter",
+    "version": "0.3.4",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "tzero-mcp",
+    "version": "12.4.8",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "voicelabel",
+    "version": "0.1.1",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mscbox",
+    "version": "0.2.0",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.51.6",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "mcp-fingerprints",
+    "version": "1.6.13",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "rapidon",
+    "version": "2027.1.0.1",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "autopwn-suite",
+    "version": "2.14.0",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "metalist",
+    "version": "0.39.4",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "dlthub-snowflake",
+    "version": "0.0.6a1",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "rapidon",
+    "version": "2027.1.0.2",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "kptn",
+    "version": "0.4.0",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "kptn",
+    "version": "0.4.1",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "kptn",
+    "version": "0.4.5",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "cct-cli",
+    "version": "1.0.5a1",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "daecore",
+    "version": "0.3.16",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "cyberxyz-scanner",
+    "version": "1.4.111",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "amd-gaia",
+    "version": "0.28.3rc10",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "runlab-client",
+    "version": "0.4.24",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.2",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "rapidon",
+    "version": "2027.1.0.3",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "gnosis-air",
+    "version": "0.3.19",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "rapidon",
+    "version": "2027.1.0.4",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "alice-agent",
+    "version": "1.13.0",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "HXScope",
+    "version": "0.1.2",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "saferelay",
+    "version": "3.7.4",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "cyberxyz-scanner",
+    "version": "1.4.112",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.3",
+    "day": "2026-12-29"
+   },
+   {
+    "name": "dagster-community-components-cli",
+    "version": "0.8.18",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "oragon",
+    "version": "0.1.18",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "pipenv",
+    "version": "2026.20.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "stopframe",
+    "version": "0.1.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.4",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "piceli",
+    "version": "0.150.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "PyJSG",
+    "version": "0.13.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "brumare",
+    "version": "3.10.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "standardenvs",
+    "version": "0.2.13",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "imedoc",
+    "version": "0.14.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "py-solc-x",
+    "version": "2.2.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "eniyan",
+    "version": "0.13.5",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "rapid-mlx",
+    "version": "1.2.6",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "pipenv",
+    "version": "2026.20.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "sifony",
+    "version": "0.2.2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "spellwarden",
+    "version": "2.0.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "passagemath-bootstrap",
+    "version": "10.8.18rc2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "alice-agent",
+    "version": "1.15.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.75",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "brumare",
+    "version": "3.10.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "nexuscompute-sdk",
+    "version": "2.4.30",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "brumare",
+    "version": "3.10.2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.76",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "skilltotal",
+    "version": "1.77.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "imedoc",
+    "version": "0.15.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "brumare",
+    "version": "3.10.3",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "memu-cli",
+    "version": "0.11.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "magehand",
+    "version": "0.97.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "dlthub-client",
+    "version": "0.33.3",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "wpsecscan",
+    "version": "2.9.2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc3",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "openlogfire",
+    "version": "0.6.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "memu-cli",
+    "version": "0.11.1b1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "pipenv",
+    "version": "2026.20.2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "stopframe",
+    "version": "0.1.2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "teseu",
+    "version": "0.1.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "pipenv",
+    "version": "2026.20.3",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "konduktor-nightly",
+    "version": "0.1.0.dev20261230103939",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b27",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.77",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "praetorian-cli",
+    "version": "2.7.4",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.78",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.79",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.80",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.5",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "datatailr",
+    "version": "0.2.35",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc4",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "datatailr",
+    "version": "0.2.36",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc5",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "shipmyapp",
+    "version": "1.0.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "oragon",
+    "version": "0.1.19",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "loopx",
+    "version": "2.4.10",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "logicpacks",
+    "version": "1.0.46",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "amd-gaia",
+    "version": "0.28.3rc12",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "shellscripts",
+    "version": "0.29.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "hobkin",
+    "version": "2026.12.30",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "testzeus-hercules",
+    "version": "2.3.3",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.6",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "pretext",
+    "version": "2.60.1.dev20261230134436",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "snepkit",
+    "version": "0.3.327",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "mindvest-atlas",
+    "version": "0.132.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "connectonion",
+    "version": "1.9.9a13",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "arxyne",
+    "version": "0.21.4",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "mscbox",
+    "version": "0.3.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "polygenic-pgx",
+    "version": "3.0.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.7",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "mahanai",
+    "version": "10.1.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "chuskybrowser",
+    "version": "1.29.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "testzeus-hercules",
+    "version": "2.3.4",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "clearcote",
+    "version": "0.84.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc6",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "wexample-wex-addon-dev-javascript",
+    "version": "8.17.5",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "reel-lens-mcp",
+    "version": "0.6.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "cyberxyz-scanner",
+    "version": "1.4.113",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "cyberxyz-scanner",
+    "version": "1.4.114",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "BORIS",
+    "version": "10.0.5",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "passagemath-conf",
+    "version": "10.8.18rc2",
+    "day": "2026-12-30"
    }
   ],
   "reviewed_benign": []
