@@ -1667,3 +1667,481 @@
 {"name": "git-inbox", "version": "0.2.1", "ts": 1798597576, "serial": 45954307, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 22, "n_bad": 0, "rules": {}, "strong": false}
 {"name": "cueapril", "version": "1.2.2", "ts": 1798597585, "serial": 45954310, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
 {"name": "agentrail-python", "version": "0.7.0", "ts": 1798597598, "serial": 45954313, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "agent-teams", "version": "1.1.12", "ts": 1798597605, "serial": 45954316, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 62, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "triplify", "version": "0.3.35", "ts": 1798597608, "serial": 45954319, "lag_min": 3, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "agent-breakpoint", "version": "0.1.0", "ts": 1798597616, "serial": 45954325, "lag_min": 3, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 53, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ha-mcp-dev", "version": "10.0.2.dev4308", "ts": 1798597632, "serial": 45954331, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 882, "n_bad": 65, "rules": {}, "strong": false}
+{"name": "chewcw-skill-msg", "version": "1.5.1", "ts": 1798597635, "serial": 45954333, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gl-observability-binary", "version": "0.6.1", "ts": 1798597635, "serial": 45954336, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "alpha2-host", "version": "0.14.0", "ts": 1798597638, "serial": 45954339, "lag_min": 2, "new_project": false, "status": "too_big", "rev": "c6fe2fb"}
+{"name": "novafabric", "version": "0.128.0", "ts": 1798597640, "serial": 45954341, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1588, "n_bad": 3, "rules": {"exfil_env_via_param": 1}, "strong": false}
+{"name": "sincpro-framework", "version": "3.67.3", "ts": 1798597647, "serial": 45954346, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 960, "n_bad": 133, "rules": {}, "strong": false}
+{"name": "alpha2", "version": "0.14.0", "ts": 1798597650, "serial": 45954350, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 28, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "riemannion-fast", "version": "0.1.0.post1", "ts": 1798597667, "serial": 45954356, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ildan-memforge", "version": "3.1.1", "ts": 1798597671, "serial": 45954359, "lag_min": 2, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "livingproof-evaluator", "version": "4.5.12", "ts": 1798597672, "serial": 45954361, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "federal-figures-by-year", "version": "0.2.1", "ts": 1798597683, "serial": 45954367, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "cannonball-eos", "version": "0.1.7", "ts": 1798597686, "serial": 45954370, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sprigrun", "version": "0.1.0a1", "ts": 1798597687, "serial": 45954373, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "py-solc-x", "version": "2.2.0", "ts": 1798597688, "serial": 45954375, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {"remote_cmd_exec": 1}, "strong": true, "findings": [{"rule": "remote_cmd_exec", "file": "py_solc_x-2.2.0/solcx/install.py", "line": 790}]}
+{"name": "thinqos", "version": "3.9.6", "ts": 1798597696, "serial": 45954379, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "model-pin-check", "version": "0.11.5", "ts": 1798597698, "serial": 45954382, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "proxydoc", "version": "0.9.0", "ts": 1798597701, "serial": 45954385, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "proxydoc", "version": "0.9.0", "ts": 1798597702, "serial": 45954387, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "us-payroll-rates", "version": "0.1.7", "ts": 1798597706, "serial": 45954388, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "baiducloud-python-sdk-apm", "version": "0.0.4", "ts": 1798597710, "serial": 45954391, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 409, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "global-open-sdk-python", "version": "1.7.11", "ts": 1798597711, "serial": 45954393, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 849, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "rhoella", "version": "0.3.69", "ts": 1798597712, "serial": 45954397, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 11, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "nextcloud-client", "version": "0.298.0", "ts": 1798597714, "serial": 45954400, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 40, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "nextcloud-mcp-server", "version": "0.298.0", "ts": 1798597717, "serial": 45954405, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 257, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sct-python", "version": "0.1.0a4", "ts": 1798597719, "serial": 45954409, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 26, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "treegov", "version": "1.0.0rc12", "ts": 1798597740, "serial": 45954422, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 95, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-db2", "version": "0.13.0", "ts": 1798597743, "serial": 45954425, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-bigquery", "version": "0.13.0", "ts": 1798597745, "serial": 45954427, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "lncrawl-sourcelib", "version": "0.6.2", "ts": 1798597745, "serial": 45954429, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 51, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-databricks", "version": "0.13.0", "ts": 1798597751, "serial": 45954437, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-core", "version": "0.13.0", "ts": 1798597752, "serial": 45954442, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 367, "n_bad": 90, "rules": {}, "strong": false}
+{"name": "vertebra-server", "version": "0.13.0", "ts": 1798597757, "serial": 45954453, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 563, "n_bad": 164, "rules": {"decoded_exec": 2}, "strong": false}
+{"name": "stop-authority", "version": "0.2.5", "ts": 1798597760, "serial": 45954463, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-bigquery", "version": "0.13.0", "ts": 1798597768, "serial": 45954485, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-db2", "version": "0.13.0", "ts": 1798597769, "serial": 45954486, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-server", "version": "0.13.0", "ts": 1798597769, "serial": 45954487, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 563, "n_bad": 164, "rules": {"decoded_exec": 2}, "strong": false}
+{"name": "vertebra-core", "version": "0.13.0", "ts": 1798597769, "serial": 45954489, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 367, "n_bad": 90, "rules": {}, "strong": false}
+{"name": "vertebra-bundler", "version": "0.13.0", "ts": 1798597772, "serial": 45954491, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-databricks", "version": "0.13.0", "ts": 1798597773, "serial": 45954493, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "open-agent-control-panel", "version": "0.26.0", "ts": 1798597778, "serial": 45954506, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "senselab-worker", "version": "2.0.0.dev35", "ts": 1798597793, "serial": 45954552, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 24, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gl-observability-binary", "version": "0.6.1", "ts": 1798597800, "serial": 45954581, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "weightsweep", "version": "0.6.0", "ts": 1798597802, "serial": 45954587, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "senselab-core", "version": "2.0.0.dev35", "ts": 1798597809, "serial": 45954606, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 251, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vided", "version": "0.1.72", "ts": 1798597811, "serial": 45954618, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 37, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-bundler", "version": "0.13.0", "ts": 1798597814, "serial": 45954626, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-bigquery", "version": "0.13.0", "ts": 1798597814, "serial": 45954627, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-databricks", "version": "0.13.0", "ts": 1798597814, "serial": 45954628, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-server", "version": "0.13.0", "ts": 1798597814, "serial": 45954629, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 563, "n_bad": 164, "rules": {"decoded_exec": 2}, "strong": false}
+{"name": "vertebra-core", "version": "0.13.0", "ts": 1798597815, "serial": 45954630, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 367, "n_bad": 90, "rules": {}, "strong": false}
+{"name": "senselab", "version": "2.0.0.dev35", "ts": 1798597824, "serial": 45954653, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 385, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "obsidian-knowledge", "version": "3.30.56", "ts": 1798597842, "serial": 45954699, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 149, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "vertebra-core", "version": "0.13.0", "ts": 1798597846, "serial": 45954710, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 930, "n_bad": 254, "rules": {"decoded_exec": 2}, "strong": false}
+{"name": "vertebra-bundler", "version": "0.13.0", "ts": 1798597847, "serial": 45954711, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-bigquery", "version": "0.13.0", "ts": 1798597847, "serial": 45954712, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "cinder-ai", "version": "0.1.0a3", "ts": 1798597847, "serial": 45954713, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-server", "version": "0.13.0", "ts": 1798597848, "serial": 45954716, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 563, "n_bad": 164, "rules": {"decoded_exec": 2}, "strong": false}
+{"name": "vertebra-duckdb", "version": "0.13.0", "ts": 1798597869, "serial": 45954736, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "dualbootdoc", "version": "0.8.0", "ts": 1798597870, "serial": 45954738, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-server", "version": "0.13.0", "ts": 1798597870, "serial": 45954740, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 563, "n_bad": 164, "rules": {"decoded_exec": 2}, "strong": false}
+{"name": "kestrel-sovereign", "version": "0.70.1", "ts": 1798597870, "serial": 45954741, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "plainkitbin-statements", "version": "1.1.0", "ts": 1798597876, "serial": 45954747, "lag_min": 2, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "outlook-graph-mcp", "version": "1.39.2", "ts": 1798597888, "serial": 45954759, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 93, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dbx-tools-node-runtime", "version": "0.11.110", "ts": 1798597889, "serial": 45954763, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "financial-mcp-server", "version": "0.1.16", "ts": 1798597895, "serial": 45954771, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "beatapi-kling-4-5", "version": "0.1.0", "ts": 1798597899, "serial": 45954777, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vbp-bid-common", "version": "0.9.8", "ts": 1798597899, "serial": 45954779, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 34, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mindthedragons", "version": "0.3.1", "ts": 1798597902, "serial": 45954784, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "histomicsui", "version": "1.8.1.dev119", "ts": 1798597905, "serial": 45954788, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 18, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "histomicsui", "version": "1.8.1.dev119", "ts": 1798597906, "serial": 45954790, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 18, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-duckdb", "version": "0.13.0", "ts": 1798597904, "serial": 45954791, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "dbx-tools-graphiti", "version": "0.11.110", "ts": 1798597915, "serial": 45954795, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 61, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-mongodb", "version": "0.13.0", "ts": 1798597914, "serial": 45954797, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "ipref", "version": "0.4.0", "ts": 1798597916, "serial": 45954801, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "prompty", "version": "2.2.0", "ts": 1798597922, "serial": 45954809, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 230, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "logoxide", "version": "0.1.3", "ts": 1798597922, "serial": 45954811, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-mssql", "version": "0.13.0", "ts": 1798597925, "serial": 45954818, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-mysql", "version": "0.13.0", "ts": 1798597927, "serial": 45954824, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "aspose-diagram-foss", "version": "26.12.0", "ts": 1798597930, "serial": 45954831, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 495, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "beatapi-happywan", "version": "0.1.0", "ts": 1798597937, "serial": 45954851, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-oracle", "version": "0.13.0", "ts": 1798597940, "serial": 45954867, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "unidl", "version": "3.0.6", "ts": 1798597945, "serial": 45954884, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 290, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sarj-python-lint", "version": "1.770.0", "ts": 1798597947, "serial": 45954894, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 616, "n_bad": 195, "rules": {}, "strong": false}
+{"name": "a11y-toolkit", "version": "5.93.17", "ts": 1798597953, "serial": 45954916, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "vertebra-postgres", "version": "0.13.0", "ts": 1798597972, "serial": 45954962, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-mysql", "version": "0.13.0", "ts": 1798597971, "serial": 45954964, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-oracle", "version": "0.13.0", "ts": 1798597972, "serial": 45954965, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-mssql", "version": "0.13.0", "ts": 1798597973, "serial": 45954966, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-mongodb", "version": "0.13.0", "ts": 1798597973, "serial": 45954968, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "camouwolf", "version": "0.3.0.dev1", "ts": 1798597981, "serial": 45954990, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "orylunex", "version": "0.2.2", "ts": 1798597982, "serial": 45954995, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 251, "n_bad": 4, "rules": {}, "strong": false}
+{"name": "odoo-addon-account-financial-report", "version": "18.0.1.4.33.3", "ts": 1798597989, "serial": 45955016, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 32, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "odoo-addon-account-financial-report", "version": "19.0.1.0.2.1", "ts": 1798597992, "serial": 45955026, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 32, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-postgres", "version": "0.13.0", "ts": 1798598019, "serial": 45955080, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "hey-agent", "version": "1.3.0", "ts": 1798598023, "serial": 45955082, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 66, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "kywy", "version": "3.0.4rc1", "ts": 1798598023, "serial": 45955084, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 56, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-postgres", "version": "0.13.0", "ts": 1798598028, "serial": 45955090, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "kawapythonserver", "version": "3.0.4rc1", "ts": 1798598035, "serial": 45955094, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 41, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-postgres", "version": "0.13.0", "ts": 1798598035, "serial": 45955096, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-postgres", "version": "0.13.0", "ts": 1798598037, "serial": 45955097, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598040, "serial": 45955099, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-postgres", "version": "0.13.0", "ts": 1798598040, "serial": 45955101, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-postgres", "version": "0.13.0", "ts": 1798598042, "serial": 45955103, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598043, "serial": 45955104, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "kawa-dsl", "version": "3.0.4rc1", "ts": 1798598047, "serial": 45955110, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 179, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "vertebra-postgres", "version": "0.13.0", "ts": 1798598050, "serial": 45955115, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598051, "serial": 45955116, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "code-standards", "version": "9.1000.0", "ts": 1798598058, "serial": 45955122, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 217, "n_bad": 94, "rules": {}, "strong": false}
+{"name": "sarj-standards", "version": "9.1000.0", "ts": 1798598060, "serial": 45955125, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598070, "serial": 45955134, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598072, "serial": 45955135, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "skill-pack", "version": "0.62.0", "ts": 1798598074, "serial": 45955140, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 62, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598074, "serial": 45955142, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598077, "serial": 45955149, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598078, "serial": 45955150, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598078, "serial": 45955152, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598078, "serial": 45955153, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598079, "serial": 45955154, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598084, "serial": 45955174, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598086, "serial": 45955175, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598086, "serial": 45955176, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598087, "serial": 45955178, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598086, "serial": 45955179, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598088, "serial": 45955181, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598088, "serial": 45955182, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598088, "serial": 45955183, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598089, "serial": 45955184, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598089, "serial": 45955185, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598092, "serial": 45955193, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598093, "serial": 45955194, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598092, "serial": 45955195, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598093, "serial": 45955196, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598093, "serial": 45955198, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598095, "serial": 45955200, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598095, "serial": 45955201, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "layer", "version": "1.0.203", "ts": 1798598096, "serial": 45955202, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 26, "n_bad": 0, "rules": {"exfil_hostinfo": 2}, "strong": false}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598095, "serial": 45955204, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598095, "serial": 45955205, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598095, "serial": 45955206, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598097, "serial": 45955213, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598098, "serial": 45955214, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598099, "serial": 45955215, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598099, "serial": 45955216, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598099, "serial": 45955217, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598103, "serial": 45955229, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598104, "serial": 45955230, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598104, "serial": 45955231, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598104, "serial": 45955232, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598105, "serial": 45955233, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598105, "serial": 45955234, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598105, "serial": 45955235, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598106, "serial": 45955236, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598107, "serial": 45955239, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598108, "serial": 45955241, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598108, "serial": 45955242, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598108, "serial": 45955243, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598109, "serial": 45955244, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598109, "serial": 45955245, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "toil-radar", "version": "0.5.1", "ts": 1798598112, "serial": 45955252, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598112, "serial": 45955257, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598112, "serial": 45955258, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598113, "serial": 45955259, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598113, "serial": 45955260, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598113, "serial": 45955261, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "yampdf", "version": "0.18.3", "ts": 1798598115, "serial": 45955265, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598117, "serial": 45955272, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598117, "serial": 45955273, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sybase", "version": "0.13.0", "ts": 1798598117, "serial": 45955274, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598117, "serial": 45955275, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598117, "serial": 45955276, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598124, "serial": 45955295, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598125, "serial": 45955296, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598125, "serial": 45955297, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-redis", "version": "0.13.0", "ts": 1798598126, "serial": 45955298, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598127, "serial": 45955300, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598127, "serial": 45955301, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598128, "serial": 45955302, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598129, "serial": 45955303, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598130, "serial": 45955304, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598130, "serial": 45955305, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598132, "serial": 45955309, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598134, "serial": 45955310, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598134, "serial": 45955311, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598136, "serial": 45955314, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598136, "serial": 45955315, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598137, "serial": 45955316, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598138, "serial": 45955317, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598139, "serial": 45955318, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598139, "serial": 45955319, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "odoo-addon-account-ecotax", "version": "19.0.1.1.0.1", "ts": 1798598141, "serial": 45955321, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 15, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598141, "serial": 45955325, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598142, "serial": 45955326, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598143, "serial": 45955327, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598144, "serial": 45955329, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598144, "serial": 45955330, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-sqlite", "version": "0.13.0", "ts": 1798598145, "serial": 45955331, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "loopty", "version": "0.20.0", "ts": 1798598146, "serial": 45955332, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "loopty", "version": "0.20.0", "ts": 1798598147, "serial": 45955336, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 992, "n_bad": 11, "rules": {}, "strong": false}
+{"name": "vertebra-storage", "version": "0.13.0", "ts": 1798598148, "serial": 45955337, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "vertebra-spanner", "version": "0.13.0", "ts": 1798598149, "serial": 45955338, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "letschatty", "version": "0.6.132", "ts": 1798598148, "serial": 45955339, "lag_min": 2, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "beeverforge", "version": "0.4.4", "ts": 1798598161, "serial": 45955355, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 751, "n_bad": 15, "rules": {}, "strong": false}
+{"name": "symphony-harness", "version": "0.0.21", "ts": 1798598170, "serial": 45955364, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 26, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "eth-xmss-vrf", "version": "0.5.0", "ts": 1798598171, "serial": 45955366, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pytest-qgsmith", "version": "0.1.0", "ts": 1798598185, "serial": 45955382, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "qgsmith", "version": "1.0.0", "ts": 1798598186, "serial": 45955386, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 161, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vertebra-valkey", "version": "0.13.0", "ts": 1798598193, "serial": 45955390, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "cang", "version": "2026.12.30.2", "ts": 1798598203, "serial": 45955397, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 29, "n_bad": 3, "rules": {}, "strong": false}
+{"name": "vertebra-valkey", "version": "0.13.0", "ts": 1798598212, "serial": 45955405, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "dagnet", "version": "0.38.1", "ts": 1798598213, "serial": 45955406, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 312, "n_bad": 20, "rules": {}, "strong": false}
+{"name": "misakanet", "version": "3.59.0", "ts": 1798598222, "serial": 45955414, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 56, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "obsidian-knowledge", "version": "3.30.57", "ts": 1798598227, "serial": 45955422, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 149, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "topiary", "version": "6.55.3", "ts": 1798598231, "serial": 45955428, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 116, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "calibrequarry", "version": "5.26.1", "ts": 1798598235, "serial": 45955433, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 120, "n_bad": 27, "rules": {}, "strong": false}
+{"name": "markforge-ai", "version": "2.1.0", "ts": 1798598236, "serial": 45955435, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 29, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "agent-kanban", "version": "0.12.2", "ts": 1798598239, "serial": 45955440, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 83, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "CosmoSim", "version": "3.5.0", "ts": 1798598245, "serial": 45955448, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 32, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "specialagent", "version": "0.77.0", "ts": 1798598257, "serial": 45955463, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sodeyomi", "version": "0.6.0", "ts": 1798598260, "serial": 45955469, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 25, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "symphony-code", "version": "0.0.21", "ts": 1798598274, "serial": 45955487, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 200, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hass-mcp", "version": "0.12.0", "ts": 1798598291, "serial": 45955497, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "moprecont", "version": "1.34.0", "ts": 1798598308, "serial": 45955500, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 106, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "finpii", "version": "0.7.5", "ts": 1798598330, "serial": 45955505, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 32, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "glidergun", "version": "0.9.203", "ts": 1798598345, "serial": 45955508, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 18, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ocotillo-reactive", "version": "0.6.12", "ts": 1798598345, "serial": 45955510, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hol-guard", "version": "3.64.0a63", "ts": 1798598345, "serial": 45955513, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1503, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "magiqa-mcp", "version": "0.2.1", "ts": 1798598347, "serial": 45955516, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "plugin-scanner", "version": "3.64.0a63", "ts": 1798598353, "serial": 45955519, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "textual-widgets", "version": "0.32.4", "ts": 1798598358, "serial": 45955522, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 26, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "odoo-addons-oca-account-invoicing", "version": "20.0.20261229.0", "ts": 1798598358, "serial": 45955524, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "ocotillo-reactive-qt", "version": "0.6.12", "ts": 1798598359, "serial": 45955527, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "parlens", "version": "3.5.2", "ts": 1798598368, "serial": 45955530, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 31, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alibabacloud-promotion20161220", "version": "1.0.0", "ts": 1798598394, "serial": 45955535, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 25, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pyskylight", "version": "2026.12.1", "ts": 1798598399, "serial": 45955538, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alibabacloud-adb20211201", "version": "5.0.0", "ts": 1798598402, "serial": 45955541, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 898, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "kurveclient", "version": "0.2.0", "ts": 1798598415, "serial": 45955544, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "futuretensor", "version": "1.0.2", "ts": 1798598416, "serial": 45955546, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "writers", "version": "1.7.2", "ts": 1798598424, "serial": 45955553, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tokenspeed-futuretensor", "version": "1.0.2", "ts": 1798598428, "serial": 45955556, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mermaid-doc-mcp-server", "version": "0.2.1", "ts": 1798598435, "serial": 45955562, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "machine-learning-safe-json", "version": "1.1.1", "ts": 1798598456, "serial": 45955565, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "filaire", "version": "0.12.0b3", "ts": 1798598461, "serial": 45955568, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 43, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pywasm", "version": "2.2.4", "ts": 1798598473, "serial": 45955573, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 23, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "shadowsongs-kit-py", "version": "0.1.0", "ts": 1798598476, "serial": 45955575, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "ezmsg-lsl", "version": "1.24.0", "ts": 1798598476, "serial": 45955577, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ownersmask", "version": "0.2.1rc1", "ts": 1798598485, "serial": 45955582, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "odoo-addon-agreement", "version": "19.0.2.3.0.3", "ts": 1798598488, "serial": 45955585, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "codeforms", "version": "0.9.1", "ts": 1798598502, "serial": 45955587, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 23, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "odoo-addon-ai-connection", "version": "18.0.1.0.1.1", "ts": 1798598502, "serial": 45955589, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "redteam-eval", "version": "0.1.9", "ts": 1798598505, "serial": 45955592, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hyseed-lineage", "version": "0.1.4", "ts": 1798598506, "serial": 45955595, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 58, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "photonlibpy", "version": "2027.0.0b1", "ts": 1798598512, "serial": 45955597, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 34, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "booktranslate", "version": "1.1.0", "ts": 1798598516, "serial": 45955602, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gd-renderer", "version": "0.1.0", "ts": 1798598519, "serial": 45955605, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 43, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "textual-themes", "version": "0.15.3", "ts": 1798598533, "serial": 45955608, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "asciichem", "version": "1.2.20.7", "ts": 1798598539, "serial": 45955611, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 32, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "magmacrunch", "version": "0.21.0", "ts": 1798598558, "serial": 45955614, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 43, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bibcite-cli", "version": "0.6.14", "ts": 1798598564, "serial": 45955617, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 21, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "jupyterlab-dictation-extension", "version": "1.1.45", "ts": 1798598568, "serial": 45955622, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 27, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cotulenh", "version": "0.1.0", "ts": 1798598572, "serial": 45955625, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "boss-agent-cli", "version": "4.2.26", "ts": 1798598580, "serial": 45955628, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 222, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "meridian-governance-cli", "version": "0.23.1", "ts": 1798598585, "serial": 45955631, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "vcc-token-align", "version": "0.2.6", "ts": 1798598607, "serial": 45955634, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 32, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "agent-skill-assay", "version": "0.1.10", "ts": 1798598606, "serial": 45955636, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 105, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "rimelabs-sdk", "version": "0.1.0a36", "ts": 1798598610, "serial": 45955640, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 50, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "nextop", "version": "0.6.4", "ts": 1798598616, "serial": 45955643, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "nextop", "version": "0.6.4", "ts": 1798598620, "serial": 45955646, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "hgraph", "version": "0.9.45", "ts": 1798598625, "serial": 45955648, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 313, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hgraph-persistence", "version": "0.9.45", "ts": 1798598628, "serial": 45955650, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hgraph-web", "version": "0.9.45", "ts": 1798598630, "serial": 45955655, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hgraph-kafka", "version": "0.9.45", "ts": 1798598633, "serial": 45955662, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "hgraph-analytics", "version": "0.9.45", "ts": 1798598635, "serial": 45955668, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "voidly-verify", "version": "0.2.11", "ts": 1798598638, "serial": 45955674, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "nextop", "version": "0.6.4", "ts": 1798598645, "serial": 45955679, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "sqlload-api", "version": "0.123.3", "ts": 1798598657, "serial": 45955683, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alice-agent", "version": "1.14.0", "ts": 1798598661, "serial": 45955687, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "nextop", "version": "0.6.4", "ts": 1798598663, "serial": 45955689, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alice-agent", "version": "1.14.0", "ts": 1798598663, "serial": 45955690, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 0, "n_bad": 0, "scan_error": "TimeoutError"}
+{"name": "sqlload", "version": "0.123.3", "ts": 1798598667, "serial": 45955692, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sqlload-cli", "version": "0.123.3", "ts": 1798598692, "serial": 45955705, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pycookieparser", "version": "0.0.4", "ts": 1798598721, "serial": 45955712, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mimir-agent", "version": "1.0.0rc51", "ts": 1798598726, "serial": 45955715, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 320, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mimir-cultivate", "version": "1.0.0rc51", "ts": 1798598728, "serial": 45955717, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 127, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mimir-agent", "version": "1.0.0rc51", "ts": 1798598729, "serial": 45955719, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 321, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mimir-cultivate", "version": "1.0.0rc51", "ts": 1798598731, "serial": 45955720, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 127, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "autoware-carla-scenario", "version": "37.3.7", "ts": 1798598736, "serial": 45955721, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 574, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "finnet-core", "version": "0.1.0", "ts": 1798598742, "serial": 45955724, "lag_min": 2, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "loci-rag", "version": "0.12.0", "ts": 1798598746, "serial": 45955728, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 31, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "calmlens", "version": "0.80.0", "ts": 1798598750, "serial": 45955735, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 25, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "erallm-format", "version": "0.3.0", "ts": 1798598751, "serial": 45955737, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "erallm-quant", "version": "0.3.0", "ts": 1798598760, "serial": 45955741, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 99, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pulumi-command", "version": "1.4.0a1798597812", "ts": 1798598762, "serial": 45955744, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "erallm-eval", "version": "0.3.0", "ts": 1798598770, "serial": 45955747, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "lark-parser-language-server", "version": "0.9.1", "ts": 1798598777, "serial": 45955750, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 43, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "erallm", "version": "0.3.0", "ts": 1798598778, "serial": 45955752, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "chaincompiler-market", "version": "0.8.22", "ts": 1798598784, "serial": 45955756, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "livingproof-evaluator-health", "version": "2.3.23", "ts": 1798598799, "serial": 45955759, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 26, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "honeyc", "version": "0.8.22", "ts": 1798598800, "serial": 45955761, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 21, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "daimon-briefing", "version": "0.99.0", "ts": 1798598803, "serial": 45955765, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 162, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "qaechi-parser", "version": "2.16.6", "ts": 1798598804, "serial": 45955767, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 55, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "stl-driver", "version": "37.3.7", "ts": 1798598809, "serial": 45955773, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "awgtools-12v", "version": "1.0.0", "ts": 1798598810, "serial": 45955775, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tai42-channel-web", "version": "24.0.1", "ts": 1798598813, "serial": 45955780, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "rulecatcher", "version": "0.8.22", "ts": 1798598816, "serial": 45955783, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "quillmark", "version": "0.157.0", "ts": 1798598821, "serial": 45955786, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "chaincompiler", "version": "0.8.22", "ts": 1798598832, "serial": 45955791, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "probe-research-cli", "version": "0.1048.0", "ts": 1798598830, "serial": 45955793, "lag_min": 0, "new_project": false, "status": "too_big", "rev": "c6fe2fb"}
+{"name": "rcdesign", "version": "0.7.0", "ts": 1798598840, "serial": 45955800, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "chaincompiler-accc", "version": "0.8.22", "ts": 1798598847, "serial": 45955804, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "probe-research-cli", "version": "0.1048.0", "ts": 1798598851, "serial": 45955807, "lag_min": 0, "new_project": false, "status": "too_big", "rev": "c6fe2fb"}
+{"name": "berea-community", "version": "0.2.0", "ts": 1798598854, "serial": 45955808, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 29, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mindroom", "version": "2026.12.780", "ts": 1798598857, "serial": 45955811, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1916, "n_bad": 371, "rules": {}, "strong": false}
+{"name": "probe-research", "version": "0.1048.0", "ts": 1798598859, "serial": 45955813, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1839, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "corcc", "version": "0.8.22", "ts": 1798598862, "serial": 45955815, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "escola-da-minha-cidade-mcp", "version": "0.11.0", "ts": 1798598863, "serial": 45955818, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "probe-research", "version": "0.1048.0", "ts": 1798598862, "serial": 45955820, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1840, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ventometrics", "version": "0.3.0", "ts": 1798598868, "serial": 45955822, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 24, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "skillchain-compiler", "version": "0.8.22", "ts": 1798598877, "serial": 45955825, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "iasp-build", "version": "0.1.8", "ts": 1798598879, "serial": 45955828, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 33, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "lexicon-kb", "version": "0.6.0", "ts": 1798598888, "serial": 45955831, "lag_min": 2, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "flake8-bugbear", "version": "26.12.30", "ts": 1798598889, "serial": 45955833, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sccc", "version": "0.8.22", "ts": 1798598892, "serial": 45955838, "lag_min": 2, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "mcp-portal-transparencia", "version": "0.23.0", "ts": 1798598900, "serial": 45955841, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 24, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "chainaios", "version": "0.8.22", "ts": 1798598908, "serial": 45955844, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "preco-na-bomba-mcp", "version": "0.16.0", "ts": 1798598915, "serial": 45955847, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "chaincompiler-si", "version": "0.8.22", "ts": 1798598924, "serial": 45955850, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "smartpush", "version": "2.6.42", "ts": 1798598929, "serial": 45955853, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 50, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "scadnano", "version": "0.22.1", "ts": 1798598932, "serial": 45955855, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "siconfi-mcp", "version": "0.11.0", "ts": 1798598935, "serial": 45955858, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 11, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "glyphsteer", "version": "0.8.22", "ts": 1798598941, "serial": 45955863, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "lumos-agent", "version": "0.1.0", "ts": 1798598944, "serial": 45955866, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 11, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "lvmcryo", "version": "0.7.2", "ts": 1798598956, "serial": 45955869, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 13, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "chaincompiler-archetype", "version": "0.8.22", "ts": 1798598957, "serial": 45955871, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "bap-ltd", "version": "1.16.5", "ts": 1798598961, "serial": 45955875, "lag_min": 1, "new_project": false, "status": "too_big", "rev": "c6fe2fb"}
+{"name": "goldenreq", "version": "0.8.22", "ts": 1798598972, "serial": 45955878, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "codestrata", "version": "0.4.1", "ts": 1798598983, "serial": 45955881, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 50, "n_bad": 9, "rules": {}, "strong": false}
+{"name": "personacc", "version": "0.8.22", "ts": 1798598987, "serial": 45955884, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "alizarin", "version": "2.0.0a168", "ts": 1798598986, "serial": 45955886, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin", "version": "2.0.0a168", "ts": 1798598992, "serial": 45955892, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "matcorr", "version": "5.1.1", "ts": 1798598992, "serial": 45955893, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "matcorr", "version": "5.1.1", "ts": 1798598996, "serial": 45955896, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "personapack", "version": "0.8.22", "ts": 1798599003, "serial": 45955900, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "matcorr", "version": "5.1.1", "ts": 1798599002, "serial": 45955902, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "matcorr", "version": "5.1.1", "ts": 1798599005, "serial": 45955905, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "matcorr", "version": "5.1.1", "ts": 1798599008, "serial": 45955907, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "matcorr", "version": "5.1.1", "ts": 1798599011, "serial": 45955909, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "jupyterlab-vscode-icons-extension", "version": "1.2.52", "ts": 1798599012, "serial": 45955910, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "matcorr", "version": "5.1.1", "ts": 1798599014, "serial": 45955914, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "matcorr", "version": "5.1.1", "ts": 1798599018, "serial": 45955916, "lag_min": 2, "new_project": false, "status": "too_big", "rev": "c6fe2fb"}
+{"name": "paper-fetch-mcp", "version": "0.3.0", "ts": 1798599027, "serial": 45955917, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dcc-mcp-freecad", "version": "0.15.0", "ts": 1798599039, "serial": 45955920, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 77, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ouroboros-sentinel", "version": "3.11.1", "ts": 1798599044, "serial": 45955923, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "liger-kernel-nightly", "version": "0.8.7.dev20261230025039", "ts": 1798599046, "serial": 45955928, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 362, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ligandx", "version": "1.0.0", "ts": 1798599050, "serial": 45955931, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pikepdf", "version": "10.20.1", "ts": 1798599049, "serial": 45955934, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 93, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bap-ltd-server", "version": "1.16.5", "ts": 1798599053, "serial": 45955937, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "glidergun", "version": "0.9.204", "ts": 1798599068, "serial": 45955947, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 18, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vork", "version": "0.9.9", "ts": 1798599127, "serial": 45955983, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "pulumi-aws-apigateway", "version": "3.1.0a1798598296", "ts": 1798599128, "serial": 45955985, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "chewcw-work-queue", "version": "1.1.0", "ts": 1798599137, "serial": 45955988, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 12, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trimkit", "version": "0.4.1", "ts": 1798599152, "serial": 45955991, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "yahooquery", "version": "3.8.1", "ts": 1798599158, "serial": 45955996, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 35, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trimkit", "version": "0.4.1", "ts": 1798599160, "serial": 45956000, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "gpuctl-ssh", "version": "0.2.0", "ts": 1798599163, "serial": 45956004, "lag_min": 0, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "trimkit", "version": "0.4.1", "ts": 1798599164, "serial": 45956006, "lag_min": 0, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "gpuctl-ssh", "version": "0.2.0", "ts": 1798599165, "serial": 45956007, "lag_min": 0, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 5, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gpuctl-ssh", "version": "0.3.0", "ts": 1798599175, "serial": 45956010, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-agentobs-opentelemetry-instrumentation-fastapi", "version": "0.1.0b7", "ts": 1798599177, "serial": 45956015, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ascendrsi", "version": "0.9.2", "ts": 1798599176, "serial": 45956017, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 175, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gpuctl-ssh", "version": "0.4.0", "ts": 1798599177, "serial": 45956019, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "gpuctl-ssh", "version": "0.5.0", "ts": 1798599181, "serial": 45956023, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "diff-fvr", "version": "1.3.0", "ts": 1798599182, "serial": 45956026, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-agentobs-opentelemetry-instrumentation-starlette", "version": "0.1.0b7", "ts": 1798599190, "serial": 45956031, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-agentobs-opentelemetry-instrumentation-django", "version": "0.1.0b7", "ts": 1798599197, "serial": 45956035, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tencentcloud-agentobs-opentelemetry-instrumentation-requests", "version": "0.1.0b7", "ts": 1798599206, "serial": 45956039, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dj-cinch", "version": "0.2.1", "ts": 1798599206, "serial": 45956041, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 39, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dj-angles", "version": "0.29.2", "ts": 1798599210, "serial": 45956044, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 43, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "dj-typed-models", "version": "0.1.1", "ts": 1798599211, "serial": 45956047, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "django-new", "version": "0.10.0", "ts": 1798599228, "serial": 45956050, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 17, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sloptrap", "version": "0.1.1", "ts": 1798599244, "serial": 45956053, "lag_min": 1, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "livingproof-sim-gazebo", "version": "2.9.158", "ts": 1798599244, "serial": 45956055, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 24, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "aikito", "version": "1.68.4", "ts": 1798599247, "serial": 45956058, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 139, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pystatistics", "version": "8.2.3", "ts": 1798599254, "serial": 45956061, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 298, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "irbis", "version": "0.0.1", "ts": 1798599259, "serial": 45956067, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-clm", "version": "2.0.0a168", "ts": 1798599273, "serial": 45956077, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-datetime", "version": "2.0.0a168", "ts": 1798599279, "serial": 45956083, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "financial-reports-generated-client", "version": "1.4.250", "ts": 1798599283, "serial": 45956088, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 235, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-filelist", "version": "2.0.0a168", "ts": 1798599284, "serial": 45956091, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "platefox", "version": "0.5.4", "ts": 1798599285, "serial": 45956093, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 149, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-geo", "version": "2.0.0a168", "ts": 1798599290, "serial": 45956100, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-geo", "version": "2.0.0a168", "ts": 1798599292, "serial": 45956103, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-linked-text", "version": "2.0.0a168", "ts": 1798599295, "serial": 45956105, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-pg", "version": "2.0.0a168", "ts": 1798599300, "serial": 45956110, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "emstest", "version": "0.23.0", "ts": 1798599302, "serial": 45956113, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-clm", "version": "2.0.0a168", "ts": 1798599305, "serial": 45956118, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-datetime", "version": "2.0.0a168", "ts": 1798599307, "serial": 45956120, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "alizarin-filelist", "version": "2.0.0a168", "ts": 1798599308, "serial": 45956121, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "bandersnatch", "version": "8.6.1", "ts": 1798599322, "serial": 45956127, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 34, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "zwaan-inference", "version": "0.1.1a1", "ts": 1798599332, "serial": 45956130, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 16, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "operantkit-contingency-py", "version": "0.1.5", "ts": 1798599336, "serial": 45956133, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 54, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "satsgate", "version": "0.19.4", "ts": 1798599343, "serial": 45956136, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 57, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "kater-cli-native", "version": "0.3258545171726609273", "ts": 1798599355, "serial": 45956139, "lag_min": 3, "new_project": false, "status": "no_py", "rev": "c6fe2fb"}
+{"name": "mcp-json-yaml-toml", "version": "1.1.0", "ts": 1798599367, "serial": 45956141, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 46, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "genvarloader", "version": "0.47.0", "ts": 1798599372, "serial": 45956144, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 111, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "metaretrieval", "version": "0.1.0", "ts": 1798599380, "serial": 45956153, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 33, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "valid8tion-x402", "version": "0.9.1", "ts": 1798599397, "serial": 45956158, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "wrgd", "version": "1.16.0", "ts": 1798599402, "serial": 45956161, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 75, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "eustace", "version": "3.27.0", "ts": 1798599407, "serial": 45956166, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 88, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "cannonball-eos", "version": "0.1.8", "ts": 1798599410, "serial": 45956169, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 20, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "wechat-reply", "version": "0.10.0", "ts": 1798599414, "serial": 45956172, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 152, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "jupyterlab-vscode-icons-extension", "version": "1.2.53", "ts": 1798599415, "serial": 45956174, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "crawlora-cbssports", "version": "0.1.0", "ts": 1798599416, "serial": 45956178, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "zwaan-inference-cuda", "version": "0.1.1a1", "ts": 1798599417, "serial": 45956181, "lag_min": 2, "new_project": false, "status": "too_big", "rev": "c6fe2fb"}
+{"name": "kater-cli", "version": "0.2.4561", "ts": 1798599420, "serial": 45956183, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1987, "n_bad": 492, "rules": {}, "strong": false}
+{"name": "fastship", "version": "0.1.52", "ts": 1798599447, "serial": 45956185, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 30, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "csghub-sdk", "version": "0.9.5", "ts": 1798599453, "serial": 45956188, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 51, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "agent-wake", "version": "0.1.17", "ts": 1798599461, "serial": 45956191, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 35, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ohi-sdk", "version": "0.19.4.dev37", "ts": 1798599463, "serial": 45956194, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "litestar-granian", "version": "0.19.0", "ts": 1798599464, "serial": 45956197, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 16, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "vmboot", "version": "0.0.20261230025652", "ts": 1798599470, "serial": 45956200, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 31, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "rgmin", "version": "2.3.3", "ts": 1798599476, "serial": 45956203, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 70, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "sieve-tray", "version": "2.53.0", "ts": 1798599494, "serial": 45956217, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 67, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "codebase-explorer", "version": "4.7.0", "ts": 1798599499, "serial": 45956222, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 70, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "qbt-quant", "version": "0.2.43", "ts": 1798599505, "serial": 45956229, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 101, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "visgrep", "version": "0.2.0", "ts": 1798599515, "serial": 45956238, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "glintmail", "version": "0.19.6", "ts": 1798599521, "serial": 45956241, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "subhue", "version": "0.1.18", "ts": 1798599535, "serial": 45956244, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 95, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "django-unicorn", "version": "0.70.0", "ts": 1798599545, "serial": 45956247, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 92, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "rdp-kit-server", "version": "20261230.2", "ts": 1798599567, "serial": 45956250, "lag_min": 3, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 33, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "servicetrees", "version": "0.10.5", "ts": 1798599589, "serial": 45956255, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 341, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "obsidian-knowledge", "version": "3.30.58", "ts": 1798599627, "serial": 45956257, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 153, "n_bad": 2, "rules": {}, "strong": false}
+{"name": "civ6-turn-announcer", "version": "0.8.1", "ts": 1798599634, "serial": 45956260, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 3, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "nextx-sdk", "version": "0.5.2", "ts": 1798599643, "serial": 45956263, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1948, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "metaclass-registry", "version": "0.5.6", "ts": 1798599660, "serial": 45956267, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 15, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "rdp-kit-client", "version": "20261230.2", "ts": 1798599660, "serial": 45956270, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 22, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pythonpatterndesign", "version": "0.1.0", "ts": 1798599666, "serial": 45956275, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 44, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ezmsg-kinematics", "version": "0.4.0", "ts": 1798599674, "serial": 45956281, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 10, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "verifiers", "version": "0.5.3.dev19", "ts": 1798599673, "serial": 45956283, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 198, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "camoureq", "version": "0.1.0b1", "ts": 1798599680, "serial": 45956287, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 19, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "jax-iopddl", "version": "0.1.0rc11", "ts": 1798599680, "serial": 45956289, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 16, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "linq-python", "version": "0.82.1", "ts": 1798599681, "serial": 45956291, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 266, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "open-decomp-library", "version": "0.5.37", "ts": 1798599683, "serial": 45956295, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 39, "n_bad": 1, "rules": {}, "strong": false}
+{"name": "vllm-sr", "version": "0.6.0.dev20261230002741", "ts": 1798599721, "serial": 45956300, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 299, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "tatolab-sdk", "version": "0.73.188", "ts": 1798599723, "serial": 45956302, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 86, "n_bad": 16, "rules": {}, "strong": false}
+{"name": "khmer-voice", "version": "0.3.0", "ts": 1798599741, "serial": 45956308, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 14, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "qaechi-eval", "version": "0.1.0", "ts": 1798599746, "serial": 45956311, "lag_min": 3, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 8, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pulumi-pulumiservice", "version": "1.13.0a1798598949", "ts": 1798599748, "serial": 45956314, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 119, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "claimfeed", "version": "0.1.0", "ts": 1798599755, "serial": 45956319, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ascendrsi", "version": "0.9.3", "ts": 1798599768, "serial": 45956322, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 175, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "qgnet-proxy", "version": "0.1.0", "ts": 1798599773, "serial": 45956327, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "polaris-oid4vp", "version": "1.5.2", "ts": 1798599781, "serial": 45956330, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 16, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "asynch", "version": "0.4.2", "ts": 1798599783, "serial": 45956334, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 26, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "wardreeve-client", "version": "1.0.0b3", "ts": 1798599788, "serial": 45956338, "lag_min": 2, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ezmsg-learn", "version": "1.20.0", "ts": 1798599803, "serial": 45956349, "lag_min": 2, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 40, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "letschatty", "version": "0.6.133", "ts": 1798599803, "serial": 45956352, "lag_min": 2, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "mureka-mcp", "version": "1.0.0", "ts": 1798599817, "serial": 45956362, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 2, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "ocotillo-scheme", "version": "0.16.5", "ts": 1798599818, "serial": 45956366, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 156, "n_bad": 0, "rules": {"decoded_exec": 2}, "strong": false}
+{"name": "agent-breakpoint", "version": "0.1.1", "ts": 1798599823, "serial": 45956370, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 53, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "keyswap-dev", "version": "0.1.0", "ts": 1798599835, "serial": 45956382, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "guards-md", "version": "1.3.1", "ts": 1798599838, "serial": 45956386, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "micropie", "version": "0.33", "ts": 1798599842, "serial": 45956390, "lag_min": 1, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "bobby-browser", "version": "0.30.0", "ts": 1798599845, "serial": 45956395, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 6, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "guardrails-md", "version": "1.3.1", "ts": 1798599846, "serial": 45956397, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mcp-guards", "version": "1.3.1", "ts": 1798599847, "serial": 45956404, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "mcp-guardrails-md", "version": "1.3.1", "ts": 1798599850, "serial": 45956410, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "guards-mcp", "version": "1.3.1", "ts": 1798599852, "serial": 45956416, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "guardrails-md-mcp", "version": "1.3.1", "ts": 1798599854, "serial": 45956422, "lag_min": 1, "new_project": true, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "guards-core", "version": "1.3.1", "ts": 1798599858, "serial": 45956427, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "guards-cli", "version": "1.3.1", "ts": 1798599860, "serial": 45956431, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "guardrails-core", "version": "1.3.1", "ts": 1798599862, "serial": 45956435, "lag_min": 1, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 1, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "quickhouse", "version": "0.25.1", "ts": 1798599879, "serial": 45956441, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 7, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "atestas", "version": "0.1.1", "ts": 1798599887, "serial": 45956446, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 9, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "pyquickbase", "version": "1.10.0", "ts": 1798599888, "serial": 45956448, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
+{"name": "wmill", "version": "1.923.0", "ts": 1798599897, "serial": 45956452, "lag_min": 0, "new_project": false, "status": "ok", "rev": "c6fe2fb", "n_py": 4, "n_bad": 0, "rules": {}, "strong": false}
+{"name": "lsquare", "version": "0.2.0b13", "ts": 1798599899, "serial": 45956455, "lag_min": 0, "new_project": false, "status": "unavailable", "rev": "c6fe2fb"}
