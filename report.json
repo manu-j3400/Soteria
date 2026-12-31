@@ -56,20 +56,28 @@
    "taken_down": 2
   },
   "2026-12-29": {
-   "releases": 14939,
-   "scanned": 13520,
+   "releases": 14935,
+   "scanned": 13517,
    "strong": 137,
    "unconfirmed": 136,
    "caught": 1,
    "missed": 12
   },
   "2026-12-30": {
-   "releases": 10073,
-   "scanned": 9255,
-   "strong": 83,
-   "unconfirmed": 79,
-   "missed": 9,
-   "caught": 4
+   "releases": 14110,
+   "scanned": 12943,
+   "strong": 123,
+   "unconfirmed": 116,
+   "missed": 19,
+   "caught": 7
+  },
+  "2026-12-31": {
+   "releases": 10855,
+   "scanned": 9816,
+   "strong": 84,
+   "unconfirmed": 81,
+   "missed": 18,
+   "caught": 3
   }
  },
  "lists": {
@@ -98,6 +106,36 @@
     "name": "recursiveai-cli",
     "version": "99.0.0",
     "day": "2026-12-30"
+   },
+   {
+    "name": "ishanx-helper",
+    "version": "1.0.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "ishanx-helper",
+    "version": "1.0.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "ishanx-helper",
+    "version": "1.0.3",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "machine-learning-safe-json",
+    "version": "1.1.2",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "ankitx-helper",
+    "version": "1.0.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "ankitx-helper",
+    "version": "1.0.1",
+    "day": "2026-12-31"
    }
   ],
   "missed": [
@@ -225,6 +263,146 @@
     "name": "neofetch",
     "version": "0.1.8",
     "day": "2026-12-30"
+   },
+   {
+    "name": "ishanx-helper",
+    "version": "1.0.2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "metamask-mcp",
+    "version": "0.1.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "metamask_mcp",
+    "version": "0.1.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "phantom_mcp",
+    "version": "0.1.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "okx_mcp",
+    "version": "0.1.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "rabby_mcp",
+    "version": "0.1.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "metamask_wallet_mcp",
+    "version": "0.2.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "phantom_wallet_mcp",
+    "version": "0.2.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "okx_wallet_mcp",
+    "version": "0.2.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "wallet_tools_mcp",
+    "version": "0.2.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "evm_wallet_mcp",
+    "version": "0.3.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "mcp_wallet_kit",
+    "version": "0.3.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "evm_mcp",
+    "version": "0.3.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "mcp_wallet",
+    "version": "0.3.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "chain_wallet_mcp",
+    "version": "0.1.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "trustwallet_mcp",
+    "version": "0.1.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "coinbase_mcp",
+    "version": "0.1.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "chain_wallet_mcp",
+    "version": "0.2.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "trustwallet_mcp",
+    "version": "0.2.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "coinbase_mcp",
+    "version": "0.2.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "chain_wallet_mcp",
+    "version": "0.3.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "trustwallet_mcp",
+    "version": "0.3.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "coinbase_mcp",
+    "version": "0.3.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "chain_wallet_mcp",
+    "version": "0.4.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "trustwallet_mcp",
+    "version": "0.4.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "coinbase_mcp",
+    "version": "0.4.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "hbhelper",
+    "version": "0.3.6",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "litespan",
+    "version": "2.4.7",
+    "day": "2026-12-31"
    }
   ],
   "taken_down": [
@@ -2549,6 +2727,596 @@
     "name": "passagemath-conf",
     "version": "10.8.18rc2",
     "day": "2026-12-30"
+   },
+   {
+    "name": "spooling",
+    "version": "0.4.2",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "whole-body-compute",
+    "version": "0.1.30",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "cyberxyz-scanner",
+    "version": "1.4.115",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "opentrain-cli",
+    "version": "0.4.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.996",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc7",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "runlab-client",
+    "version": "0.4.25",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.8",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "desktop-monkey",
+    "version": "0.26.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "agentknit",
+    "version": "0.1072.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc8",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b28",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "wexample-wex-addon-dev-javascript",
+    "version": "8.17.6",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc9",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "muse-cli",
+    "version": "0.3.40",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "burnmeter",
+    "version": "0.3.10",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "muse-cli",
+    "version": "0.3.41",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "anton-agent",
+    "version": "2.26.12.30.1rc10",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "imagen-cli",
+    "version": "0.1.45",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b29",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "piceli",
+    "version": "0.151.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "thothctl",
+    "version": "0.38.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "skilltotal",
+    "version": "1.77.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "llmctl-cli",
+    "version": "0.47.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "spellwarden",
+    "version": "2.1.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "Nuitka",
+    "version": "4.5",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "dartlab",
+    "version": "0.12.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "burnmeter",
+    "version": "0.3.11",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "mcp-fingerprints",
+    "version": "1.7.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "runlab-client",
+    "version": "0.5.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.52.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "infera-sec",
+    "version": "5.5.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.998",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "arctis-sound-manager",
+    "version": "1.7.27",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "brumare",
+    "version": "3.20.0",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.9",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.52.1",
+    "day": "2026-12-30"
+   },
+   {
+    "name": "brumare",
+    "version": "3.20.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b30",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.52.2",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "hobkin",
+    "version": "2026.12.30.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.999",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "extra-desktop",
+    "version": "0.4.8",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "nomad-hpc",
+    "version": "1.94.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.53.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "mindvest-atlas",
+    "version": "0.133.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "imedoc",
+    "version": "0.16.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "openspeechapi",
+    "version": "0.9.0a59",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "proto-bio",
+    "version": "0.1.17",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "apelock",
+    "version": "1.11.91",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "tokenpak",
+    "version": "1.40.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.1000",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "standardenvs",
+    "version": "0.2.14",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.54.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "openspeechapi",
+    "version": "0.9.0b1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "nomad-hpc",
+    "version": "1.95.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.54.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "imedoc",
+    "version": "0.17.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "standardenvs",
+    "version": "0.2.15",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "agenium-manager",
+    "version": "0.55.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "datatailr",
+    "version": "0.2.37",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "jcvi",
+    "version": "1.6.11",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "spellwarden",
+    "version": "2.2.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b31",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "standardenvs",
+    "version": "0.2.16",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "voxint",
+    "version": "0.56.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b32",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "agentic-sandboxes",
+    "version": "0.1.0b33",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "optics-framework",
+    "version": "1.11.8b3",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "opentrain-cli",
+    "version": "0.4.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "openlogfire",
+    "version": "0.6.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "mindtrace-hardware",
+    "version": "0.19.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "konduktor-nightly",
+    "version": "0.1.0.dev20261231103935",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "fixos",
+    "version": "2.9.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.1001",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "snepkit",
+    "version": "0.3.328",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.81",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.10",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "apelock",
+    "version": "1.11.92",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "venvstudio",
+    "version": "1.6.137",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "ethan-agent",
+    "version": "1.0.82",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.1002",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.11",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "runlab-client",
+    "version": "0.5.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "janissary",
+    "version": "7.12.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.1003",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "xylax",
+    "version": "2.1.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "clud",
+    "version": "2.8.96",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "Products.urban",
+    "version": "2.9.38",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "devsecops-engine-tools",
+    "version": "1.184.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "memeplotlib",
+    "version": "1.1.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "pretext",
+    "version": "2.60.1.dev20261231135721",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "rayworker",
+    "version": "0.2.21",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "Products.urban",
+    "version": "3.0.0b23",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "skilltotal",
+    "version": "1.78.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "nomad-hpc",
+    "version": "1.96.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "amd-gaia",
+    "version": "0.28.3rc16",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "ebook2audiobook",
+    "version": "26.12.31",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "polygenic-pgx",
+    "version": "3.1.0rc1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "mibo",
+    "version": "0.6.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "standardenvs",
+    "version": "0.2.17",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.1004",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "clearcote",
+    "version": "0.85.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "tokenpak",
+    "version": "1.41.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "venvstudio",
+    "version": "1.6.138",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "wpsecscan",
+    "version": "2.9.3",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "memeplotlib",
+    "version": "1.1.1",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "fundev",
+    "version": "5.6.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "code-coordinator",
+    "version": "0.5.1005",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "kptn",
+    "version": "0.4.8",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "tokensafe",
+    "version": "6.0.12",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "rxiv-maker",
+    "version": "1.25.7",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "proto-bio",
+    "version": "0.1.18",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "ezpz-ai",
+    "version": "0.46.0",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "standardenvs",
+    "version": "0.2.18",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "passagemath-bootstrap",
+    "version": "10.8.18rc3",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "HXScope",
+    "version": "0.1.3",
+    "day": "2026-12-31"
+   },
+   {
+    "name": "proto-bio",
+    "version": "0.1.19",
+    "day": "2026-12-31"
    }
   ],
   "reviewed_benign": []
